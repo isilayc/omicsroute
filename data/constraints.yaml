@@ -862,3 +862,79 @@ workflow_constraints:
       missing_message: "Confirm that the background represents genes eligible for selection in the analysis."
       pass_message: "The declared dataset requirement is satisfied."
       fail_message: "An inappropriate background can bias over-representation results; use the eligible gene universe where applicable."
+
+  metatranscriptome_illumina_functional_dna_informed:
+    fields:
+      dna_rna_matched:
+        type: boolean
+        label: "DNA taxonomic profile matches the RNA sample?"
+        description: "Confirm the DNA-derived profile corresponds to the same biological sample as the RNA data."
+    rules:
+    - id: dna_rna_matched
+      kind: equals
+      field: dna_rna_matched
+      expected: true
+      severity: block
+      missing_message: "Confirm the DNA-derived profile corresponds to the same biological sample as the RNA data."
+      pass_message: The declared dataset requirement is satisfied.
+      fail_message: "Use a matched DNA profile or choose the RNA-only route."
+
+  metatranscriptome_illumina_pathways_dna_informed:
+    fields:
+      dna_rna_matched:
+        type: boolean
+        label: "DNA taxonomic profile matches the RNA sample?"
+        description: "Confirm the DNA-derived profile corresponds to the same biological sample as the RNA data."
+    rules:
+    - id: dna_rna_matched
+      kind: equals
+      field: dna_rna_matched
+      expected: true
+      severity: block
+      missing_message: "Confirm the DNA-derived profile corresponds to the same biological sample as the RNA data."
+      pass_message: The declared dataset requirement is satisfied.
+      fail_message: "Use a matched DNA profile or choose the RNA-only route."
+
+  metagenome_illumina_microdiversity:
+    fields:
+      representative_genomes_appropriate:
+        type: boolean
+        label: "Representative genomes suitable for competitive mapping?"
+        description: "Confirm relevant representative genomes and evaluate mapping breadth and depth before interpreting variants."
+    rules:
+    - id: representative_genomes_appropriate
+      kind: equals
+      field: representative_genomes_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm relevant representative genomes and evaluate mapping breadth and depth before interpreting variants."
+      pass_message: The declared dataset requirement is satisfied.
+      fail_message: "Inappropriate references can bias microdiversity and variant estimates."
+  bulk_transcriptome_illumina_alternative_splicing:
+    fields:
+      condition_count:
+        type: integer
+        label: Number of biological conditions/groups
+        description: Number of biological conditions or comparison groups in the differential analysis.
+      biological_replicates_per_condition:
+        type: integer
+        label: Minimum biological replicates per condition
+        description: Smallest number of independent biological replicates in any compared condition.
+    rules:
+    - id: splicing_two_conditions
+      kind: numeric_min
+      field: condition_count
+      min_value: 2
+      severity: block
+      missing_message: Enter the number of biological conditions/groups.
+      pass_message: At least two biological conditions/groups are available.
+      fail_message: Differential analysis requires at least two biological conditions/groups.
+    - id: splicing_replication
+      kind: numeric_min
+      field: biological_replicates_per_condition
+      min_value: 2
+      severity: warning
+      missing_message: Enter the minimum number of biological replicates per condition.
+      pass_message: The design contains biological replication within conditions.
+      fail_message: Without biological replication, differential inference is generally unreliable or unsupported
+        by standard dispersion-estimation workflows.
