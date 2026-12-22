@@ -1,0 +1,7 @@
+id	domain	source	input_facts	objective	reference_tools_partial
+P01	amplicon	https://doi.org/10.1371/journal.pone.0291540	16S V4; Illumina MiSeq single-end 300 bp	community composition and diversity	QIIME 2; DADA2; Greengenes; EMPeror
+P02	shotgun	https://doi.org/10.1007/s00248-021-01914-5	lake shotgun paired reads	community and functional profiling	Trimmomatic; Kraken2; MEGAHIT
+P03	MAG	https://doi.org/10.1186/s40168-024-01847-4	chicken gut metagenomes	MAG reconstruction	MEGAHIT; IDBA-UD; BWA MEM; MetaBAT2; CheckM; DAS Tool
+P04	viral	https://www.nature.com/articles/s41597-026-07491-x	cellular and viral metagenomic libraries; platform pending	viral contig identification	MEGAHIT; SeqKit; MMseqs2; geNomad; VirSorter2
+P05	WGS	https://www.mdpi.com/2079-7737/12/3/358	bacterial isolates; Illumina NextSeq 550; read layout pending	genome assembly and quality assessment	SPAdes; QUAST
+P06	RNA-seq	https://doi.org/10.3389/fpubh.2020.00451	bacterial RNA; Illumina NextSeq 550 paired 150 bp	differential expression	BWA-MEM; Salmon; DESeq2
