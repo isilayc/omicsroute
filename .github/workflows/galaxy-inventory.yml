@@ -1,5 +1,11 @@
 name: Galaxy inventory audit
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/galaxy-inventory.yml'
+      - 'scripts/audit_galaxy.py'
+      - 'data/tools.yaml'
   workflow_dispatch:
   schedule:
     - cron: '23 4 * * 1'
