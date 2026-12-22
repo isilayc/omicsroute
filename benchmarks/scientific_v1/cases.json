@@ -398,5 +398,29 @@
         "required": true
       }
     ]
+  },
+  {
+    "id": "S01",
+    "status": "ready",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10444831/",
+    "scope": "Partial methods excerpt: shotgun read preprocessing only; full text blocked by CAPTCHA; functional tools not extracted. SeqPrep and Sickle used sequentially, not interchangeable; any-match is partial.",
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Functional profiling",
+      "workflow_id": "metagenome_illumina_functional",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "seqprep",
+          "sickle"
+        ],
+        "required": true
+      }
+    ]
   }
 ]
