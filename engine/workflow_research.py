@@ -8,9 +8,16 @@ from services.europepmc import search_topic_literature as europepmc_topic
 from services.openalex import search_topic_literature as openalex_topic
 from services.literature import merge_papers
 
-VERSION = "2.1-workflow-literature"
+VERSION = "2.4-workflow-literature"
+
+ALIASES = {
+    "genome_assembly": "genome_reconstruction",
+    "hybrid_genome_assembly": "genome_reconstruction",
+}
 
 SIGNALS = {
+    "genome_identification": ("Organism identification / closest reference match", "context_specific",
+        ["closest reference genome", "genome identification", "reference genome matching"]),
     "raw_read_qc": ("Read quality control", "core_or_platform_dependent",
         ["read quality control", "sequence quality control", "fastqc", "nanoplot", "read quality assessment"]),
     "read_preprocessing": ("Read preprocessing / filtering", "core_or_platform_dependent",
@@ -99,7 +106,8 @@ def _norm(value: Any) -> str:
 
 
 def _paper_text(paper: dict[str, Any]) -> str:
-    return _norm(f"{paper.get('title', '')} {paper.get('abstract', '')}")
+    # Do not create a phrase from the last title word and first abstract word.
+    return "\n".join(filter(None, (_norm(paper.get("title")), _norm(paper.get("abstract")))))
 
 
 def _compact_paper(paper: dict[str, Any], matched=None) -> dict[str, Any]:
@@ -223,24 +231,28 @@ def search_workflow_literature(queries, years=10, per_source_limit=8, max_querie
     }
 
 
-def _canonicalize(planned_operations):
-    values = set(planned_operations or [])
-    if {"genome_assembly", "hybrid_genome_assembly"} & values:
-        values.add("genome_reconstruction")
-    return values
+def canonical_operation(operation):
+    return ALIASES.get(operation, operation)
 
 
 def analyze(papers, planned_operations, min_candidate_support=2):
-    planned = _canonicalize(planned_operations)
+    steps = [op for op in planned_operations or [] if op]
+    planned = dict.fromkeys(canonical_operation(op) for op in steps)
+    unmapped = [op for op in planned if op not in SIGNALS]
+    texts = [(paper, _paper_text(paper)) for paper in papers or []]
+    searchable = [(paper, text) for paper, text in texts if text]
     rows = []
     contextual = []
 
     for operation, (label, role, signals) in SIGNALS.items():
         hits = []
 
-        for paper in papers or []:
-            text = _paper_text(paper)
-            matched = [signal for signal in signals if _norm(signal) in text]
+        patterns = [
+            (signal, re.compile(r"(?<!\w)" + re.escape(_norm(signal)) + r"(?!\w)"))
+            for signal in signals
+        ]
+        for paper, text in searchable:
+            matched = [signal for signal, pattern in patterns if pattern.search(text)]
             if matched:
                 hits.append((paper, list(dict.fromkeys(matched))))
 
@@ -269,6 +281,7 @@ def analyze(papers, planned_operations, min_candidate_support=2):
             "label": label,
             "role": role,
             "planned": operation in planned,
+            "assessment": "matched" if count else ("no_match" if searchable else "no_text"),
             "supporting_paper_count": count,
             "confidence": confidence,
             "papers": [
@@ -297,25 +310,44 @@ def analyze(papers, planned_operations, min_candidate_support=2):
                 }
             )
 
-    planned_rows = [row for row in rows if row["planned"]]
+    by_operation = {row["operation"]: row for row in rows}
+    for op in unmapped:
+        by_operation[op] = {
+            "operation": op,
+            "label": op.replace("_", " ").capitalize(),
+            "role": "unmapped",
+            "planned": True,
+            "assessment": "unmapped",
+            "supporting_paper_count": 0,
+            "confidence": "none",
+            "papers": [],
+        }
+    planned_rows = [by_operation[op] for op in planned]
+    mapped_count = len(planned) - len(unmapped)
+    assessed_count = mapped_count if searchable else 0
     supported = [
         row for row in planned_rows if row["supporting_paper_count"] > 0
     ]
 
     return {
-        "operation_support": rows,
+        "operation_support": planned_rows + [row for row in rows if not row["planned"]],
+        "planned_step_count": len(steps),
         "planned_operation_count": len(planned_rows),
+        "mapped_operation_count": mapped_count,
+        "unmapped_operations": unmapped,
+        "searchable_paper_count": len(searchable),
+        "assessed_operation_count": assessed_count,
         "planned_operations_with_literature_signal": len(supported),
         "planner_alignment_fraction": (
-            round(len(supported) / len(planned_rows), 3)
-            if planned_rows
+            round(len(supported) / assessed_count, 3)
+            if assessed_count
             else None
         ),
         "contextual_candidate_operations": contextual,
         "interpretation": (
-            "Literature signals support or challenge the operation blueprint; "
-            "artifact/dependency rules determine executable order. Abstract "
-            "co-occurrence is not treated as proof of step order."
+            "Fraction of assessed operations with a title or abstract keyword match. "
+            "Unmapped operations and missing text are not negative results. "
+            "Mention counts do not validate a method or its order."
         ),
     }
 
@@ -415,7 +447,7 @@ def research_workflow(
     )
 
     return {
-        "version": "2.3-workflow-literature",
+        "version": VERSION,
         "context": {
             "sample_type": sample_type,
             "sequencing": sequencing,
