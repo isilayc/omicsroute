@@ -1171,6 +1171,8 @@ function WorkflowLiteraturePanel({ research }) {
 
       <div className="muted-copy">
         Papers with searchable text: {data.searchable_paper_count ?? "—"}.{" "}
+        {data.title_only_paper_count > 0 &&
+          `Title only, no abstract: ${data.title_only_paper_count}. `}
         {data.unmapped_operations?.length > 0 &&
           `Operations without keywords: ${data.unmapped_operations.length}. `}
         {data.error || null}
@@ -1230,7 +1232,11 @@ function WorkflowLiteraturePanel({ research }) {
                       <summary>View matched terms and papers (up to 5)</summary>
                       {item.papers.map((paper, index) => (
                         <p key={index}>
-                          {paper.matched_signals.join(", ")} · {" "}
+                          {paper.matched_fields
+                            ? Object.entries(paper.matched_fields)
+                                .map(([field, terms]) => `${prettyId(field)}: ${terms.join(", ")}`)
+                                .join(" · ")
+                            : paper.matched_signals.join(", ")} · {" "}
                           {paper.url ? (
                             <a href={paper.url} target="_blank" rel="noreferrer">
                               {paper.title || "Open publication"}

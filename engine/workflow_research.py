@@ -4,15 +4,17 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import re
 from typing import Any
 
+from engine.literature_terms import MENTIONS
 from services.europepmc import search_topic_literature as europepmc_topic
 from services.openalex import search_topic_literature as openalex_topic
 from services.literature import merge_papers
 
-VERSION = "2.4-workflow-literature"
+VERSION = "2.5-workflow-literature"
 
 ALIASES = {
     "genome_assembly": "genome_reconstruction",
     "hybrid_genome_assembly": "genome_reconstruction",
+    "viral_quality": "viral_genome_quality",
 }
 
 SIGNALS = {
@@ -46,6 +48,10 @@ SIGNALS = {
         ["functional annotation", "eggnog", "interproscan", "interpro", "orthology assignment", "go annotation", "kegg annotation", "protein function"]),
 }
 
+
+# A mention-only entry is never a targeted query or a candidate recommendation.
+SIGNALS.update({key: (label, "mention_only", terms)
+                for key, (label, terms) in MENTIONS.items()})
 
 TARGETED_OPERATION_TERMS = {
     "raw_read_qc": "read quality control",
@@ -105,9 +111,23 @@ def _norm(value: Any) -> str:
     ).strip()
 
 
-def _paper_text(paper: dict[str, Any]) -> str:
-    # Do not create a phrase from the last title word and first abstract word.
-    return "\n".join(filter(None, (_norm(paper.get("title")), _norm(paper.get("abstract")))))
+def _literal(term):
+    # Allow typographical variants of separators, not arbitrary intervening words.
+    parts = re.split(r"[-\s]+", _norm(term))
+    body = r"[\s‐‑‒–—-]+".join(re.escape(part) for part in parts)
+    return re.compile(r"(?<!\w)" + body + r"(?!\w)")
+
+
+PATTERNS = {
+    key: [(term, _literal(term)) for term in terms]
+    for key, (_, _, terms) in SIGNALS.items()
+}
+
+
+def _paper_fields(paper):
+    # Never join the last word of a title to the first word of its abstract.
+    return {key: text for key in ("title", "abstract")
+            if isinstance(paper.get(key), str) and (text := _norm(paper[key]))}
 
 
 def _compact_paper(paper: dict[str, Any], matched=None) -> dict[str, Any]:
@@ -239,22 +259,24 @@ def analyze(papers, planned_operations, min_candidate_support=2):
     steps = [op for op in planned_operations or [] if op]
     planned = dict.fromkeys(canonical_operation(op) for op in steps)
     unmapped = [op for op in planned if op not in SIGNALS]
-    texts = [(paper, _paper_text(paper)) for paper in papers or []]
+    texts = [(paper, _paper_fields(paper)) for paper in papers or []]
     searchable = [(paper, text) for paper, text in texts if text]
     rows = []
     contextual = []
 
-    for operation, (label, role, signals) in SIGNALS.items():
+    for operation, (label, role, _) in SIGNALS.items():
+        if role == "mention_only" and operation not in planned:
+            continue
         hits = []
 
-        patterns = [
-            (signal, re.compile(r"(?<!\w)" + re.escape(_norm(signal)) + r"(?!\w)"))
-            for signal in signals
-        ]
-        for paper, text in searchable:
-            matched = [signal for signal, pattern in patterns if pattern.search(text)]
-            if matched:
-                hits.append((paper, list(dict.fromkeys(matched))))
+        for paper, fields in searchable:
+            matches = {}
+            for field, text in fields.items():
+                terms = [term for term, pattern in PATTERNS[operation] if pattern.search(text)]
+                if terms:
+                    matches[field] = terms
+            if matches:
+                hits.append((paper, matches))
 
         hits.sort(
             key=lambda item: (
@@ -285,8 +307,13 @@ def analyze(papers, planned_operations, min_candidate_support=2):
             "supporting_paper_count": count,
             "confidence": confidence,
             "papers": [
-                _compact_paper(paper, matched)
-                for paper, matched in hits[:5]
+                {
+                    **_compact_paper(paper, list(dict.fromkeys(
+                        term for terms in matches.values() for term in terms
+                    ))),
+                    "matched_fields": matches,
+                }
+                for paper, matches in hits[:5]
             ],
         }
         rows.append(row)
@@ -336,6 +363,8 @@ def analyze(papers, planned_operations, min_candidate_support=2):
         "mapped_operation_count": mapped_count,
         "unmapped_operations": unmapped,
         "searchable_paper_count": len(searchable),
+        "papers_with_abstract": sum("abstract" in fields for _, fields in searchable),
+        "title_only_paper_count": sum("abstract" not in fields for _, fields in searchable),
         "assessed_operation_count": assessed_count,
         "planned_operations_with_literature_signal": len(supported),
         "planner_alignment_fraction": (

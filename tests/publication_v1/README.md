@@ -12,8 +12,9 @@ The results below describe the changes in this branch. No outside raters or user
 | Plan generation | 283/283; 0 dependency-invalid | Plans built with compute checks disabled. No external analysis was run. |
 | Internal v1 suite | 17 cases, 252/252 hard assertions | Agreement with curated repository expectations, not 252 independent observations. |
 | Additional v1 validators | 5/5 after correction | The baseline lacked expected fit labels for two hybrid records. All four records now reference the same existing classification rule. No candidate added. |
-| Literature dictionary | 10/71 raw operation codes, 177/550 step occurrences | Vocabulary coverage in the static catalogue, not publication counts or recall. |
-| Static workflows | 8 fully mapped, 70 partly mapped, 75 unmapped | Counts exclude dynamically constructed plans. No inference about the quality of those workflows. |
+| Literature dictionary | 69/71 raw operation codes, 545/550 step occurrences | Previously 10/71 and 177/550. Counts describe vocabulary, not publication counts or recall. |
+| Static workflows | 148 fully mapped, 5 partly mapped, 0 unmapped | Previously 8 / 70 / 75. Excludes dynamically generated plans. |
+| Selectable plans | 278 fully mapped, 5 partly mapped, 0 unmapped | Previously 58 / 106 / 119. Counts strategy occurrences across contexts, not unique workflows. |
 | Web smoke test | Local production build, HTTP flow and browser fixture passed | Selection, export endpoints and rendered literature counts, not live external-service availability. |
 
 **Interpretation.** Before this change, operations missing from the dictionary disappeared
@@ -23,8 +24,9 @@ applies to a dynamic route; it does not increase the static counts above.
 A local browser check with 16 synthetic unrelated publications and one such operation
 displayed 16 retrieved, 1 planned, 1 assessed, 0 matched.
 
-In workflow literature response 2.4, `planner_alignment_fraction` is matched / assessed
-(null when none assessed). The denominator changed: do not pool results with 2.3.
+In workflow literature response 2.5, `planner_alignment_fraction` is matched / assessed
+(null when none assessed). Version 2.4 changed the denominator and 2.5 expanded
+the vocabulary. Do not pool fractions across these versions.
 An operation needs a keyword list and at least one searchable title or abstract.
 A partial search can yield matches but must retain the provider warning.
 Legacy confidence labels describe match counts only. Keyword boundaries reduce
@@ -32,6 +34,25 @@ substring errors but miss variants and cannot detect negation or assess relevanc
 Targeted second searches preferentially seek mentions of planned operations.
 Do not use this fraction as an independent endpoint. Archive query strings, dates,
 provider errors and record IDs separately if reporting literature results.
+
+### What changed in 2.5
+
+[Mention-only terms](../../engine/literature_terms.py) apply to existing planned
+labels only. They do not trigger additional searches or suggest extra steps.
+Two equivalent quality labels share one vocabulary. Two software-specific
+preparation codes remain unassessed: a product name alone is not evidence
+of that particular preparation step. Hyphen and space variants are recognized;
+titles and abstracts are checked separately. Each matching record counts once
+per operation even when both fields match. The API includes the field and
+normalized terms on up to five examples per operation. The panel reports
+records lacking an abstract separately.
+
+[Title fixtures](test_mentions.py) link 14 deliberately chosen PubMed records
+by PMID. Ten have expected mentions; four are contrasts without those phrases.
+These are development checks only. They do not cover every term, establish
+precision or recall, or test provider ranking. Future validation should sample
+records independently of the keywords, include both hits and misses, and have
+reviewers label explicit mentions separately from relevance and actual use.
 
 ## Reproduce from the repository root
 
