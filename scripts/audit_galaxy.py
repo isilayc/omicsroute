@@ -9,7 +9,18 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVERS = ["https://usegalaxy.eu", "https://usegalaxy.org", "https://usegalaxy.org.au"]
-ALIASES = {"iphop": ["iphop_predict"], "genomad": ["genomad_end_to_end"], "checkv": ["checkv_end_to_end"]}
+ALIASES = {
+    "iphop": ["iphop_predict"], "genomad": ["genomad_end_to_end"],
+    "checkv": ["checkv_end_to_end"], "bwa_mem2": ["bwa_mem2_mem"],
+    "star": ["rna_star"], "featurecounts": ["featurecounts"],
+    "iqtree2": ["iqtree"], "dada2": ["dada2_dada"],
+    "qiime2_diversity": ["qiime2_diversity_core_metrics"],
+    "qiime2_phylogeny": ["qiime2_phylogeny_align_to_tree_mafft_fasttree"],
+    "qiime2_feature_classifier": ["qiime2_feature_classifier_classify_sklearn"],
+    "vsearch_sintax": ["vsearch_sintax"],
+    "amrfinderplus": ["amrfinderplus", "amrfinder"],
+    "eggnog_mapper": ["eggnog_mapper", "eggnogmapper"],
+}
 
 def normalize(value):
     return re.sub(r"[^a-z0-9]", "", str(value).lower())
@@ -40,13 +51,15 @@ def main():
             report["servers"][server] = {"status": "success", "tool_count": len(tools)}
             for key in catalogue:
                 names = {normalize(key), *map(normalize, ALIASES.get(key, []))}
+                seen = set()
                 for tool in tools:
                     tool_id = str(tool["id"])
                     parts = tool_id.split("/")
                     short = parts[-2] if len(parts) >= 5 else tool_id
-                    if normalize(short) not in names:
+                    if normalize(short) not in names or tool_id in seen:
                         continue
-                    report["tools"][key].append({"server": server, "tool_id": tool_id, "version": tool.get("version"), "database_status": "unverified", "match_method": "exact_id_or_alias"})
+                    seen.add(tool_id)
+                    report["tools"][key].append({"server": server, "tool_id": tool_id, "version": tool.get("version"), "database_status": "unverified", "match_method": "exact_id" if normalize(short) == normalize(key) else "alias_candidate"})
         except Exception as exc:
             report["servers"][server] = {"status": "error", "error": str(exc)}
     path = ROOT / "data/galaxy_inventory.json"
