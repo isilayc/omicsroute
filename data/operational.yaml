@@ -992,6 +992,13 @@ genomad:
     required: true
     footprint: variable_high
   large_downloads: true
+  hosted_execution:
+    galaxy:
+      integration_status: wrapper_verified
+      instance_status: unverified
+      database_status: unverified
+      checked_on: '2026-12-22'
+      wrapper_url: https://toolshed.g2.bx.psu.edu/view/ufz/genomad_end_to_end
 
 virsorter2:
   compute:
@@ -1020,6 +1027,13 @@ iphop:
     required: true
     footprint: variable_high
   large_downloads: true
+  hosted_execution:
+    galaxy:
+      integration_status: wrapper_verified
+      instance_status: unverified
+      database_status: unverified
+      checked_on: '2026-12-22'
+      wrapper_url: https://toolshed.g2.bx.psu.edu/view/ufz/iphop_predict
 
 eggnog_mapper:
   compute:
@@ -1104,6 +1118,13 @@ checkv:
   evidence:
   - type: reference_for_review
     url: https://bitbucket.org/berkeleylab/checkv/src/master/
+  hosted_execution:
+    galaxy:
+      integration_status: wrapper_verified
+      instance_status: unverified
+      database_status: unverified
+      checked_on: '2026-12-22'
+      wrapper_url: https://toolshed.g2.bx.psu.edu/view/ufz/checkv_end_to_end
 
 metabat2:
   compute:
