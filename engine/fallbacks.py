@@ -293,7 +293,7 @@ def _omicsroute_unique_records(records, key):
     return result
 
 
-def resolve_step_recovery(workflow, step, constraint_blocked_ids):
+def resolve_step_recovery(workflow, step, constraint_blocked_ids, profile=None):
     """Adapt the established fallback engine to the FastAPI web contract.
 
     The web API calls this only after every displayed tool candidate has been
@@ -318,7 +318,7 @@ def resolve_step_recovery(workflow, step, constraint_blocked_ids):
                 step=step,
                 step_number=step_number,
                 blocked_tool_id=blocked_tool_id,
-                profile={},
+                profile=dict(profile or {}),
             ) or {}
         except Exception as exc:
             # The recovery message must remain actionable even if one legacy
@@ -341,6 +341,14 @@ def resolve_step_recovery(workflow, step, constraint_blocked_ids):
         tool_id = str(item.get("tool_id") or "").strip()
         tool_name = str(item.get("tool_name") or tool_id or "alternative tool")
         source = item.get("source")
+
+        if item.get("constraint_status") == "needs_input":
+            remediations.append({
+                "title": "Complete alternative dataset requirements",
+                "message": f"Provide the missing dataset information before using {tool_name}.",
+                "fallback_note": "This candidate is not yet ready.",
+            })
+            continue
 
         if source == "same_step" and tool_id:
             direct.append(tool_id)
