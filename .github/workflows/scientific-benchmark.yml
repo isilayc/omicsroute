@@ -1,0 +1,26 @@
+name: Scientific benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/scientific_benchmark.py'
+      - 'benchmarks/scientific_v1/cases.json'
+      - '.github/workflows/scientific-benchmark.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m scripts.scientific_benchmark --cases benchmarks/scientific_v1/cases.json --out benchmark-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scientific-benchmark
+          path: benchmark-results
