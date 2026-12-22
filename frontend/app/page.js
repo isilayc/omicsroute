@@ -1546,6 +1546,8 @@ function ToolCard({
                       <p><strong>{route.label}</strong></p>
                       <p>{route.reason}</p>
                       {route.type === "galaxy" && <p>Integration: {route.integration_status === "wrapper_verified" ? "Tool Shed wrapper verified" : "Catalogue record only"} · Hosted instance and database: not verified</p>}
+                      {(route.instances || []).map((instance) => <p key={`${instance.server}/${instance.tool_id}`}><a href={`${instance.server}/?tool_id=${encodeURIComponent(instance.tool_id)}`} target="_blank" rel="noreferrer">{instance.server} · {instance.version || "Version unknown"} ↗</a> · Database unverified</p>)}
+                      {route.inventory_checked_at && <p>Inventory checked: {route.inventory_checked_at}</p>}
                       {route.wrapper_url && <p><a href={route.wrapper_url} target="_blank" rel="noreferrer">Galaxy Tool Shed evidence ↗</a></p>}
                       {route.url && <a href={route.url} target="_blank" rel="noreferrer">Explore service ↗</a>}
                     </div>
