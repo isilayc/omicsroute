@@ -644,3 +644,576 @@ amrplusplus:
   evidence:
   - type: official_repository
     url: https://github.com/Microbial-Ecology-Group/AMRplusplus
+
+fastqc:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+
+fastp:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+
+cutadapt:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+
+chopper:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/wdecoster/chopper
+
+filtlong:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/rrwick/Filtlong
+
+seqkit:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://bioinf.shenwei.me/seqkit/
+
+flye:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: very_high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/mikolmogorov/Flye
+
+raven:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: very_high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/lbcb-sci/raven
+
+hifiasm:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: very_high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/chhylp123/hifiasm
+
+masurca:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: very_high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/alekseyzimin/masurca
+
+wengan:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: very_high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/adigenova/wengan
+
+opera_ms:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: very_high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/CSB5/OPERA-MS
+
+shovill:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: very_high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+
+unicycler:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: very_high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/rrwick/Unicycler
+
+hybracter:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: very_high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://hybracter.readthedocs.io/
+
+trinity:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: very_high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/trinityrnaseq/trinityrnaseq/wiki
+
+star:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/alexdobin/STAR
+
+bwa_mem2:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/bwa-mem2/bwa-mem2
+
+bowtie2:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/BenLangmead/bowtie2
+
+hisat2:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://daehwankimlab.github.io/hisat2/
+
+minimap2:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/lh3/minimap2
+
+samtools:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://www.htslib.org/
+
+bcftools:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://samtools.github.io/bcftools/bcftools.html
+
+freebayes:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/freebayes/freebayes
+
+featurecounts:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://subread.sourceforge.net/
+
+coverm:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/wwood/CoverM
+
+checkm2:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/chklovski/CheckM2
+
+gtdbtk:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://ecogenomics.github.io/GTDBTk/
+
+genomad:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://portal.nersc.gov/genomad/
+
+virsorter2:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/jiarong/VirSorter2
+
+iphop:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://bitbucket.org/srouxjgi/iphop/
+
+eggnog_mapper:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: http://eggnog-mapper.embl.de/
+
+interproscan:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/ebi-pf-team/interproscan6
+
+busco:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://busco.ezlab.org/
+
+humann:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/biobakery/humann
+
+dramv:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/WrightonLabCSU/DRAM
+
+checkv:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://bitbucket.org/berkeleylab/checkv/src/master/
+
+metabat2:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://bitbucket.org/berkeleylab/metabat/
+
+maxbin2:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+
+concoct:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/BinPro/CONCOCT
+
+dastool:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/cmks/DAS_Tool
+
+semibin2:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/BigDataBiology/SemiBin
+
+instrain:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://instrain.readthedocs.io/
+
+dada2:
+  compute:
+    cpu_demand: moderate
+    memory_demand: high
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://benjjneb.github.io/dada2/
+
+salmon:
+  compute:
+    cpu_demand: moderate
+    memory_demand: high
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://salmon.readthedocs.io/
+
+kallisto:
+  compute:
+    cpu_demand: moderate
+    memory_demand: high
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://pachterlab.github.io/kallisto/
+
+stringtie:
+  compute:
+    cpu_demand: moderate
+    memory_demand: high
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://ccb.jhu.edu/software/stringtie/
+
+flair:
+  compute:
+    cpu_demand: moderate
+    memory_demand: high
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://flair.readthedocs.io/
+
+rmats:
+  compute:
+    cpu_demand: moderate
+    memory_demand: high
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/Xinglab/rmats-turbo
