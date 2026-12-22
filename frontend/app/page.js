@@ -1538,6 +1538,18 @@ function ToolCard({
               {(operational.reasons || []).map((item) => (
                 <p key={item}>• {item}</p>
               ))}
+              {(operational.execution_routes || []).length > 0 && (
+                <div>
+                  <strong>Alternative execution routes</strong>
+                  {(operational.execution_routes || []).map((route) => (
+                    <div key={route.type}>
+                      <p><strong>{route.label}</strong></p>
+                      <p>{route.reason}</p>
+                      {route.url && <a href={route.url} target="_blank" rel="noreferrer">Explore service ↗</a>}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           ) : null}
 
