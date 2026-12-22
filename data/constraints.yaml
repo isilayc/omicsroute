@@ -622,3 +622,115 @@ workflow_constraints:
       missing_message: Enter the minimum number of observations per subject.
       pass_message: Subjects have repeated observations.
       fail_message: A repeated-measures/longitudinal route requires at least two observations for a subject.
+  bulk_transcriptome_ont_differential_expression:
+    fields:
+      condition_count:
+        type: integer
+        label: Number of biological conditions/groups
+        description: Number of biological conditions or comparison groups in the differential analysis.
+      biological_replicates_per_condition:
+        type: integer
+        label: Minimum biological replicates per condition
+        description: Smallest number of independent biological replicates in any compared condition.
+    rules:
+    - id: bulk_de_two_conditions
+      kind: numeric_min
+      field: condition_count
+      min_value: 2
+      severity: block
+      missing_message: Enter the number of biological conditions/groups.
+      pass_message: At least two biological conditions/groups are available.
+      fail_message: Differential analysis requires at least two biological conditions/groups.
+    - id: bulk_de_replication
+      kind: numeric_min
+      field: biological_replicates_per_condition
+      min_value: 2
+      severity: warning
+      missing_message: Enter the minimum number of biological replicates per condition.
+      pass_message: The design contains biological replication within conditions.
+      fail_message: Without biological replication, differential inference is generally unreliable or unsupported
+        by standard dispersion-estimation workflows.
+  bulk_transcriptome_pacbio_differential_expression:
+    fields:
+      condition_count:
+        type: integer
+        label: Number of biological conditions/groups
+        description: Number of biological conditions or comparison groups in the differential analysis.
+      biological_replicates_per_condition:
+        type: integer
+        label: Minimum biological replicates per condition
+        description: Smallest number of independent biological replicates in any compared condition.
+    rules:
+    - id: bulk_de_two_conditions
+      kind: numeric_min
+      field: condition_count
+      min_value: 2
+      severity: block
+      missing_message: Enter the number of biological conditions/groups.
+      pass_message: At least two biological conditions/groups are available.
+      fail_message: Differential analysis requires at least two biological conditions/groups.
+    - id: bulk_de_replication
+      kind: numeric_min
+      field: biological_replicates_per_condition
+      min_value: 2
+      severity: warning
+      missing_message: Enter the minimum number of biological replicates per condition.
+      pass_message: The design contains biological replication within conditions.
+      fail_message: Without biological replication, differential inference is generally unreliable or unsupported
+        by standard dispersion-estimation workflows.
+  metatranscriptome_ont_differential_expression:
+    fields:
+      condition_count:
+        type: integer
+        label: Number of biological conditions/groups
+        description: Number of biological conditions or comparison groups in the differential analysis.
+      biological_replicates_per_condition:
+        type: integer
+        label: Minimum biological replicates per condition
+        description: Smallest number of independent biological replicates in any compared condition.
+    rules:
+    - id: metatranscriptome_de_two_conditions
+      kind: numeric_min
+      field: condition_count
+      min_value: 2
+      severity: block
+      missing_message: Enter the number of biological conditions/groups.
+      pass_message: At least two biological conditions/groups are available.
+      fail_message: Differential analysis requires at least two biological conditions/groups.
+    - id: metatranscriptome_de_replication
+      kind: numeric_min
+      field: biological_replicates_per_condition
+      min_value: 2
+      severity: warning
+      missing_message: Enter the minimum number of biological replicates per condition.
+      pass_message: The design contains biological replication within conditions.
+      fail_message: Without biological replication, differential inference is generally unreliable or unsupported
+        by standard dispersion-estimation workflows.
+  metatranscriptome_pacbio_differential_expression:
+    fields:
+      condition_count:
+        type: integer
+        label: Number of biological conditions/groups
+        description: Number of biological conditions or comparison groups in the differential analysis.
+      biological_replicates_per_condition:
+        type: integer
+        label: Minimum biological replicates per condition
+        description: Smallest number of independent biological replicates in any compared condition.
+    rules:
+    - id: metatranscriptome_de_two_conditions
+      kind: numeric_min
+      field: condition_count
+      min_value: 2
+      severity: block
+      missing_message: Enter the number of biological conditions/groups.
+      pass_message: At least two biological conditions/groups are available.
+      fail_message: Differential analysis requires at least two biological conditions/groups.
+    - id: metatranscriptome_de_replication
+      kind: numeric_min
+      field: biological_replicates_per_condition
+      min_value: 2
+      severity: warning
+      missing_message: Enter the minimum number of biological replicates per condition.
+      pass_message: The design contains biological replication within conditions.
+      fail_message: Without biological replication, differential inference is generally unreliable or unsupported
+        by standard dispersion-estimation workflows.
