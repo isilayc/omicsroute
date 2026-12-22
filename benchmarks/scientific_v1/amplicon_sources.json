@@ -1,0 +1,71 @@
+{
+  "status": "exploratory source batch; not scored",
+  "selection": "Convenience subset of objective search results; not consecutive eligible cohort. Search included ASV keyword; potential selection bias. No independent holdout claim.",
+  "studies": [
+    {
+      "id": "A01",
+      "source": "https://www.nature.com/articles/s41598-024-75863-7",
+      "marker": "V3-V4",
+      "strategy": "OTU",
+      "reference_tools": [
+        "QIIME2",
+        "VSEARCH"
+      ],
+      "sequencing": "MiSeq paired 300",
+      "status": "methods_excerpt_verified",
+      "scope": "upstream feature generation; downstream extraction incomplete"
+    },
+    {
+      "id": "A02",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9827943/",
+      "marker": "V3-V4",
+      "strategy": "ASV",
+      "reference_tools": [
+        "Cutadapt",
+        "DADA2",
+        "vegan"
+      ],
+      "sequencing": "MiSeq paired",
+      "status": "methods_excerpt_verified",
+      "scope": "upstream feature generation; downstream extraction incomplete"
+    },
+    {
+      "id": "A03",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9649793/",
+      "marker": "V4-V5",
+      "strategy": "ASV",
+      "reference_tools": [
+        "DADA2"
+      ],
+      "sequencing": "MiSeq paired",
+      "status": "methods_excerpt_verified",
+      "scope": "upstream feature generation; downstream extraction incomplete"
+    },
+    {
+      "id": "A04",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8567237/",
+      "marker": "16S",
+      "strategy": "ASV",
+      "reference_tools": [
+        "QIIME2",
+        "DADA2"
+      ],
+      "sequencing": "MiSeq paired 300",
+      "status": "methods_excerpt_verified",
+      "scope": "upstream feature generation; downstream extraction incomplete"
+    },
+    {
+      "id": "A05",
+      "source": "https://www.nature.com/articles/s41598-024-57430-2",
+      "marker": "V3-V4",
+      "strategy": "OTU",
+      "reference_tools": [
+        "mothur",
+        "UCHIME"
+      ],
+      "sequencing": "MiSeq paired 250",
+      "status": "methods_excerpt_verified",
+      "scope": "upstream feature generation; downstream extraction incomplete"
+    }
+  ]
+}
