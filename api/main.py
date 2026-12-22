@@ -416,6 +416,7 @@ def _ranking_signature(
 def _step_recovery(
     workflow: dict[str, Any],
     step: dict[str, Any],
+    dataset_profile: dict[str, Any] | None = None,
 ) -> dict[str, Any] | None:
     if step.get("mode", "sequential") == "parallel":
         return None
@@ -423,6 +424,7 @@ def _step_recovery(
     tools = step.get("tools", []) or []
     blocked: list[dict[str, Any]] = []
     ready: list[dict[str, Any]] = []
+    pending: list[dict[str, Any]] = []
     constraint_blocked: list[str] = []
     technical_blocked = False
     operational_blocked = False
@@ -450,10 +452,14 @@ def _step_recovery(
             operational_blocked = operational_blocked or is_operational
             if is_constraint and tool.get("id"):
                 constraint_blocked.append(tool["id"])
+        elif con_status == "needs_input":
+            pending.append(tool)
         elif dep_status in ("runnable", "not_evaluated", "unknown"):
             ready.append(tool)
 
-    if not blocked:
+    if not blocked and not pending:
+        return None
+    if not blocked and ready:
         return None
 
     if ready:
@@ -472,11 +478,22 @@ def _step_recovery(
             "remediations": [],
         }
 
+    if pending:
+        return {
+            "status": "needs_input",
+            "message": "Complete the missing dataset information before proceeding.",
+            "ready_tools": [],
+            "pending_tools": [tool.get("name", tool.get("id", "tool")) for tool in pending],
+            "strategies": [],
+            "remediations": [],
+        }
+
     recovery = (
         resolve_step_recovery(
             workflow,
             step,
             constraint_blocked,
+            profile=dataset_profile,
         )
         if constraint_blocked
         else {
@@ -630,6 +647,7 @@ def _inspect_workflow(
         step["recovery"] = _step_recovery(
             workflow,
             step,
+            dataset_profile=dataset_profile,
         )
 
     required_inputs = _workflow_required_inputs(
