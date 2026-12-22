@@ -283,5 +283,120 @@
         ]
       }
     ]
+  },
+  {
+    "id": "A01",
+    "status": "ready",
+    "source": "https://www.nature.com/articles/s41598-024-75863-7",
+    "scope": "Exploratory upstream feature inference only; fixed route per feature strategy; source extraction pending independent verification",
+    "input": {
+      "sample_type": "Amplicon",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "16S rRNA analysis",
+      "workflow_id": "amplicon_illumina_16s_vsearch_otu",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "amplicon_end_to_end",
+        "tool_ids": [
+          "qiime2_otu_workflow"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "A02",
+    "status": "ready",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9827943/",
+    "scope": "Exploratory upstream feature inference only; fixed route per feature strategy; source extraction pending independent verification",
+    "input": {
+      "sample_type": "Amplicon",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "16S rRNA analysis",
+      "workflow_id": "amplicon_illumina_16s",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "asv_inference",
+        "tool_ids": [
+          "dada2"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "A03",
+    "status": "ready",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9649793/",
+    "scope": "Exploratory upstream feature inference only; fixed route per feature strategy; source extraction pending independent verification",
+    "input": {
+      "sample_type": "Amplicon",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "16S rRNA analysis",
+      "workflow_id": "amplicon_illumina_16s",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "asv_inference",
+        "tool_ids": [
+          "dada2"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "A04",
+    "status": "ready",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8567237/",
+    "scope": "Exploratory upstream feature inference only; fixed route per feature strategy; source extraction pending independent verification",
+    "input": {
+      "sample_type": "Amplicon",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "16S rRNA analysis",
+      "workflow_id": "amplicon_illumina_16s",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "asv_inference",
+        "tool_ids": [
+          "dada2"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "A05",
+    "status": "ready",
+    "source": "https://www.nature.com/articles/s41598-024-57430-2",
+    "scope": "Exploratory upstream feature inference only; fixed route per feature strategy; source extraction pending independent verification",
+    "input": {
+      "sample_type": "Amplicon",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "16S rRNA analysis",
+      "workflow_id": "amplicon_illumina_16s_vsearch_otu",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "amplicon_end_to_end",
+        "tool_ids": [
+          "mothur_otu_workflow"
+        ],
+        "required": true
+      }
+    ]
   }
 ]
