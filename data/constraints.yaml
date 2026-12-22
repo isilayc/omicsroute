@@ -1658,3 +1658,595 @@ workflow_constraints:
       missing_message: "Confirm consistent feature definitions and a justified treatment of sequencing depth and compositionality."
       pass_message: The user confirms the declared requirement.
       fail_message: "Confirm consistent feature definitions and a justified treatment of sequencing depth and compositionality. Interpret results cautiously until resolved."
+
+  bacterial_illumina_wgs:
+    fields:
+      isolate_purity_assessed:
+        type: boolean
+        label: "Isolate purity and contamination assessed?"
+        description: "Assess mixed culture or contamination before interpreting a single-isolate assembly."
+    rules:
+    - id: isolate_purity_assessed
+      kind: equals
+      field: isolate_purity_assessed
+      expected: true
+      severity: warning
+      missing_message: "Assess mixed culture or contamination before interpreting a single-isolate assembly."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Assess mixed culture or contamination before interpreting a single-isolate assembly."
+
+  bacterial_nanopore_wgs:
+    fields:
+      isolate_purity_assessed:
+        type: boolean
+        label: "Isolate purity and contamination assessed?"
+        description: "Assess mixed culture or contamination before interpreting a single-isolate assembly."
+    rules:
+    - id: isolate_purity_assessed
+      kind: equals
+      field: isolate_purity_assessed
+      expected: true
+      severity: warning
+      missing_message: "Assess mixed culture or contamination before interpreting a single-isolate assembly."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Assess mixed culture or contamination before interpreting a single-isolate assembly."
+
+  bacterial_illumina_amr:
+    fields:
+      marker_evidence_scope:
+        type: boolean
+        label: "Marker database scope and evidence thresholds appropriate?"
+        description: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+    rules:
+    - id: marker_evidence_scope
+      kind: equals
+      field: marker_evidence_scope
+      expected: true
+      severity: warning
+      missing_message: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+
+  bacterial_illumina_virulence:
+    fields:
+      marker_evidence_scope:
+        type: boolean
+        label: "Marker database scope and evidence thresholds appropriate?"
+        description: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+    rules:
+    - id: marker_evidence_scope
+      kind: equals
+      field: marker_evidence_scope
+      expected: true
+      severity: warning
+      missing_message: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+
+  metagenome_illumina_virulence:
+    fields:
+      marker_evidence_scope:
+        type: boolean
+        label: "Marker database scope and evidence thresholds appropriate?"
+        description: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+    rules:
+    - id: marker_evidence_scope
+      kind: equals
+      field: marker_evidence_scope
+      expected: true
+      severity: warning
+      missing_message: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+
+  metagenome_illumina_ont_hybrid_virulence:
+    fields:
+      marker_evidence_scope:
+        type: boolean
+        label: "Marker database scope and evidence thresholds appropriate?"
+        description: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+    rules:
+    - id: marker_evidence_scope
+      kind: equals
+      field: marker_evidence_scope
+      expected: true
+      severity: warning
+      missing_message: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+
+  metagenome_illumina_pacbio_hybrid_virulence:
+    fields:
+      marker_evidence_scope:
+        type: boolean
+        label: "Marker database scope and evidence thresholds appropriate?"
+        description: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+    rules:
+    - id: marker_evidence_scope
+      kind: equals
+      field: marker_evidence_scope
+      expected: true
+      severity: warning
+      missing_message: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm organism scope and evidence thresholds; gene detection alone does not establish phenotype."
+
+  bacterial_illumina_mlst:
+    fields:
+      mlst_scheme_appropriate:
+        type: boolean
+        label: "MLST scheme appropriate for the organism?"
+        description: "Confirm species-specific scheme and allele database suitability."
+    rules:
+    - id: mlst_scheme_appropriate
+      kind: equals
+      field: mlst_scheme_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm species-specific scheme and allele database suitability."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm species-specific scheme and allele database suitability."
+
+  metagenome_illumina_functional:
+    fields:
+      functional_database_scope:
+        type: boolean
+        label: "Functional database and interpretation appropriate?"
+        description: "Confirm database coverage and normalization; RNA-only profiles do not establish per-cell expression."
+    rules:
+    - id: functional_database_scope
+      kind: equals
+      field: functional_database_scope
+      expected: true
+      severity: warning
+      missing_message: "Confirm database coverage and normalization; RNA-only profiles do not establish per-cell expression."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm database coverage and normalization; RNA-only profiles do not establish per-cell expression."
+
+  metagenome_illumina_pathways:
+    fields:
+      functional_database_scope:
+        type: boolean
+        label: "Functional database and interpretation appropriate?"
+        description: "Confirm database coverage and normalization; RNA-only profiles do not establish per-cell expression."
+    rules:
+    - id: functional_database_scope
+      kind: equals
+      field: functional_database_scope
+      expected: true
+      severity: warning
+      missing_message: "Confirm database coverage and normalization; RNA-only profiles do not establish per-cell expression."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm database coverage and normalization; RNA-only profiles do not establish per-cell expression."
+
+  metatranscriptome_illumina_functional_isolated:
+    fields:
+      functional_database_scope:
+        type: boolean
+        label: "Functional database and interpretation appropriate?"
+        description: "Confirm database coverage and normalization; RNA-only profiles do not establish per-cell expression."
+    rules:
+    - id: functional_database_scope
+      kind: equals
+      field: functional_database_scope
+      expected: true
+      severity: warning
+      missing_message: "Confirm database coverage and normalization; RNA-only profiles do not establish per-cell expression."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm database coverage and normalization; RNA-only profiles do not establish per-cell expression."
+
+  metatranscriptome_illumina_pathways_isolated:
+    fields:
+      functional_database_scope:
+        type: boolean
+        label: "Functional database and interpretation appropriate?"
+        description: "Confirm database coverage and normalization; RNA-only profiles do not establish per-cell expression."
+    rules:
+    - id: functional_database_scope
+      kind: equals
+      field: functional_database_scope
+      expected: true
+      severity: warning
+      missing_message: "Confirm database coverage and normalization; RNA-only profiles do not establish per-cell expression."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm database coverage and normalization; RNA-only profiles do not establish per-cell expression."
+
+  amplicon_illumina_taxonomic_assignment_otu:
+    fields:
+      taxonomy_reference_appropriate:
+        type: boolean
+        label: "Taxonomic reference appropriate for the data?"
+        description: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+    rules:
+    - id: taxonomy_reference_appropriate
+      kind: equals
+      field: taxonomy_reference_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+
+  metatranscriptome_illumina_taxonomy:
+    fields:
+      taxonomy_reference_appropriate:
+        type: boolean
+        label: "Taxonomic reference appropriate for the data?"
+        description: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+    rules:
+    - id: taxonomy_reference_appropriate
+      kind: equals
+      field: taxonomy_reference_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+
+  metatranscriptome_ont_taxonomy:
+    fields:
+      taxonomy_reference_appropriate:
+        type: boolean
+        label: "Taxonomic reference appropriate for the data?"
+        description: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+    rules:
+    - id: taxonomy_reference_appropriate
+      kind: equals
+      field: taxonomy_reference_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+
+  metatranscriptome_pacbio_taxonomy:
+    fields:
+      taxonomy_reference_appropriate:
+        type: boolean
+        label: "Taxonomic reference appropriate for the data?"
+        description: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+    rules:
+    - id: taxonomy_reference_appropriate
+      kind: equals
+      field: taxonomy_reference_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+
+  amplicon_ont_full_length_16s_emu:
+    fields:
+      taxonomy_reference_appropriate:
+        type: boolean
+        label: "Taxonomic reference appropriate for the data?"
+        description: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+    rules:
+    - id: taxonomy_reference_appropriate
+      kind: equals
+      field: taxonomy_reference_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm marker or sequence type, database coverage and intended taxonomic resolution."
+
+  bulk_transcriptome_illumina_alignment_based:
+    fields:
+      rna_library_protocol_known:
+        type: boolean
+        label: "RNA library protocol and strandedness known?"
+        description: "Confirm library type, strandedness and compatible reference or assembly settings."
+    rules:
+    - id: rna_library_protocol_known
+      kind: equals
+      field: rna_library_protocol_known
+      expected: true
+      severity: warning
+      missing_message: "Confirm library type, strandedness and compatible reference or assembly settings."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm library type, strandedness and compatible reference or assembly settings."
+
+  bulk_transcriptome_illumina_lightweight_quantification:
+    fields:
+      rna_library_protocol_known:
+        type: boolean
+        label: "RNA library protocol and strandedness known?"
+        description: "Confirm library type, strandedness and compatible reference or assembly settings."
+    rules:
+    - id: rna_library_protocol_known
+      kind: equals
+      field: rna_library_protocol_known
+      expected: true
+      severity: warning
+      missing_message: "Confirm library type, strandedness and compatible reference or assembly settings."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm library type, strandedness and compatible reference or assembly settings."
+
+  bulk_transcriptome_illumina_transcript_assembly_guided:
+    fields:
+      rna_library_protocol_known:
+        type: boolean
+        label: "RNA library protocol and strandedness known?"
+        description: "Confirm library type, strandedness and compatible reference or assembly settings."
+    rules:
+    - id: rna_library_protocol_known
+      kind: equals
+      field: rna_library_protocol_known
+      expected: true
+      severity: warning
+      missing_message: "Confirm library type, strandedness and compatible reference or assembly settings."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm library type, strandedness and compatible reference or assembly settings."
+
+  bulk_transcriptome_illumina_transcript_assembly_denovo:
+    fields:
+      rna_library_protocol_known:
+        type: boolean
+        label: "RNA library protocol and strandedness known?"
+        description: "Confirm library type, strandedness and compatible reference or assembly settings."
+    rules:
+    - id: rna_library_protocol_known
+      kind: equals
+      field: rna_library_protocol_known
+      expected: true
+      severity: warning
+      missing_message: "Confirm library type, strandedness and compatible reference or assembly settings."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm library type, strandedness and compatible reference or assembly settings."
+
+  eukaryotic_genome_ont_assembly:
+    fields:
+      genome_complexity_assessed:
+        type: boolean
+        label: "Genome complexity and sequencing support assessed?"
+        description: "Consider genome size, heterozygosity, ploidy, repeats and read coverage before selecting assembly settings."
+    rules:
+    - id: genome_complexity_assessed
+      kind: equals
+      field: genome_complexity_assessed
+      expected: true
+      severity: warning
+      missing_message: "Consider genome size, heterozygosity, ploidy, repeats and read coverage before selecting assembly settings."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Consider genome size, heterozygosity, ploidy, repeats and read coverage before selecting assembly settings."
+
+  eukaryotic_genome_pacbio_assembly:
+    fields:
+      genome_complexity_assessed:
+        type: boolean
+        label: "Genome complexity and sequencing support assessed?"
+        description: "Consider genome size, heterozygosity, ploidy, repeats and read coverage before selecting assembly settings."
+    rules:
+    - id: genome_complexity_assessed
+      kind: equals
+      field: genome_complexity_assessed
+      expected: true
+      severity: warning
+      missing_message: "Consider genome size, heterozygosity, ploidy, repeats and read coverage before selecting assembly settings."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Consider genome size, heterozygosity, ploidy, repeats and read coverage before selecting assembly settings."
+
+  eukaryotic_genome_repeat_annotation:
+    fields:
+      repeat_library_appropriate:
+        type: boolean
+        label: "Repeat library appropriate for the organism?"
+        description: "Assess taxonomic suitability and completeness of the repeat library."
+    rules:
+    - id: repeat_library_appropriate
+      kind: equals
+      field: repeat_library_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Assess taxonomic suitability and completeness of the repeat library."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Assess taxonomic suitability and completeness of the repeat library."
+
+  eukaryotic_genome_gene_prediction_braker:
+    fields:
+      gene_prediction_evidence:
+        type: boolean
+        label: "Gene prediction evidence and model appropriate?"
+        description: "Assess organism-specific training, available RNA or protein evidence and repeat masking."
+    rules:
+    - id: gene_prediction_evidence
+      kind: equals
+      field: gene_prediction_evidence
+      expected: true
+      severity: warning
+      missing_message: "Assess organism-specific training, available RNA or protein evidence and repeat masking."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Assess organism-specific training, available RNA or protein evidence and repeat masking."
+
+  eukaryotic_genome_gene_prediction_augustus:
+    fields:
+      gene_prediction_evidence:
+        type: boolean
+        label: "Gene prediction evidence and model appropriate?"
+        description: "Assess organism-specific training, available RNA or protein evidence and repeat masking."
+    rules:
+    - id: gene_prediction_evidence
+      kind: equals
+      field: gene_prediction_evidence
+      expected: true
+      severity: warning
+      missing_message: "Assess organism-specific training, available RNA or protein evidence and repeat masking."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Assess organism-specific training, available RNA or protein evidence and repeat masking."
+
+  eukaryotic_genome_functional_annotation:
+    fields:
+      annotation_database_scope:
+        type: boolean
+        label: "Annotation database scope appropriate?"
+        description: "Confirm reference coverage and evidence thresholds for functional assignments."
+    rules:
+    - id: annotation_database_scope
+      kind: equals
+      field: annotation_database_scope
+      expected: true
+      severity: warning
+      missing_message: "Confirm reference coverage and evidence thresholds for functional assignments."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm reference coverage and evidence thresholds for functional assignments."
+
+  metatranscriptome_illumina_host_removal:
+    fields:
+      host_reference_appropriate:
+        type: boolean
+        label: "Host reference appropriate for the sample?"
+        description: "Assess host reference completeness and potential removal of homologous microbial sequences."
+    rules:
+    - id: host_reference_appropriate
+      kind: equals
+      field: host_reference_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Assess host reference completeness and potential removal of homologous microbial sequences."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Assess host reference completeness and potential removal of homologous microbial sequences."
+
+  metatranscriptome_ont_host_removal:
+    fields:
+      host_reference_appropriate:
+        type: boolean
+        label: "Host reference appropriate for the sample?"
+        description: "Assess host reference completeness and potential removal of homologous microbial sequences."
+    rules:
+    - id: host_reference_appropriate
+      kind: equals
+      field: host_reference_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Assess host reference completeness and potential removal of homologous microbial sequences."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Assess host reference completeness and potential removal of homologous microbial sequences."
+
+  metatranscriptome_pacbio_host_removal:
+    fields:
+      host_reference_appropriate:
+        type: boolean
+        label: "Host reference appropriate for the sample?"
+        description: "Assess host reference completeness and potential removal of homologous microbial sequences."
+    rules:
+    - id: host_reference_appropriate
+      kind: equals
+      field: host_reference_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Assess host reference completeness and potential removal of homologous microbial sequences."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Assess host reference completeness and potential removal of homologous microbial sequences."
+
+  metatranscriptome_illumina_rrna_assessment:
+    fields:
+      rrna_reference_appropriate:
+        type: boolean
+        label: "rRNA reference appropriate for the community?"
+        description: "Confirm rRNA reference coverage and assess residual rRNA before functional interpretation."
+    rules:
+    - id: rrna_reference_appropriate
+      kind: equals
+      field: rrna_reference_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm rRNA reference coverage and assess residual rRNA before functional interpretation."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm rRNA reference coverage and assess residual rRNA before functional interpretation."
+
+  metatranscriptome_pacbio_rrna_assessment:
+    fields:
+      rrna_reference_appropriate:
+        type: boolean
+        label: "rRNA reference appropriate for the community?"
+        description: "Confirm rRNA reference coverage and assess residual rRNA before functional interpretation."
+    rules:
+    - id: rrna_reference_appropriate
+      kind: equals
+      field: rrna_reference_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm rRNA reference coverage and assess residual rRNA before functional interpretation."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm rRNA reference coverage and assess residual rRNA before functional interpretation."
+
+  bacterial_illumina_species_identification_fastani:
+    fields:
+      ani_reference_appropriate:
+        type: boolean
+        label: "ANI reference and alignment fraction appropriate?"
+        description: "Use relevant reference genomes and assess aligned fraction alongside ANI; thresholds are not universal species guarantees."
+    rules:
+    - id: ani_reference_appropriate
+      kind: equals
+      field: ani_reference_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Use relevant reference genomes and assess aligned fraction alongside ANI; thresholds are not universal species guarantees."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Use relevant reference genomes and assess aligned fraction alongside ANI; thresholds are not universal species guarantees."
+
+  bacterial_illumina_plasmid_mobsuite:
+    fields:
+      plasmid_evidence_assessed:
+        type: boolean
+        label: "Plasmid prediction evidence assessed?"
+        description: "Assess assembly fragmentation and prediction uncertainty; sequence classification alone does not prove complete plasmid structure."
+    rules:
+    - id: plasmid_evidence_assessed
+      kind: equals
+      field: plasmid_evidence_assessed
+      expected: true
+      severity: warning
+      missing_message: "Assess assembly fragmentation and prediction uncertainty; sequence classification alone does not prove complete plasmid structure."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Assess assembly fragmentation and prediction uncertainty; sequence classification alone does not prove complete plasmid structure."
+
+  bacterial_illumina_plasmid_replicon:
+    fields:
+      plasmid_evidence_assessed:
+        type: boolean
+        label: "Plasmid prediction evidence assessed?"
+        description: "Assess assembly fragmentation and prediction uncertainty; sequence classification alone does not prove complete plasmid structure."
+    rules:
+    - id: plasmid_evidence_assessed
+      kind: equals
+      field: plasmid_evidence_assessed
+      expected: true
+      severity: warning
+      missing_message: "Assess assembly fragmentation and prediction uncertainty; sequence classification alone does not prove complete plasmid structure."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Assess assembly fragmentation and prediction uncertainty; sequence classification alone does not prove complete plasmid structure."
+
+  bacterial_illumina_plasmid_genomad:
+    fields:
+      plasmid_evidence_assessed:
+        type: boolean
+        label: "Plasmid prediction evidence assessed?"
+        description: "Assess assembly fragmentation and prediction uncertainty; sequence classification alone does not prove complete plasmid structure."
+    rules:
+    - id: plasmid_evidence_assessed
+      kind: equals
+      field: plasmid_evidence_assessed
+      expected: true
+      severity: warning
+      missing_message: "Assess assembly fragmentation and prediction uncertainty; sequence classification alone does not prove complete plasmid structure."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Assess assembly fragmentation and prediction uncertainty; sequence classification alone does not prove complete plasmid structure."
+
+  metagenome_illumina_plasmid_plasx:
+    fields:
+      plasmid_evidence_assessed:
+        type: boolean
+        label: "Plasmid prediction evidence assessed?"
+        description: "Assess assembly fragmentation and prediction uncertainty; sequence classification alone does not prove complete plasmid structure."
+    rules:
+    - id: plasmid_evidence_assessed
+      kind: equals
+      field: plasmid_evidence_assessed
+      expected: true
+      severity: warning
+      missing_message: "Assess assembly fragmentation and prediction uncertainty; sequence classification alone does not prove complete plasmid structure."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Assess assembly fragmentation and prediction uncertainty; sequence classification alone does not prove complete plasmid structure."
