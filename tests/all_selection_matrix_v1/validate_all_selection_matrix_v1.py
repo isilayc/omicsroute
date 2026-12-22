@@ -11,6 +11,7 @@ if str(ROOT) not in sys.path:
 
 from engine.context_intake import RAW_READS, get_data_state_options, get_goal_availability
 from engine.dependencies import validate_workflow
+from engine.workflow_research import SIGNALS, canonical_operation
 from engine.recommender import (
     build_workflow,
     get_goal_options,
@@ -34,6 +35,7 @@ def main():
     selectable_goals = 0
     strategy_count = 0
     build_count = 0
+    fully_mapped = partly_mapped = unmapped = 0
     dependency_invalid = []
     dead_ends = []
 
@@ -86,6 +88,16 @@ def main():
                             )
                             continue
                         build_count += 1
+                        mapped = [
+                            canonical_operation(step["operation"]) in SIGNALS
+                            for step in workflow["steps"]
+                        ]
+                        if all(mapped):
+                            fully_mapped += 1
+                        elif any(mapped):
+                            partly_mapped += 1
+                        else:
+                            unmapped += 1
                         report = validate_workflow(
                             workflow["id"], workflow_override=workflow
                         )
@@ -106,6 +118,8 @@ def main():
     print(f"Selectable goal contexts: {selectable_goals}")
     print(f"Strategies checked: {strategy_count}")
     print(f"Workflows built: {build_count}")
+    print("Literature vocabulary (all / some / no steps mapped): "
+          f"{fully_mapped} / {partly_mapped} / {unmapped}")
     print(f"Dependency-invalid catalogue cases: {len(dependency_invalid)}")
     if dependency_invalid:
         print("NOTE: these remain catalogue-hardening items, not UI dead-ends.")

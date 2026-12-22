@@ -1132,12 +1132,9 @@ function WorkflowLiteraturePanel({ research }) {
   const data = research.data || {};
   const supported = data.planned_operations_with_literature_signal || 0;
   const planned = data.planned_operation_count || 0;
-  const fraction =
-    data.planner_alignment_fraction === null ||
-    data.planner_alignment_fraction === undefined
-      ? "—"
-      : `${Math.round(Number(data.planner_alignment_fraction) * 100)}%`;
-
+  const assessed = data.assessed_operation_count;
+  const hasText = data.searchable_paper_count > 0;
+  const partial = Boolean(data.partial_errors?.length);
   const plannedRows = (data.operation_support || []).filter(
     (item) => item.planned
   );
@@ -1149,26 +1146,36 @@ function WorkflowLiteraturePanel({ research }) {
       <div className="workflow-literature-head">
         <div>
           <span className="section-number">
-            Literature-supported workflow structure
+            Workflow literature search
           </span>
-          <h3>How much of this route is visible in retrieved literature?</h3>
+          <h3>Which operations are mentioned in titles or abstracts?</h3>
         </div>
-        <StatusPill status="pass">Researched</StatusPill>
+        <StatusPill status={partial || !assessed ? "warning" : "not_defined"}>
+          {!hasText ? "No searchable text" : partial ? "Partial search" :
+            !assessed ? "Not assessed" : "Search complete"}
+        </StatusPill>
       </div>
 
       <p className="workflow-literature-copy">
-        This is a workflow-level evidence layer, separate from tool-level
-        evidence. It checks which analysis operations recur in publications
-        for the selected context. Literature co-occurrence does not infer
-        executable step order; artifact and dependency rules still control
-        the technical route.
+        We look for predefined keywords in the retrieved titles and abstracts.
+        A mention does not validate a method and does not infer executable step order.
+        Repeated operations and equivalent labels count once.
       </p>
 
       <div className="literature-metrics">
         <Metric label="Retrieved papers" value={data.paper_count || 0} />
         <Metric label="Planned operations" value={planned} />
-        <Metric label="With literature signal" value={supported} />
-        <Metric label="Operation evidence coverage" value={fraction} />
+        <Metric label="Operations assessed" value={assessed ?? "—"} />
+        <Metric label="Operations with matches" value={assessed ? supported : "—"} />
+      </div>
+
+      <div className="muted-copy">
+        Papers with searchable text: {data.searchable_paper_count ?? "—"}.{" "}
+        {data.title_only_paper_count > 0 &&
+          `Title only, no abstract: ${data.title_only_paper_count}. `}
+        {data.unmapped_operations?.length > 0 &&
+          `Operations without keywords: ${data.unmapped_operations.length}. `}
+        {data.error || null}
       </div>
 
       {data.partial_errors?.length ? (
@@ -1210,35 +1217,48 @@ function WorkflowLiteraturePanel({ research }) {
                 <div>
                   <strong>{item.label}</strong>
                   <small>
-                    {item.supporting_paper_count > 0
+                    {item.assessment === "unmapped"
+                      ? "No keyword list for this operation"
+                      : item.assessment === "no_text"
+                      ? "No title or abstract available to check"
+                      : item.supporting_paper_count > 0
                       ? `${item.supporting_paper_count} publication${
                           item.supporting_paper_count === 1 ? "" : "s"
                         } with a matching title/abstract signal`
                       : "No matching signal in the retrieved titles/abstracts"}
                   </small>
+                  {item.papers?.length > 0 && (
+                    <details>
+                      <summary>View matched terms and papers (up to 5)</summary>
+                      {item.papers.map((paper, index) => (
+                        <p key={index}>
+                          {paper.matched_fields
+                            ? Object.entries(paper.matched_fields)
+                                .map(([field, terms]) => `${prettyId(field)}: ${terms.join(", ")}`)
+                                .join(" · ")
+                            : paper.matched_signals.join(", ")} · {" "}
+                          {paper.url ? (
+                            <a href={paper.url} target="_blank" rel="noreferrer">
+                              {paper.title || "Open publication"}
+                            </a>
+                          ) : paper.title || "Untitled publication"}
+                        </p>
+                      ))}
+                    </details>
+                  )}
                 </div>
               </div>
 
-              <StatusPill
-                status={
-                  item.confidence === "strong" ||
-                  item.confidence === "moderate"
-                    ? "pass"
-                    : item.confidence === "limited"
-                    ? "warning"
-                    : "not_defined"
-                }
-              >
-                {item.confidence === "none"
-                  ? "No signal retrieved"
-                  : `${prettyId(item.confidence)} signal`}
+              <StatusPill status="not_defined">
+                {item.assessment === "matched" ? "Mentioned" :
+                  item.assessment === "no_match" ? "No match" : "Not assessed"}
               </StatusPill>
             </div>
           ))
         )}
       </div>
 
-      <div className="literature-candidates">
+      {hasText && <div className="literature-candidates">
         <strong>Literature signals not currently in route</strong>
 
         {!candidates.length ? (
@@ -1253,7 +1273,7 @@ function WorkflowLiteraturePanel({ research }) {
                 <strong>{item.label}</strong>
                 <span>
                   Seen in {item.supporting_paper_count} retrieved
-                  publications · {prettyId(item.confidence)} support
+                  publications
                 </span>
               </div>
               <StatusPill status="warning">Needs validation</StatusPill>
@@ -1267,10 +1287,10 @@ function WorkflowLiteraturePanel({ research }) {
           context-specific validation. Zero title/abstract matches also do not
           mean that an existing planned step is unnecessary.
         </small>
-      </div>
+      </div>}
 
       <details className="literature-papers">
-        <summary>View retrieved publications and search queries</summary>
+        <summary>View search queries and up to 12 retrieved publications</summary>
         <div>
           {(data.queries || []).length ? (
             <div className="mini-list">
@@ -1958,6 +1978,7 @@ export default function HomePage() {
 
   const [inspection, setInspection] = useState(null);
   const [workflowResearch, setWorkflowResearch] = useState(null);
+  const planVersion = useRef(0);
   const [datasetProfile, setDatasetProfile] = useState({});
   const [computeProfile, setComputeProfile] = useState(DEFAULT_COMPUTE);
   const [workflowBusy, setWorkflowBusy] = useState(false);
@@ -2177,6 +2198,7 @@ export default function HomePage() {
   ]);
 
   function resetWorkflowState() {
+    planVersion.current += 1;
     setInspection(null);
     setWorkflowResearch(null);
     setDatasetProfile({});
@@ -2252,6 +2274,7 @@ export default function HomePage() {
   async function loadWorkflowResearch() {
     if (!goal || !strategyId) return;
 
+    const version = planVersion.current;
     setWorkflowResearch({ loading: true });
 
     try {
@@ -2259,11 +2282,13 @@ export default function HomePage() {
         workflowResearchPayload()
       );
 
+      if (version !== planVersion.current) return;
       setWorkflowResearch({
         loading: false,
         data,
       });
     } catch (err) {
+      if (version !== planVersion.current) return;
       setWorkflowResearch({
         loading: false,
         error: err.message,
@@ -2274,11 +2299,14 @@ export default function HomePage() {
 
   async function handleBuild() {
     if (!goal || !strategyId) return;
+    const version = planVersion.current;
     setWorkflowBusy(true);
     setGlobalError("");
 
     try {
       const result = await inspectWorkflow(inspectionPayload());
+      if (version !== planVersion.current) return;
+      planVersion.current += 1;
       setInspection(result);
 
       // Workflow-level literature research is intentionally non-blocking.
@@ -2295,7 +2323,7 @@ export default function HomePage() {
         });
       }
     } catch (err) {
-      setGlobalError(err.message);
+      if (version === planVersion.current) setGlobalError(err.message);
     } finally {
       setWorkflowBusy(false);
     }
@@ -2303,6 +2331,7 @@ export default function HomePage() {
 
   async function refreshInspection(overrides = {}) {
     if (!inspection) return;
+    const version = planVersion.current;
     setWorkflowBusy(true);
     setGlobalError("");
 
@@ -2310,9 +2339,10 @@ export default function HomePage() {
       const result = await inspectWorkflow(
         inspectionPayload(overrides)
       );
+      if (version !== planVersion.current) return;
       setInspection(result);
     } catch (err) {
-      setGlobalError(err.message);
+      if (version === planVersion.current) setGlobalError(err.message);
     } finally {
       setWorkflowBusy(false);
     }
@@ -2735,7 +2765,10 @@ export default function HomePage() {
                           strategyId === item.id && "selected"
                         )}
                         type="button"
-                        onClick={() => setStrategyId(item.id)}
+                        onClick={() => {
+                          if (item.id !== strategyId) resetWorkflowState();
+                          setStrategyId(item.id);
+                        }}
                       >
                         <strong>{item.name}</strong>
                         {item.description ? <p>{item.description}</p> : null}

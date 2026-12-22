@@ -280,7 +280,7 @@ workflows:
             a general random-effects longitudinal model.
   metagenome_illumina_mag_single:
     operations:
-      mag_taxonomy:
+      mag_taxonomy: &mag_taxonomy_fit
         gtdbtk:
           fit: strong
           rationale: GTDB-Tk remains the preferred standardized bacterial/archaeal MAG taxonomy route when its reference
@@ -302,23 +302,10 @@ workflows:
             example GTDB or NCBI).
   metagenome_illumina_mag_coassembly:
     operations:
-      mag_taxonomy:
-        gtdbtk:
-          fit: strong
-          rationale: GTDB-Tk remains the preferred standardized bacterial/archaeal MAG taxonomy route when its reference
-            package and domain assumptions are satisfied.
-          database_requirement: Use the GTDB-Tk reference package compatible with the installed GTDB-Tk version.
-        catbat:
-          fit: supported
-          rationale: BAT is a direct MAG/bin taxonomic-classification alternative based on protein evidence and
-            LCA-style taxonomic assignment. It is useful when GTDB-Tk cannot be run, but the methodology and taxonomy
-            framework are not identical to GTDB-Tk.
-          database_requirement: Use a CAT/BAT-compatible database built from an appropriate NCBI or GTDB reference
-            source.
-        sourmash:
-          fit: supported
-          rationale: sourmash tax genome can classify genome/MAG queries from gather results against a genome collection.
-            It is an independent sketch/containment-based alternative rather than a drop-in reproduction of GTDB-Tk's
-            phylogenomic classifier.
-          database_requirement: Use an appropriate sourmash genome collection plus matching taxonomy metadata (for
-            example GTDB or NCBI).
+      mag_taxonomy: *mag_taxonomy_fit
+  metagenome_illumina_ont_hybrid_mag:
+    operations:
+      mag_taxonomy: *mag_taxonomy_fit
+  metagenome_illumina_pacbio_hybrid_mag:
+    operations:
+      mag_taxonomy: *mag_taxonomy_fit

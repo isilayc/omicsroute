@@ -4,7 +4,7 @@
 
 🌐 **Public beta:** https://omicsroute.vercel.app
 
-> **Status:** `v0.1.0-beta.1` — public beta. OmicsRoute plans workflows; it does not execute the underlying bioinformatics tools.
+> **Status:** Public beta. OmicsRoute plans workflows; it does not execute the underlying bioinformatics tools.
 
 ## What OmicsRoute does
 
@@ -94,6 +94,11 @@ Before the `v0.1.0-beta.1` public-beta milestone, the catalogue/backend coverage
 
 These are **internal regression and consistency checks**, not an independent scientific gold-standard benchmark.
 
+See the [reproducible audit and independent evaluation protocol](tests/publication_v1/README.md).
+Workflow literature results are title/abstract keyword matches. An operation
+without a keyword list or searchable text is unassessed. Mentions do not
+demonstrate method suitability, execution order or scientific accuracy.
+
 ## Run locally
 
 ### Backend
@@ -148,14 +153,10 @@ app.py                  Legacy/alternative Streamlit interface
 
 ## Deployment
 
-The current public beta is deployed as:
-
-- **Frontend:** Vercel
-- **Backend:** Render
-
-See `DEPLOY_PUBLIC_BETA.md` for deployment details.
-
-The free backend may require a short cold-start period after inactivity. This is an infrastructure limitation rather than a workflow-engine requirement.
+The public beta uses a single Vercel project. [vercel.json](vercel.json) runs
+[build_vercel.py](build_vercel.py) to export the Next.js frontend into
+`web_static/`. The browser calls the FastAPI application at the same origin.
+The older split-host deployment instructions do not describe this build.
 
 ## Feedback
 
