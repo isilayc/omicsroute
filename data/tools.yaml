@@ -2278,7 +2278,7 @@ iphop:
   community: high
   bioconda: true
   container: true
-  galaxy: false
+  galaxy: true
   nfcore: false
 prodigal_gv:
   name: Prodigal-gv
