@@ -956,6 +956,10 @@ checkm2:
   evidence:
   - type: reference_for_review
     url: https://github.com/chklovski/CheckM2
+  database:
+    required: true
+    footprint: variable_high
+  large_downloads: true
 
 gtdbtk:
   compute:
@@ -968,6 +972,10 @@ gtdbtk:
   evidence:
   - type: reference_for_review
     url: https://ecogenomics.github.io/GTDBTk/
+  database:
+    required: true
+    footprint: variable_high
+  large_downloads: true
 
 genomad:
   compute:
@@ -980,6 +988,10 @@ genomad:
   evidence:
   - type: reference_for_review
     url: https://portal.nersc.gov/genomad/
+  database:
+    required: true
+    footprint: variable_high
+  large_downloads: true
 
 virsorter2:
   compute:
@@ -1004,6 +1016,10 @@ iphop:
   evidence:
   - type: reference_for_review
     url: https://bitbucket.org/srouxjgi/iphop/
+  database:
+    required: true
+    footprint: variable_high
+  large_downloads: true
 
 eggnog_mapper:
   compute:
@@ -1016,6 +1032,10 @@ eggnog_mapper:
   evidence:
   - type: reference_for_review
     url: http://eggnog-mapper.embl.de/
+  database:
+    required: true
+    footprint: variable_high
+  large_downloads: true
 
 interproscan:
   compute:
@@ -1028,6 +1048,10 @@ interproscan:
   evidence:
   - type: reference_for_review
     url: https://github.com/ebi-pf-team/interproscan6
+  database:
+    required: true
+    footprint: variable_high
+  large_downloads: true
 
 busco:
   compute:
@@ -1052,6 +1076,10 @@ humann:
   evidence:
   - type: reference_for_review
     url: https://github.com/biobakery/humann
+  database:
+    required: true
+    footprint: variable_high
+  large_downloads: true
 
 dramv:
   compute:
@@ -1217,3 +1245,492 @@ rmats:
   evidence:
   - type: reference_for_review
     url: https://github.com/Xinglab/rmats-turbo
+
+nanoplot:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+quast:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+mlst:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+pymlst:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+plasmidfinder:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+abricate:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+tximport:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+fgsea:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+jgi_depth:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+prodigal_gv:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+vsearch_sintax:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+bakta:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+  database:
+    required: true
+    footprint: variable_high
+  large_downloads: true
+
+prokka:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+amrfinderplus:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+resfinder:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+virulencefinder:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+fastani:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+mobsuite:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+phispy:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+deeparg:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+  database:
+    required: true
+    footprint: variable_high
+  large_downloads: true
+
+rgi:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+  database:
+    required: true
+    footprint: variable_high
+  large_downloads: true
+
+vclust:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+plasx:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+sample2markers:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+qiime2_diversity:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+ancombc:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+edger:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+clusterprofiler:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+dada2_taxonomy:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+decipher_idtaxa:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+mothur_classify_seqs:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+sourmash:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+sourmash_eukaryotic:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+emu:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+panaroo:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+ppanggolin:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+iqtree2:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+raxmlng:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+pathofact2:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+strainphlan:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+qiime2_feature_classifier:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+qiime2_phylogeny:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+merqury:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+blobtoolkit:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+edta:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+repeatmodeler:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+repeatmasker:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+braker:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+augustus:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+mummer4:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+syri:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+sortmerna:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+
+catbat:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
