@@ -938,3 +938,723 @@ workflow_constraints:
       pass_message: The design contains biological replication within conditions.
       fail_message: Without biological replication, differential inference is generally unreliable or unsupported
         by standard dispersion-estimation workflows.
+
+  amplicon_illumina_16s:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_16s_qiime2_asv:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_16s_nfcore:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_16s_frogs:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_16s_lotus2:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_16s_obitools4:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_16s_mothur:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_16s_vsearch_otu:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_16s_qiime2_otu:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_16s_silvangs:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_18s:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_18s_qiime2_asv:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_18s_nfcore:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_18s_frogs:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_18s_lotus2:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_18s_obitools4:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_18s_mothur:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_18s_vsearch_otu:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_18s_qiime2_otu:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_18s_silvangs:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_its:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_its_qiime2_asv:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_its_nfcore:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_its_frogs:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_its_lotus2:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_its_obitools4:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_its_mothur:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_its_vsearch_otu:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  amplicon_illumina_its_qiime2_otu:
+    fields:
+      amplicon_marker_confirmed:
+        type: boolean
+        label: "Target marker and primer region confirmed?"
+        description: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+    rules:
+    - id: amplicon_marker_confirmed
+      kind: equals
+      field: amplicon_marker_confirmed
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference. Interpret results cautiously until resolved."
+
+  bacterial_illumina_variant_analysis:
+    fields:
+      variant_reference_appropriate:
+        type: boolean
+        label: "Reference suitable for variant calling?"
+        description: "Confirm reference relatedness, coordinate consistency and appropriate organism-specific ploidy settings."
+    rules:
+    - id: variant_reference_appropriate
+      kind: equals
+      field: variant_reference_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm reference relatedness, coordinate consistency and appropriate organism-specific ploidy settings."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm reference relatedness, coordinate consistency and appropriate organism-specific ploidy settings. Interpret results cautiously until resolved."
+
+  eukaryotic_genome_illumina_variant_analysis:
+    fields:
+      variant_reference_appropriate:
+        type: boolean
+        label: "Reference suitable for variant calling?"
+        description: "Confirm reference relatedness, coordinate consistency and appropriate organism-specific ploidy settings."
+    rules:
+    - id: variant_reference_appropriate
+      kind: equals
+      field: variant_reference_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm reference relatedness, coordinate consistency and appropriate organism-specific ploidy settings."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm reference relatedness, coordinate consistency and appropriate organism-specific ploidy settings. Interpret results cautiously until resolved."
+
+  metagenome_illumina_resistome_deeparg:
+    fields:
+      arg_database_scope_appropriate:
+        type: boolean
+        label: "ARG reference database and reporting scope appropriate?"
+        description: "Confirm database scope, evidence thresholds and normalization match the intended resistome comparison."
+    rules:
+    - id: arg_database_scope_appropriate
+      kind: equals
+      field: arg_database_scope_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm database scope, evidence thresholds and normalization match the intended resistome comparison."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm database scope, evidence thresholds and normalization match the intended resistome comparison. Interpret results cautiously until resolved."
+
+  metagenome_illumina_resistome_rgi:
+    fields:
+      arg_database_scope_appropriate:
+        type: boolean
+        label: "ARG reference database and reporting scope appropriate?"
+        description: "Confirm database scope, evidence thresholds and normalization match the intended resistome comparison."
+    rules:
+    - id: arg_database_scope_appropriate
+      kind: equals
+      field: arg_database_scope_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm database scope, evidence thresholds and normalization match the intended resistome comparison."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm database scope, evidence thresholds and normalization match the intended resistome comparison. Interpret results cautiously until resolved."
+
+  metagenome_illumina_resistome_amrplusplus:
+    fields:
+      arg_database_scope_appropriate:
+        type: boolean
+        label: "ARG reference database and reporting scope appropriate?"
+        description: "Confirm database scope, evidence thresholds and normalization match the intended resistome comparison."
+    rules:
+    - id: arg_database_scope_appropriate
+      kind: equals
+      field: arg_database_scope_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm database scope, evidence thresholds and normalization match the intended resistome comparison."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm database scope, evidence thresholds and normalization match the intended resistome comparison. Interpret results cautiously until resolved."
+
+  bulk_transcriptome_ont_alignment_based:
+    fields:
+      long_read_rna_protocol_known:
+        type: boolean
+        label: "Long-read RNA library protocol and processing state known?"
+        description: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method."
+    rules:
+    - id: long_read_rna_protocol_known
+      kind: equals
+      field: long_read_rna_protocol_known
+      expected: true
+      severity: warning
+      missing_message: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method. Interpret results cautiously until resolved."
+
+  bulk_transcriptome_ont_transcript_assembly:
+    fields:
+      long_read_rna_protocol_known:
+        type: boolean
+        label: "Long-read RNA library protocol and processing state known?"
+        description: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method."
+    rules:
+    - id: long_read_rna_protocol_known
+      kind: equals
+      field: long_read_rna_protocol_known
+      expected: true
+      severity: warning
+      missing_message: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method. Interpret results cautiously until resolved."
+
+  bulk_transcriptome_ont_alternative_splicing:
+    fields:
+      long_read_rna_protocol_known:
+        type: boolean
+        label: "Long-read RNA library protocol and processing state known?"
+        description: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method."
+    rules:
+    - id: long_read_rna_protocol_known
+      kind: equals
+      field: long_read_rna_protocol_known
+      expected: true
+      severity: warning
+      missing_message: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method. Interpret results cautiously until resolved."
+
+  bulk_transcriptome_pacbio_alignment_based:
+    fields:
+      long_read_rna_protocol_known:
+        type: boolean
+        label: "Long-read RNA library protocol and processing state known?"
+        description: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method."
+    rules:
+    - id: long_read_rna_protocol_known
+      kind: equals
+      field: long_read_rna_protocol_known
+      expected: true
+      severity: warning
+      missing_message: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method. Interpret results cautiously until resolved."
+
+  bulk_transcriptome_pacbio_transcript_assembly:
+    fields:
+      long_read_rna_protocol_known:
+        type: boolean
+        label: "Long-read RNA library protocol and processing state known?"
+        description: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method."
+    rules:
+    - id: long_read_rna_protocol_known
+      kind: equals
+      field: long_read_rna_protocol_known
+      expected: true
+      severity: warning
+      missing_message: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method. Interpret results cautiously until resolved."
+
+  bulk_transcriptome_pacbio_alternative_splicing:
+    fields:
+      long_read_rna_protocol_known:
+        type: boolean
+        label: "Long-read RNA library protocol and processing state known?"
+        description: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method."
+    rules:
+    - id: long_read_rna_protocol_known
+      kind: equals
+      field: long_read_rna_protocol_known
+      expected: true
+      severity: warning
+      missing_message: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm library type and processed read format are appropriate for the selected alignment and isoform method. Interpret results cautiously until resolved."
+
+  metagenome_illumina_taxonomy_prokaryotic:
+    fields:
+      taxonomy_database_scope_appropriate:
+        type: boolean
+        label: "Taxonomic database covers intended organisms?"
+        description: "Confirm database taxonomic scope matches the organisms and reporting resolution of interest."
+    rules:
+    - id: taxonomy_database_scope_appropriate
+      kind: equals
+      field: taxonomy_database_scope_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm database taxonomic scope matches the organisms and reporting resolution of interest."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm database taxonomic scope matches the organisms and reporting resolution of interest. Interpret results cautiously until resolved."
+
+  metagenome_illumina_taxonomy_eukaryotic:
+    fields:
+      taxonomy_database_scope_appropriate:
+        type: boolean
+        label: "Taxonomic database covers intended organisms?"
+        description: "Confirm database taxonomic scope matches the organisms and reporting resolution of interest."
+    rules:
+    - id: taxonomy_database_scope_appropriate
+      kind: equals
+      field: taxonomy_database_scope_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm database taxonomic scope matches the organisms and reporting resolution of interest."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm database taxonomic scope matches the organisms and reporting resolution of interest. Interpret results cautiously until resolved."
+
+  metagenome_illumina_taxonomy_broad:
+    fields:
+      taxonomy_database_scope_appropriate:
+        type: boolean
+        label: "Taxonomic database covers intended organisms?"
+        description: "Confirm database taxonomic scope matches the organisms and reporting resolution of interest."
+    rules:
+    - id: taxonomy_database_scope_appropriate
+      kind: equals
+      field: taxonomy_database_scope_appropriate
+      expected: true
+      severity: warning
+      missing_message: "Confirm database taxonomic scope matches the organisms and reporting resolution of interest."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm database taxonomic scope matches the organisms and reporting resolution of interest. Interpret results cautiously until resolved."
+
+  amplicon_illumina_alpha_nonphylogenetic:
+    fields:
+      feature_table_comparable:
+        type: boolean
+        label: "Feature table suitable for diversity comparison?"
+        description: "Confirm consistent feature definitions and a justified treatment of sequencing depth and compositionality."
+    rules:
+    - id: feature_table_comparable
+      kind: equals
+      field: feature_table_comparable
+      expected: true
+      severity: warning
+      missing_message: "Confirm consistent feature definitions and a justified treatment of sequencing depth and compositionality."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm consistent feature definitions and a justified treatment of sequencing depth and compositionality. Interpret results cautiously until resolved."
+
+  amplicon_illumina_beta_nonphylogenetic:
+    fields:
+      feature_table_comparable:
+        type: boolean
+        label: "Feature table suitable for diversity comparison?"
+        description: "Confirm consistent feature definitions and a justified treatment of sequencing depth and compositionality."
+    rules:
+    - id: feature_table_comparable
+      kind: equals
+      field: feature_table_comparable
+      expected: true
+      severity: warning
+      missing_message: "Confirm consistent feature definitions and a justified treatment of sequencing depth and compositionality."
+      pass_message: The user confirms the declared requirement.
+      fail_message: "Confirm consistent feature definitions and a justified treatment of sequencing depth and compositionality. Interpret results cautiously until resolved."
