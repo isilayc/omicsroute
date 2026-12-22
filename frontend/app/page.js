@@ -33,6 +33,8 @@ const DEFAULT_COMPUTE = {
   free_disk_gb: 100,
   dataset_scale: "Moderate",
   internet: "Normal",
+  download_mbps: "",
+  database_download_gb: "",
   gpu_available: false,
   wsl_available: false,
   container_available: false,
@@ -798,6 +800,15 @@ function ComputePanel({
               options={["Small", "Moderate", "Large"]}
             />
 
+            <label className="field">
+              <span>Effective download speed (Mbps, optional)</span>
+              <input type="number" min="0.1" step="0.1" value={computeProfile.download_mbps ?? ""} onChange={(event) => setComputeProfile(current => ({...current, download_mbps: event.target.value}))}/>
+            </label>
+            <label className="field">
+              <span>Database download size (GB, optional scenario)</span>
+              <input type="number" min="0.1" step="0.1" value={computeProfile.database_download_gb ?? ""} onChange={(event) => setComputeProfile(current => ({...current, database_download_gb: event.target.value}))}/>
+              {Number(computeProfile.download_mbps)>0 && Number(computeProfile.database_download_gb)>0 && <span>Estimated transfer: {(Number(computeProfile.database_download_gb)*8000/Number(computeProfile.download_mbps)/3600).toFixed(1)} hours. Excludes unpacking and indexing.</span>}
+            </label>
             <SelectField
               label="Internet / download capacity"
               value={computeProfile.internet}
@@ -1545,9 +1556,10 @@ function ToolCard({
                     <div key={route.type}>
                       <p><strong>{route.label}</strong></p>
                       <p>{route.reason}</p>
-                      {route.type === "galaxy" && <p>Integration: {route.integration_status === "wrapper_verified" ? "Tool Shed wrapper verified" : "Catalogue record only"} · Hosted instance and database: not verified</p>}
+                      {route.type === "galaxy" && <p>Integration: {route.integration_status === "wrapper_verified" ? "Tool Shed wrapper verified" : "Catalogue record only"} · Database readiness: not verified</p>}
                       {(route.instances || []).map((instance) => <p key={`${instance.server}/${instance.tool_id}`}><a href={`${instance.server}/?tool_id=${encodeURIComponent(instance.tool_id)}`} target="_blank" rel="noreferrer">{instance.server} · {instance.version || "Version unknown"} ↗</a> · Database unverified</p>)}
                       {route.inventory_checked_at && <p>Inventory checked: {route.inventory_checked_at}</p>}
+                      {route.type === "galaxy" && <p>Hybrid execution option: keep compatible upstream steps local, upload only the required intermediate input, run this step remotely, then download its output for compatible downstream steps. Verify formats, versions, privacy and quotas before transfer.</p>}
                       {route.wrapper_url && <p><a href={route.wrapper_url} target="_blank" rel="noreferrer">Galaxy Tool Shed evidence ↗</a></p>}
                       {route.url && <a href={route.url} target="_blank" rel="noreferrer">Explore service ↗</a>}
                     </div>
