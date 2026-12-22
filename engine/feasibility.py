@@ -911,13 +911,17 @@ def evaluate_operational_feasibility(
     # Execution routes are advisory; hosted availability is instance-specific.
     execution_routes = []
     if bool(user_profile.get("web_services_allowed", True)) and internet_mode != "offline":
-        if tool.get("galaxy") and (warnings or blockers):
+        hosted = (metadata.get("hosted_execution") or {}).get("galaxy") or {}
+        if (tool.get("galaxy") or hosted.get("integration_status") == "wrapper_verified") and (warnings or blockers):
             execution_routes.append({
                 "type": "galaxy",
                 "label": "Check hosted Galaxy execution",
                 "url": "https://usegalaxy.eu/",
                 "reason": "A Galaxy integration is recorded. Check the instance, tool version, configured database, upload size and quota before transferring intermediate files.",
-                "availability": "unverified"
+                "availability": hosted.get("instance_status", "unverified"),
+                "integration_status": hosted.get("integration_status", "catalogue_only"),
+                "wrapper_url": hosted.get("wrapper_url"),
+                "database_status": hosted.get("database_status", "unverified")
             })
     if user_profile.get("hpc_available") and (warnings or blockers):
         execution_routes.append({
