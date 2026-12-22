@@ -908,6 +908,25 @@ def evaluate_operational_feasibility(
             "This is an online-only service, but the compute profile does not allow web-service execution."
         )
 
+    # Execution routes are advisory; hosted availability is instance-specific.
+    execution_routes = []
+    if bool(user_profile.get("web_services_allowed", True)) and internet_mode != "offline":
+        if tool.get("galaxy") and (warnings or blockers):
+            execution_routes.append({
+                "type": "galaxy",
+                "label": "Check hosted Galaxy execution",
+                "url": "https://usegalaxy.eu/",
+                "reason": "A Galaxy integration is recorded. Check the instance, tool version, configured database, upload size and quota before transferring intermediate files.",
+                "availability": "unverified"
+            })
+    if user_profile.get("hpc_available") and (warnings or blockers):
+        execution_routes.append({
+            "type": "hpc",
+            "label": "Consider HPC execution",
+            "reason": "Check installed references, available resources and queue limits.",
+            "availability": "user_reported"
+        })
+
     if blockers:
 
         status = (
@@ -952,5 +971,6 @@ def evaluate_operational_feasibility(
         "warnings": warnings,
         "blockers": blockers,
         "details": metadata,
-        "operation": operation
+        "operation": operation,
+        "execution_routes": execution_routes
     }
