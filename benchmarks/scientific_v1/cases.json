@@ -1,0 +1,38 @@
+[
+  {
+    "id": "P01",
+    "status": "pending_source_verification",
+    "input": {},
+    "reference_operations": []
+  },
+  {
+    "id": "P02",
+    "status": "pending_source_verification",
+    "input": {},
+    "reference_operations": []
+  },
+  {
+    "id": "P03",
+    "status": "pending_source_verification",
+    "input": {},
+    "reference_operations": []
+  },
+  {
+    "id": "P04",
+    "status": "pending_source_verification",
+    "input": {},
+    "reference_operations": []
+  },
+  {
+    "id": "P05",
+    "status": "pending_source_verification",
+    "input": {},
+    "reference_operations": []
+  },
+  {
+    "id": "P06",
+    "status": "pending_source_verification",
+    "input": {},
+    "reference_operations": []
+  }
+]
