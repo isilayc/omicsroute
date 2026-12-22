@@ -105,7 +105,7 @@ function StatusPill({ status, children }) {
     children ||
     {
       ready: "Ready",
-      needs_input: "Needs input",
+      needs_input: "More information needed",
       already_satisfied: "Already satisfied",
       unavailable: "Unavailable",
       pass: "PASS",
@@ -701,7 +701,7 @@ function ComputePanel({
 
   return (
     <details className="control-details" open>
-      <summary>💻 Computer / compute environment</summary>
+      <summary>💻 My computing resources</summary>
 
       <div className="details-body">
         <label className="toggle-row">
@@ -716,18 +716,16 @@ function ComputePanel({
             }
           />
           <div>
-            <strong>Use my compute environment when ranking tools</strong>
+            <strong>Consider my computer when suggesting tools</strong>
             <span>
-              Practical execution fit stays separate from scientific
-              suitability.
+              Computer requirements do not change whether a tool is scientifically suitable.
             </span>
           </div>
         </label>
 
         {!enabled ? (
           <div className="notice info">
-            Operational re-ranking is off. OmicsRoute keeps the current
-            scientific/technical ranking.
+            Computer requirements are not included in the ranking.
           </div>
         ) : (
           <div className="form-grid three">
@@ -1390,6 +1388,7 @@ function ToolCard({
   biotools,
   onEvidence,
   onBioTools,
+  expertView = false,
 }) {
   const [open, setOpen] = useState(false);
   const assessment = tool._assessment || {};
@@ -1403,7 +1402,7 @@ function ToolCard({
   const roleLabel = isParallel
     ? "Parallel branch"
     : rank === 1
-    ? "Top-ranked"
+    ? "Top recommendation"
     : rank
     ? `Rank ${rank}`
     : "Candidate";
@@ -1450,7 +1449,8 @@ function ToolCard({
         <div className="tool-detail">
           {tool.description ? <p>{tool.description}</p> : null}
 
-          <div className="score-panel">
+          <details className="score-panel" open={expertView}>
+            <summary>How this tool was ranked</summary>
             <div className="score-total">
               <span>OmicsRoute recommendation score</span>
               <strong>{Number(score.total || 0)}/100</strong>
@@ -1482,7 +1482,7 @@ function ToolCard({
               feasibility remain separate layers and do not numerically hide
               a scientific mismatch.
             </p>
-          </div>
+          </details>
 
           <div className="detail-grid">
             <div>
@@ -1516,27 +1516,27 @@ function ToolCard({
 
           {dependency.status === "blocked" ? (
             <div className="notice error-notice">
-              <strong>Technical prerequisite artifact is missing.</strong>
+              <strong>A required input file is missing.</strong>
               {(dependency.missing || []).map((item) => (
                 <span key={item.id}>• {item.label}</span>
               ))}
             </div>
           ) : dependency.status === "unknown" ? (
             <div className="notice warning">
-              Tool I/O dependency metadata is not fully defined.
+              Required inputs and outputs are not fully documented.
             </div>
           ) : null}
 
           <ConstraintReport
             report={constraint}
-            title="Dataset suitability"
+            title="Is my data suitable?"
           />
 
           {assessment.compute_profile_enabled &&
           operational.status !== "not_evaluated" ? (
             <div className="assessment-report">
               <div className="assessment-report-head">
-                <strong>Operational feasibility</strong>
+                <strong>Can I run this tool?</strong>
                 <StatusPill status={operational.status} />
               </div>
 
@@ -1546,12 +1546,10 @@ function ToolCard({
               {(operational.warnings || []).map((item) => (
                 <p key={item}>⚠️ {item}</p>
               ))}
-              {(operational.reasons || []).map((item) => (
-                <p key={item}>• {item}</p>
-              ))}
+              {(operational.reasons || []).length > 0 && <details open={expertView}><summary>Technical reasons</summary>{(operational.reasons || []).map(item => <p key={item}>• {item}</p>)}</details>}
               {(operational.execution_routes || []).length > 0 && (
                 <div>
-                  <strong>Alternative execution routes</strong>
+                  <strong>Where to run</strong>
                   {(operational.execution_routes || []).map((route) => (
                     <div key={route.type}>
                       <p><strong>{route.label}</strong></p>
@@ -1559,7 +1557,7 @@ function ToolCard({
                       {route.type === "galaxy" && <p>Integration: {route.integration_status === "wrapper_verified" ? "Tool Shed wrapper verified" : "Catalogue record only"} · Database readiness: not verified</p>}
                       {(route.instances || []).map((instance) => <p key={`${instance.server}/${instance.tool_id}`}><a href={`${instance.server}/?tool_id=${encodeURIComponent(instance.tool_id)}`} target="_blank" rel="noreferrer">{instance.server} · {instance.version || "Version unknown"} ↗</a> · Database unverified</p>)}
                       {route.inventory_checked_at && <p>Inventory checked: {route.inventory_checked_at}</p>}
-                      {route.type === "galaxy" && <p>Hybrid execution option: keep compatible upstream steps local, upload only the required intermediate input, run this step remotely, then download its output for compatible downstream steps. Verify formats, versions, privacy and quotas before transfer.</p>}
+                      {route.type === "galaxy" && <p>Save time by running only this step online. Upload its input and download its results to continue locally. Check file formats, versions, privacy and storage limits first.</p>}
                       {route.wrapper_url && <p><a href={route.wrapper_url} target="_blank" rel="noreferrer">Galaxy Tool Shed evidence ↗</a></p>}
                       {route.url && <a href={route.url} target="_blank" rel="noreferrer">Explore service ↗</a>}
                     </div>
@@ -1588,10 +1586,10 @@ function ToolCard({
               </a>
             ) : null}
             <button type="button" onClick={onEvidence}>
-              📚 Search literature evidence
+              📚 Find related papers
             </button>
             <button type="button" onClick={onBioTools}>
-              🌐 Load live bio.tools metadata
+              🌐 Look up tool information
             </button>
           </div>
 
@@ -1678,7 +1676,7 @@ function RecoveryPanel({ recovery }) {
         <strong>Additional dataset information required</strong>
         <p>{recovery.message}</p>
         {recovery.pending_tools?.length ? (
-          <span>Needs input: {recovery.pending_tools.join(", ")}</span>
+          <span>More information needed: {recovery.pending_tools.join(", ")}</span>
         ) : null}
       </div>
     );
@@ -1993,6 +1991,7 @@ function AboutPanel() {
 }
 
 export default function HomePage() {
+  const [expertView, setExpertView] = useState(false);
   const [apiState, setApiState] = useState("checking");
   const [globalError, setGlobalError] = useState("");
 
@@ -2838,7 +2837,7 @@ export default function HomePage() {
               <div className="section-head compact">
                 <div>
                   <span className="section-number">Suitability</span>
-                  <h2>Dataset suitability & reference guidance</h2>
+                  <h2>Check your data and references</h2>
                 </div>
               </div>
 
@@ -2937,6 +2936,7 @@ export default function HomePage() {
                 <DecisionPointsPanel points={workflow.decision_points} />
 
                 <div className="workflow-steps">
+                  <label className="mini-toggle"><input type="checkbox" checked={expertView} onChange={event => setExpertView(event.target.checked)}/> Expert view — show ranking details</label>
                   {(workflow.steps || []).map((step, stepIndex) => (
                     <article
                       className="workflow-step"
@@ -2955,7 +2955,7 @@ export default function HomePage() {
                           <span className="mode-badge">
                             {step.mode === "parallel"
                               ? "Run in parallel"
-                              : "Ranked alternatives"}
+                              : "Choose one tool"}
                           </span>
                         </div>
 
@@ -2977,6 +2977,7 @@ export default function HomePage() {
                                 tool={tool}
                                 operation={step.operation}
                                 stepMode={step.mode}
+                                expertView={expertView}
                                 evidence={evidenceByKey[key]}
                                 biotools={biotoolsByKey[key]}
                                 onEvidence={() =>
