@@ -1644,6 +1644,18 @@ function DecisionPointsPanel({ points }) {
 function RecoveryPanel({ recovery }) {
   if (!recovery) return null;
 
+  if (recovery.status === "needs_input") {
+    return (
+      <div className="recovery recovery-bad">
+        <strong>Additional dataset information required</strong>
+        <p>{recovery.message}</p>
+        {recovery.pending_tools?.length ? (
+          <span>Needs input: {recovery.pending_tools.join(", ")}</span>
+        ) : null}
+      </div>
+    );
+  }
+
   if (recovery.status === "continue") {
     return (
       <div className="recovery recovery-good">
