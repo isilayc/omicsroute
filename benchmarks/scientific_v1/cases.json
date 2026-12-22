@@ -1,9 +1,27 @@
 [
   {
     "id": "P01",
-    "status": "pending_single_end_route_verification",
-    "input": {},
-    "reference_operations": []
+    "status": "ready",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10960398/",
+    "scope": "Dai et al. 2024; 16S upstream integrated ASV route only; downstream diversity excluded from this partial pilot. Route chosen for integrated ASV objective, not independent of tool knowledge.",
+    "input": {
+      "sample_type": "Amplicon",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "16S rRNA analysis",
+      "workflow_id": "amplicon_illumina_16s_qiime2_asv",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "amplicon_end_to_end",
+        "tool_ids": [
+          "qiime2_asv_workflow"
+        ],
+        "required": true
+      }
+    ],
+    "replaces": "https://doi.org/10.1371/journal.pone.0291540"
   },
   {
     "id": "P02",
@@ -158,20 +176,112 @@
   },
   {
     "id": "P04",
-    "status": "pending_platform_verification",
-    "input": {},
-    "reference_operations": []
+    "status": "ready",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12766990/",
+    "scope": "Viral contig assembly and identification only; multiple predictors used jointly, any-match metric is partial and not full pipeline agreement.",
+    "input": {
+      "sample_type": "Virome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Viral sequence detection",
+      "workflow_id": "virome_illumina_viral_detection",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "cutadapt"
+        ],
+        "required": true
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "megahit"
+        ],
+        "required": true
+      },
+      {
+        "operation": "viral_sequence_detection",
+        "tool_ids": [
+          "virsorter2",
+          "deepvirfinder",
+          "vibrant"
+        ],
+        "required": true
+      }
+    ],
+    "replaces": "https://www.nature.com/articles/s41597-026-07491-x"
   },
   {
     "id": "P05",
-    "status": "pending_source_verification",
-    "input": {},
-    "reference_operations": []
+    "status": "ready",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10491379/",
+    "scope": "Whole Genome and Plasmid Sequencing; assembly, annotation and assembly QC only.",
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Whole genome characterization",
+      "workflow_id": "bacterial_illumina_wgs",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "spades"
+        ],
+        "required": true
+      },
+      {
+        "operation": "assembly_qc",
+        "tool_ids": [
+          "quast"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_annotation",
+        "tool_ids": [
+          "prokka"
+        ],
+        "required": true
+      }
+    ],
+    "replaces": "https://www.mdpi.com/2079-7737/12/3/358"
   },
   {
     "id": "P06",
     "status": "pending_bacterial_rna_route_verification",
-    "input": {},
-    "reference_operations": []
+    "source": "https://doi.org/10.3389/fpubh.2020.00451",
+    "scope": "Bacterial differential expression; no forced eukaryotic route",
+    "input_facts": {
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "read_length": 150,
+      "organism": "Acinetobacter baumannii"
+    },
+    "reference_operations": [
+      {
+        "operation": "read_mapping",
+        "tool_ids": [
+          "bwa_mem"
+        ]
+      },
+      {
+        "operation": "expression_quantification",
+        "tool_ids": [
+          "salmon"
+        ]
+      },
+      {
+        "operation": "differential_expression",
+        "tool_ids": [
+          "deseq2"
+        ]
+      }
+    ]
   }
 ]
