@@ -734,3 +734,131 @@ workflow_constraints:
       pass_message: The design contains biological replication within conditions.
       fail_message: Without biological replication, differential inference is generally unreliable or unsupported
         by standard dispersion-estimation workflows.
+
+  bacterial_illumina_ont_hybrid:
+    fields:
+      hybrid_reads_same_source:
+        type: boolean
+        label: "Short and long reads from the same biological source?"
+        description: "Confirm that both sequencing datasets represent the same isolate or biological specimen."
+    rules:
+    - id: hybrid_reads_same_source
+      kind: equals
+      field: hybrid_reads_same_source
+      expected: true
+      severity: block
+      missing_message: "Confirm that both sequencing datasets represent the same isolate or biological specimen."
+      pass_message: "The declared dataset requirement is satisfied."
+      fail_message: "Do not combine reads from different biological sources in this isolate/genome hybrid assembly route."
+
+  bacterial_illumina_pacbio_hybrid:
+    fields:
+      hybrid_reads_same_source:
+        type: boolean
+        label: "Short and long reads from the same biological source?"
+        description: "Confirm that both sequencing datasets represent the same isolate or biological specimen."
+    rules:
+    - id: hybrid_reads_same_source
+      kind: equals
+      field: hybrid_reads_same_source
+      expected: true
+      severity: block
+      missing_message: "Confirm that both sequencing datasets represent the same isolate or biological specimen."
+      pass_message: "The declared dataset requirement is satisfied."
+      fail_message: "Do not combine reads from different biological sources in this isolate/genome hybrid assembly route."
+
+  eukaryotic_genome_illumina_ont_hybrid:
+    fields:
+      hybrid_reads_same_source:
+        type: boolean
+        label: "Short and long reads from the same biological source?"
+        description: "Confirm that both sequencing datasets represent the same isolate or biological specimen."
+    rules:
+    - id: hybrid_reads_same_source
+      kind: equals
+      field: hybrid_reads_same_source
+      expected: true
+      severity: block
+      missing_message: "Confirm that both sequencing datasets represent the same isolate or biological specimen."
+      pass_message: "The declared dataset requirement is satisfied."
+      fail_message: "Do not combine reads from different biological sources in this isolate/genome hybrid assembly route."
+
+  amplicon_illumina_alpha_phylogenetic:
+    fields:
+      rooted_tree_matches_features:
+        type: boolean
+        label: "Rooted tree matches the feature table?"
+        description: "Confirm that the rooted phylogenetic tree includes the feature identifiers used in the table."
+    rules:
+    - id: rooted_tree_matches_features
+      kind: equals
+      field: rooted_tree_matches_features
+      expected: true
+      severity: block
+      missing_message: "Confirm that the rooted phylogenetic tree includes the feature identifiers used in the table."
+      pass_message: "The declared dataset requirement is satisfied."
+      fail_message: "Phylogenetic diversity requires a suitable rooted tree containing the feature identifiers."
+
+  amplicon_illumina_beta_phylogenetic:
+    fields:
+      rooted_tree_matches_features:
+        type: boolean
+        label: "Rooted tree matches the feature table?"
+        description: "Confirm that the rooted phylogenetic tree includes the feature identifiers used in the table."
+    rules:
+    - id: rooted_tree_matches_features
+      kind: equals
+      field: rooted_tree_matches_features
+      expected: true
+      severity: block
+      missing_message: "Confirm that the rooted phylogenetic tree includes the feature identifiers used in the table."
+      pass_message: "The declared dataset requirement is satisfied."
+      fail_message: "Phylogenetic diversity requires a suitable rooted tree containing the feature identifiers."
+
+  eukaryotic_genome_comparative_genomics:
+    fields:
+      chromosome_level_assemblies:
+        type: boolean
+        label: "Both assemblies suitable for chromosome-level comparison?"
+        description: "Confirm chromosome-scale assemblies suitable for the curated pairwise SyRI route."
+    rules:
+    - id: chromosome_level_assemblies
+      kind: equals
+      field: chromosome_level_assemblies
+      expected: true
+      severity: warning
+      missing_message: "Confirm chromosome-scale assemblies suitable for the curated pairwise SyRI route."
+      pass_message: "The declared dataset requirement is satisfied."
+      fail_message: "Fragmented assemblies can confound chromosome-level synteny and rearrangement interpretation."
+
+  bulk_transcriptome_functional_enrichment:
+    fields:
+      appropriate_enrichment_background:
+        type: boolean
+        label: "Appropriate gene universe defined?"
+        description: "Confirm that the background represents genes eligible for selection in the analysis."
+    rules:
+    - id: appropriate_enrichment_background
+      kind: equals
+      field: appropriate_enrichment_background
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the background represents genes eligible for selection in the analysis."
+      pass_message: "The declared dataset requirement is satisfied."
+      fail_message: "An inappropriate background can bias over-representation results; use the eligible gene universe where applicable."
+
+  bulk_transcriptome_pathway_analysis:
+    fields:
+      appropriate_enrichment_background:
+        type: boolean
+        label: "Appropriate gene universe defined?"
+        description: "Confirm that the background represents genes eligible for selection in the analysis."
+    rules:
+    - id: appropriate_enrichment_background
+      kind: equals
+      field: appropriate_enrichment_background
+      expected: true
+      severity: warning
+      missing_message: "Confirm that the background represents genes eligible for selection in the analysis."
+      pass_message: "The declared dataset requirement is satisfied."
+      fail_message: "An inappropriate background can bias over-representation results; use the eligible gene universe where applicable."
