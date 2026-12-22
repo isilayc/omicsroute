@@ -12,7 +12,6 @@
     "scope": "MAG coassembly branch only; Methods Shotgun Data",
     "input": {
       "sample_type": "Metagenome",
-      "data_state": "raw_reads",
       "sequencing": "Illumina",
       "read_type": "Paired-end",
       "goal": "MAG reconstruction",
@@ -66,9 +65,96 @@
   },
   {
     "id": "P03",
-    "status": "pending_platform_and_mag_strategy_verification",
-    "input": {},
-    "reference_operations": []
+    "status": "ready",
+    "source": "https://doi.org/10.1186/s40168-024-01847-4",
+    "scope": "Methods: DNA extraction and shotgun metagenomic sequencing; MAG assembly method 2 single-sample branch; downstream shared steps. Host removal and dereplication included as required operations even if absent.",
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "MAG reconstruction",
+      "workflow_id": "metagenome_illumina_mag_single",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "fastp"
+        ],
+        "required": true
+      },
+      {
+        "operation": "host_read_removal",
+        "tool_ids": [
+          "bwa_mem"
+        ],
+        "required": true
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "idba_ud"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_mapping",
+        "tool_ids": [
+          "bwa_mem"
+        ],
+        "required": true
+      },
+      {
+        "operation": "alignment_processing",
+        "tool_ids": [
+          "samtools"
+        ],
+        "required": true
+      },
+      {
+        "operation": "coverage_estimation",
+        "tool_ids": [
+          "jgi_depth"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_binning",
+        "tool_ids": [
+          "metabat2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "mag_quality",
+        "tool_ids": [
+          "checkm"
+        ],
+        "required": true
+      },
+      {
+        "operation": "bin_refinement",
+        "tool_ids": [
+          "dastool"
+        ],
+        "required": true
+      },
+      {
+        "operation": "mag_dereplication",
+        "tool_ids": [
+          "drep"
+        ],
+        "required": true
+      },
+      {
+        "operation": "mag_taxonomy",
+        "tool_ids": [
+          "gtdbtk"
+        ],
+        "required": true
+      }
+    ]
   },
   {
     "id": "P04",
