@@ -1545,6 +1545,8 @@ function ToolCard({
                     <div key={route.type}>
                       <p><strong>{route.label}</strong></p>
                       <p>{route.reason}</p>
+                      {route.type === "galaxy" && <p>Integration: {route.integration_status === "wrapper_verified" ? "Tool Shed wrapper verified" : "Catalogue record only"} · Hosted instance and database: not verified</p>}
+                      {route.wrapper_url && <p><a href={route.wrapper_url} target="_blank" rel="noreferrer">Galaxy Tool Shed evidence ↗</a></p>}
                       {route.url && <a href={route.url} target="_blank" rel="noreferrer">Explore service ↗</a>}
                     </div>
                   ))}
