@@ -1,5 +1,6 @@
 from pathlib import Path
 import os
+import json
 
 import yaml
 
@@ -910,9 +911,15 @@ def evaluate_operational_feasibility(
 
     # Execution routes are advisory; hosted availability is instance-specific.
     execution_routes = []
+    try:
+        inventory = json.loads((DATA_DIR / "galaxy_inventory.json").read_text(encoding="utf-8"))
+        hosted_matches = inventory.get("tools", {}).get(tool_id, [])
+    except (OSError, ValueError, TypeError, AttributeError):
+        inventory, hosted_matches = {}, []
+
     if bool(user_profile.get("web_services_allowed", True)) and internet_mode != "offline":
         hosted = (metadata.get("hosted_execution") or {}).get("galaxy") or {}
-        if (tool.get("galaxy") or hosted.get("integration_status") == "wrapper_verified") and (warnings or blockers):
+        if (hosted_matches or tool.get("galaxy") or hosted.get("integration_status") == "wrapper_verified") and (warnings or blockers):
             execution_routes.append({
                 "type": "galaxy",
                 "label": "Check hosted Galaxy execution",
@@ -921,7 +928,9 @@ def evaluate_operational_feasibility(
                 "availability": hosted.get("instance_status", "unverified"),
                 "integration_status": hosted.get("integration_status", "catalogue_only"),
                 "wrapper_url": hosted.get("wrapper_url"),
-                "database_status": hosted.get("database_status", "unverified")
+                "database_status": hosted.get("database_status", "unverified"),
+                "instances": hosted_matches,
+                "inventory_checked_at": inventory.get("checked_at")
             })
     if user_profile.get("hpc_available") and (warnings or blockers):
         execution_routes.append({
