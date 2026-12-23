@@ -33,6 +33,14 @@ fastp:
     produces:
     - cleaned_paired_fastq_collection
     - qc_report_collection
+  - requires:
+    - rna_fastq
+    produces:
+    - cleaned_rna_fastq
+  - requires:
+    - rna_fastq_collection
+    produces:
+    - cleaned_rna_fastq_collection
 cutadapt:
   routes:
   - requires:
@@ -51,6 +59,14 @@ cutadapt:
     - paired_fastq_collection
     produces:
     - cleaned_paired_fastq_collection
+  - requires:
+    - rna_fastq
+    produces:
+    - cleaned_rna_fastq
+  - requires:
+    - rna_fastq_collection
+    produces:
+    - cleaned_rna_fastq_collection
 nanoplot:
   routes:
   - requires:
@@ -1057,6 +1073,11 @@ eggnog_mapper:
     - orthology_database
     produces:
     - functional_annotation_table
+  - requires:
+    - metagenome_protein_fasta
+    - eggnog_database
+    produces:
+    - functional_annotation_table
 dramv:
   routes:
   - requires:
@@ -1520,3 +1541,68 @@ sourmash_eukaryotic:
         - reference_genome_sketch_database
       produces:
         - organism_identification_report
+trimmomatic:
+  routes:
+  - requires:
+    - paired_fastq
+    produces:
+    - cleaned_paired_fastq
+  - requires:
+    - single_fastq
+    produces:
+    - cleaned_single_fastq
+  - requires:
+    - paired_fastq_collection
+    produces:
+    - cleaned_paired_fastq_collection
+  - requires:
+    - rna_fastq
+    produces:
+    - cleaned_rna_fastq
+  - requires:
+    - rna_fastq_collection
+    produces:
+    - cleaned_rna_fastq_collection
+unicycler_short:
+  routes:
+  - requires:
+    - paired_fastq
+    produces:
+    - genome_fasta
+  - requires:
+    - paired_fastq_collection
+    produces:
+    - genome_fasta_collection
+checkm:
+  routes:
+  - requires:
+    - mag_bins
+    produces:
+    - mag_quality_report
+htseq_count:
+  routes:
+  - requires:
+    - sorted_rna_bam
+    - gene_annotation_gtf
+    produces:
+    - gene_count_matrix
+  - requires:
+    - sorted_rna_bam_collection
+    - gene_annotation_gtf
+    produces:
+    - gene_count_matrix
+prodigal:
+  routes:
+  - requires:
+    - metagenome_contigs_fasta
+    produces:
+    - metagenome_protein_fasta
+    - metagenome_cds_fasta
+drep:
+  routes:
+  - requires:
+    - mag_bins
+    - mag_quality_report
+    produces:
+    - dereplicated_mag_bins
+    - mag_cluster_membership

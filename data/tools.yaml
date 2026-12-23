@@ -7,6 +7,8 @@ fastqc:
   - Bacterial isolate
   - Eukaryotic genome
   - Metagenome
+  - Bulk transcriptome
+  - Virome
   sequencing:
   - Illumina
   read_types:
@@ -33,6 +35,7 @@ fastp:
   - Eukaryotic genome
   - Metagenome
   - Virome
+  - Bulk transcriptome
   sequencing:
   - Illumina
   read_types:
@@ -60,6 +63,8 @@ cutadapt:
   - Bacterial isolate
   - Metagenome
   - Amplicon
+  - Bulk transcriptome
+  - Virome
   sequencing:
   - Illumina
   read_types:
@@ -3591,3 +3596,137 @@ sourmash_eukaryotic:
   container: true
   galaxy: false
   nfcore: false
+trimmomatic:
+  name: Trimmomatic
+  description: Illumina adapter and quality trimming; keep surviving paired reads together and record adapter and clipping
+    parameters. Use library-appropriate adapters.
+  operations:
+  - read_preprocessing
+  sample_types:
+  - Bacterial isolate
+  - Eukaryotic genome
+  - Metagenome
+  - Virome
+  - Bulk transcriptome
+  sequencing:
+  - Illumina
+  read_types:
+  - Paired-end
+  - Single-end
+  input:
+  - FASTQ
+  output:
+  - Trimmed paired or single FASTQ
+  - Unpaired reads when applicable
+  official_docs: https://github.com/usadellab/Trimmomatic
+  maintenance: active
+  community: high
+  bioconda: true
+  repository: https://github.com/usadellab/Trimmomatic
+unicycler_short:
+  name: Unicycler (Illumina-only)
+  description: Read-pair-only bacterial assembly using Unicycler. Short reads alone cannot establish complete circular
+    replicons. This mode is not a hybrid assembly.
+  operations:
+  - genome_assembly
+  sample_types:
+  - Bacterial isolate
+  sequencing:
+  - Illumina
+  read_types:
+  - Paired-end
+  input:
+  - Paired FASTQ
+  output:
+  - Genome FASTA
+  official_docs: https://github.com/rrwick/Unicycler
+  maintenance: active
+  community: high
+  bioconda: true
+  repository: https://github.com/rrwick/Unicycler
+checkm:
+  name: CheckM v1
+  description: Marker-based bacterial/archaeal genome completeness and contamination estimates. Legacy reproducibility
+    or complementary assessment; CheckM2 remains the modern default. Estimates are not interchangeable across versions.
+  operations:
+  - mag_quality
+  sample_types:
+  - Metagenome
+  sequencing:
+  - Any
+  read_types:
+  - Any
+  input:
+  - MAG bins
+  output:
+  - Completeness and contamination report
+  official_docs: https://ecogenomics.github.io/CheckM/
+  maintenance: legacy
+  community: high
+  bioconda: true
+htseq_count:
+  name: HTSeq-count
+  description: Strand-aware gene-level read counting using alignment and gene annotation; configure feature type, ID
+    and paired-end handling. Raw count matrix is suitable for count-based differential expression.
+  operations:
+  - gene_quantification
+  sample_types:
+  - Bulk transcriptome
+  sequencing:
+  - Illumina
+  read_types:
+  - Paired-end
+  - Single-end
+  input:
+  - Sorted RNA-seq BAM
+  - Gene annotation GTF/GFF
+  output:
+  - Gene count matrix
+  official_docs: https://htseq.readthedocs.io/en/latest/counting.html
+  maintenance: active
+  community: high
+  bioconda: true
+prodigal:
+  name: Prodigal (metagenomic mode)
+  description: Predict microbial protein-coding genes on metagenomic contigs in metagenomic mode. Not suitable as a generic
+    eukaryotic or viral gene caller.
+  operations:
+  - gene_prediction
+  sample_types:
+  - Metagenome
+  sequencing:
+  - Any
+  read_types:
+  - Any
+  input:
+  - Metagenomic contigs FASTA
+  output:
+  - Protein FASTA
+  - CDS FASTA
+  - Gene coordinates
+  official_docs: https://github.com/hyattpd/Prodigal
+  maintenance: active
+  community: high
+  bioconda: true
+drep:
+  name: dRep
+  description: Cluster similar microbial genomes and select representative MAGs based on quality and ANI. Set completeness,
+    contamination, ANI and coverage thresholds explicitly and retain cluster membership.
+  operations:
+  - mag_dereplication
+  sample_types:
+  - Metagenome
+  sequencing:
+  - Any
+  read_types:
+  - Any
+  input:
+  - MAG FASTA bins
+  - MAG quality report
+  output:
+  - Representative MAG set
+  - Cluster membership
+  official_docs: https://github.com/MrOlm/drep
+  maintenance: active
+  community: high
+  bioconda: true

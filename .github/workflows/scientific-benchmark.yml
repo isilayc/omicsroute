@@ -7,6 +7,10 @@ on:
       - 'scripts/scientific_benchmark.py'
       - 'benchmarks/scientific_v1/cases.json'
       - 'benchmarks/scientific_v1/real_world_40.json'
+      - 'data/**'
+      - 'engine/**'
+      - 'api/**'
+      - 'tests/test_literature_concordance_routes.py'
       - '.github/workflows/scientific-benchmark.yml'
 permissions:
   contents: read
@@ -19,6 +23,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -p test_literature_concordance_routes.py -v
       - run: python -m scripts.scientific_benchmark --cases benchmarks/scientific_v1/cases.json --out benchmark-results
       - uses: actions/upload-artifact@v4
         if: always()

@@ -1755,3 +1755,72 @@ catbat:
     dataset_scaling: high
   notes:
   - "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+trimmomatic:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - Provisional qualitative planning estimate; not a measured benchmark.
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/usadellab/Trimmomatic
+unicycler_short:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: very_high
+  notes:
+  - Provisional qualitative planning estimate; not a measured benchmark.
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/rrwick/Unicycler
+checkm:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - Provisional qualitative planning estimate; not a measured benchmark.
+  evidence:
+  - type: reference_for_review
+    url: https://ecogenomics.github.io/CheckM/
+  database:
+    required: true
+    footprint: variable_high
+htseq_count:
+  compute:
+    cpu_demand: moderate
+    memory_demand: moderate
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - Provisional qualitative planning estimate; not a measured benchmark.
+  evidence:
+  - type: reference_for_review
+    url: https://htseq.readthedocs.io/en/latest/counting.html
+prodigal:
+  compute:
+    cpu_demand: low
+    memory_demand: low
+    disk_demand: moderate
+    dataset_scaling: high
+  notes:
+  - Provisional qualitative planning estimate; not a measured benchmark.
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/hyattpd/Prodigal
+drep:
+  compute:
+    cpu_demand: high
+    memory_demand: high
+    disk_demand: high
+    dataset_scaling: high
+  notes:
+  - Provisional qualitative planning estimate; not a measured benchmark.
+  evidence:
+  - type: reference_for_review
+    url: https://github.com/MrOlm/drep

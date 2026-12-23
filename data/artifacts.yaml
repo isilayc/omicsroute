@@ -473,3 +473,27 @@ reference_genome_sketch_database:
   label: Curated reference genome sketch database
 organism_identification_report:
   label: Organism identification / closest reference report
+cleaned_rna_fastq:
+  label: Preprocessed RNA-seq FASTQ
+  provides:
+  - rna_fastq
+  - paired_fastq
+cleaned_rna_fastq_collection:
+  label: Preprocessed RNA-seq sample collection
+  provides:
+  - rna_fastq_collection
+  - paired_fastq_collection
+metagenome_protein_fasta:
+  label: Predicted metagenome protein FASTA
+  provides:
+  - protein_fasta
+metagenome_cds_fasta:
+  label: Predicted metagenome CDS FASTA
+  provides:
+  - fasta_sequence
+dereplicated_mag_bins:
+  label: Representative dereplicated MAG set
+  provides:
+  - mag_bins
+mag_cluster_membership:
+  label: MAG dereplication cluster membership

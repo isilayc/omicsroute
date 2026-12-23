@@ -441,6 +441,21 @@ workflow_constraints:
       missing_message: Enter the number of samples contributing to the coassembly.
       pass_message: The coassembly contains at least two samples.
       fail_message: Use the single-sample MAG route when only one sample is being assembled.
+  metagenome_illumina_mag_coassembly_dereplication:
+    fields:
+      coassembly_sample_count:
+        type: integer
+        label: Number of samples in the coassembly
+        description: Number of biologically compatible metagenomic samples contributing reads to the shared coassembly.
+    rules:
+    - id: mag_coassembly_multiple_samples
+      kind: numeric_min
+      field: coassembly_sample_count
+      min_value: 2
+      severity: block
+      missing_message: Enter the number of samples contributing to the coassembly.
+      pass_message: The coassembly contains at least two samples.
+      fail_message: Use the single-sample MAG route when only one sample is being assembled.
   bulk_transcriptome_illumina_differential_expression_alignment:
     fields:
       condition_count:
