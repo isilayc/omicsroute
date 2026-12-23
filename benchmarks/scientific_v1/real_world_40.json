@@ -329,5 +329,232 @@
         "required": true
       }
     ]
+  },
+  {
+    "id": "HA01",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "amplicon",
+    "source": "https://doi.org/10.1093/ismejo/wrae168",
+    "title": "Gut particle size and microbial ecology",
+    "methods": "16S ribosomal ribonucleic acid gene amplicon sequencing",
+    "scope": "MiniSeq paired-end, V4; peer-reviewed version of initial preprint. Modular ASV upstream scope.",
+    "screening": {
+      "query": "16S rRNA amplicon sequencing bacterial community diversity original research methods Illumina paired end 2023 2024 microbiome",
+      "date": "2026-12-23",
+      "search_result_rank": 3,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Amplicon",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "16S rRNA analysis",
+      "workflow_id": "amplicon_illumina_16s",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "primer_trimming",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "demultiplexing",
+        "tool_ids": [
+          "qiime2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "asv_inference",
+        "tool_ids": [
+          "dada2"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HA02",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "amplicon",
+    "source": "https://doi.org/10.3389/fmicb.2023.1041936",
+    "title": "Fresh produce distribution centers",
+    "methods": "2.4 Bioinformatic analysis",
+    "scope": "MiSeq 2x300, V3-V4; ASV inference and taxonomy; assignment implementation inferred only where explicitly named, otherwise unscored.",
+    "screening": {
+      "query": "16S rRNA amplicon sequencing bacterial community diversity original research methods Illumina paired end 2023 2024 microbiome",
+      "date": "2026-12-23",
+      "search_result_rank": 7,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Amplicon",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "16S rRNA analysis",
+      "workflow_id": "amplicon_illumina_16s",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "asv_inference",
+        "tool_ids": [
+          "dada2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "taxonomy_assignment",
+        "tool_ids": [],
+        "required": true,
+        "note": "GTDB release 95; database named, separate classifier not explicit in retrieved section"
+      }
+    ]
+  },
+  {
+    "id": "HA03",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "amplicon",
+    "source": "https://doi.org/10.1038/s41467-024-44720-6",
+    "title": "Microbiome of human surface organs",
+    "methods": "16S ribosomal RNA gene sequencing; Sequence curation and annotation",
+    "scope": "NovaSeq 2x250, V3-V4; Illumina branch only; Deblur in QIIME2 rather than DADA2. Fixed modular ASV route evaluates mismatch without selecting per tool.",
+    "screening": {
+      "query": "16S rRNA amplicon sequencing bacterial community diversity original research methods Illumina paired end 2023 2024 microbiome",
+      "date": "2026-12-23",
+      "search_result_rank": 20,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Amplicon",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "16S rRNA analysis",
+      "workflow_id": "amplicon_illumina_16s",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "asv_inference",
+        "tool_ids": [
+          "deblur"
+        ],
+        "required": true
+      },
+      {
+        "operation": "taxonomy_assignment",
+        "tool_ids": [],
+        "required": true,
+        "note": "Greengenes 99%; separate classifier not explicitly named"
+      }
+    ]
+  },
+  {
+    "id": "HA04",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "amplicon",
+    "source": "https://doi.org/10.1128/msystems.00627-24",
+    "title": "Clostridia diversity and obesity",
+    "methods": "Figure 2, sequencing and preprocessing workflow",
+    "scope": "MiSeq R1+R2, V4 16S branch only; figure-based extraction, other markers excluded.",
+    "screening": {
+      "query": "16S rRNA amplicon sequencing bacterial community diversity original research methods Illumina paired end 2023 2024 microbiome",
+      "date": "2026-12-23",
+      "search_result_rank": 23,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Amplicon",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "16S rRNA analysis",
+      "workflow_id": "amplicon_illumina_16s",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_merging",
+        "tool_ids": [
+          "flash"
+        ],
+        "required": true
+      },
+      {
+        "operation": "asv_inference",
+        "tool_ids": [
+          "dada2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "taxonomy_assignment",
+        "tool_ids": [
+          "struo"
+        ],
+        "required": true,
+        "note": "Figure labels Struo for classification; database construction vs classifier implementation requires independent review"
+      }
+    ]
+  },
+  {
+    "id": "HA05",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "amplicon",
+    "source": "https://doi.org/10.1128/spectrum.01121-23",
+    "title": "Water chlorination and sourdough starters",
+    "methods": "Sample processing; Processing of 16S rRNA amplicon sequence data",
+    "scope": "MiSeq 2x250, V4; modular ASV upstream scope.",
+    "screening": {
+      "query": "16S rRNA amplicon sequencing bacterial community diversity original research methods Illumina paired end 2023 2024 microbiome",
+      "date": "2026-12-23",
+      "search_result_rank": 29,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Amplicon",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "16S rRNA analysis",
+      "workflow_id": "amplicon_illumina_16s",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "asv_inference",
+        "tool_ids": [
+          "dada2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "taxonomy_assignment",
+        "tool_ids": [
+          "dada2_taxonomy",
+          "decipher_idtaxa"
+        ],
+        "required": true,
+        "note": "both applied in parallel; any-match is partial"
+      }
+    ]
   }
 ]
