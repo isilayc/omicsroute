@@ -1,0 +1,333 @@
+[
+  {
+    "id": "HS01",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "shotgun",
+    "source": "https://doi.org/10.3389/fmicb.2023.1241810",
+    "title": "Juan de Fuca deep-sea sediments",
+    "methods": "Sequencing, assembly, and binning of MAGs; Taxonomic and metabolic analyses",
+    "scope": "NextSeq550, 2x150; sediment metagenome; functional characterization via assembly. The functional route is read-based; published assembly-based operations deliberately retained as possible coverage gaps.",
+    "screening": {
+      "query": "shotgun metagenomic sequencing microbial community functional profiling original research methods Illumina paired end 2023 2024 microbiome",
+      "date": "2026-12-23",
+      "search_result_rank": 8,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Functional profiling",
+      "workflow_id": "metagenome_illumina_functional",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "raw_read_qc",
+        "tool_ids": [
+          "fastqc"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic",
+          "bbduk"
+        ],
+        "required": true,
+        "note": "sequential"
+      },
+      {
+        "operation": "read_merging",
+        "tool_ids": [
+          "flash"
+        ],
+        "required": true
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "megahit"
+        ],
+        "required": true
+      },
+      {
+        "operation": "gene_prediction",
+        "tool_ids": [
+          "prodigal"
+        ],
+        "required": true
+      },
+      {
+        "operation": "functional_profiling",
+        "tool_ids": [
+          "diamond"
+        ],
+        "required": true,
+        "note": "DIAMOND protein searches followed by eggNOG ortholog-group classification; eggNOG database referenced, not an explicit invocation of eggNOG-mapper."
+      }
+    ]
+  },
+  {
+    "id": "HS02",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "shotgun",
+    "source": "https://doi.org/10.3389/fcimb.2022.933523",
+    "title": "Gut microbiome in preeclampsia",
+    "methods": "Sample collection, DNA extraction and shotgun metagenomic sequencing; Bioinformatic analyses",
+    "scope": "NovaSeq 2x150; gut metagenome; MAG-derived functional profiles. MAG intermediates are needed for published functional branch and are retained.",
+    "screening": {
+      "query": "shotgun metagenomic sequencing microbial community functional profiling original research methods Illumina paired end 2023 2024 microbiome",
+      "date": "2026-12-23",
+      "search_result_rank": 10,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Functional profiling",
+      "workflow_id": "metagenome_illumina_functional",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "fastp"
+        ],
+        "required": true
+      },
+      {
+        "operation": "host_read_removal",
+        "tool_ids": [
+          "bowtie2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "megahit"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_binning",
+        "tool_ids": [
+          "metabat2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "mag_quality",
+        "tool_ids": [
+          "checkm"
+        ],
+        "required": true
+      },
+      {
+        "operation": "mag_dereplication",
+        "tool_ids": [
+          "drep"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_mapping",
+        "tool_ids": [
+          "bowtie2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "gene_prediction",
+        "tool_ids": [
+          "prodigal"
+        ],
+        "required": true
+      },
+      {
+        "operation": "functional_profiling",
+        "tool_ids": [
+          "blastkoala"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HS03",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "shotgun",
+    "source": "https://doi.org/10.3390/microorganisms11082052",
+    "title": "Cheddar cheese microbiome",
+    "methods": "2.3 Shotgun Metagenomics Sequencing; 2.4.2 Non-Assembly-Based Metagenomic Sequence Analysis",
+    "scope": "HiSeq 2500 2x125. Non-assembly functional annotation branch scoped separately from MAG and marker-gene branches.",
+    "screening": {
+      "query": "shotgun metagenomic sequencing microbial community functional profiling original research methods Illumina paired end 2023 2024 microbiome",
+      "date": "2026-12-23",
+      "search_result_rank": 13,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Functional profiling",
+      "workflow_id": "metagenome_illumina_functional",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "mg_rast"
+        ],
+        "required": true,
+        "note": "integrated pipeline; QC and filtering via MG-RAST"
+      },
+      {
+        "operation": "functional_profiling",
+        "tool_ids": [
+          "mg_rast"
+        ],
+        "required": true,
+        "note": "SEED functional annotation"
+      }
+    ]
+  },
+  {
+    "id": "HS04",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "shotgun",
+    "source": "https://doi.org/10.1186/s40168-019-0625-6",
+    "title": "Thermal spring microbiome",
+    "methods": "Shotgun sequencing; Functional potential annotation of isolate genomes and MAGs",
+    "scope": "HiSeq 2500 2x100; raw unassembled read functional profiling branch, MAG and isolate branch excluded.",
+    "screening": {
+      "query": "shotgun metagenomic sequencing microbial community functional profiling original research methods Illumina paired end 2023 2024 microbiome",
+      "date": "2026-12-23",
+      "search_result_rank": 24,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Functional profiling",
+      "workflow_id": "metagenome_illumina_functional",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "raw_read_qc",
+        "tool_ids": [
+          "fastq_mcf"
+        ],
+        "required": true
+      },
+      {
+        "operation": "host_read_removal",
+        "tool_ids": [
+          "bowtie2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trim_galore"
+        ],
+        "required": true
+      },
+      {
+        "operation": "functional_profiling",
+        "tool_ids": [
+          "humann"
+        ],
+        "required": true,
+        "note": "HUMAnN2, UniRef90; version-family agreement only"
+      }
+    ]
+  },
+  {
+    "id": "HS05",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "shotgun",
+    "source": "https://doi.org/10.1186/s40793-023-00463-3",
+    "title": "Sinai desert rhizosphere",
+    "methods": "Shotgun sequencing; Metagenomic data assembly and functional annotation",
+    "scope": "HiSeq 2x150; assembly-based community functional analysis; MAG branch excluded from scoring.",
+    "screening": {
+      "query": "shotgun metagenomic sequencing microbial community functional profiling original research methods Illumina paired end 2023 2024 microbiome",
+      "date": "2026-12-23",
+      "search_result_rank": 28,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Functional profiling",
+      "workflow_id": "metagenome_illumina_functional",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "cutadapt"
+        ],
+        "required": true
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "metaspades"
+        ],
+        "required": true,
+        "note": "SPAdes v3.13.1 --meta"
+      },
+      {
+        "operation": "gene_prediction",
+        "tool_ids": [
+          "prodigal"
+        ],
+        "required": true
+      },
+      {
+        "operation": "functional_profiling",
+        "tool_ids": [
+          "diamond"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_mapping",
+        "tool_ids": [
+          "bbmap"
+        ],
+        "required": true
+      },
+      {
+        "operation": "coverage_estimation",
+        "tool_ids": [
+          "jgi_depth"
+        ],
+        "required": true
+      }
+    ]
+  }
+]
