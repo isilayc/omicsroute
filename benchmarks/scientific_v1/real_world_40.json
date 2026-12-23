@@ -556,5 +556,432 @@
         "note": "both applied in parallel; any-match is partial"
       }
     ]
+  },
+  {
+    "id": "HM01",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "MAG",
+    "source": "https://doi.org/10.1186/s40168-018-0556-7",
+    "title": "Freshwater lake biogeochemical cycling",
+    "methods": "Shotgun metagenomic library preparation and sequencing; Metagenomic binning",
+    "scope": "HiSeq 2500 PE150, coassembly; integrated metaWRAP; named component steps extracted; consensus binning not alternatives.",
+    "screening": {
+      "query": "environmental metagenome assembled genomes microbial diversity metagenomic assembly binning methods Illumina paired end original research",
+      "date": "2026-12-23",
+      "search_result_rank": 2,
+      "reference_extraction": "publisher methods",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "MAG reconstruction",
+      "workflow_id": "metagenome_illumina_mag_coassembly",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "metaspades"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_binning",
+        "tool_ids": [
+          "maxbin2",
+          "metabat2",
+          "concoct"
+        ],
+        "required": true,
+        "note": "parallel consensus"
+      },
+      {
+        "operation": "mag_quality",
+        "tool_ids": [
+          "checkm"
+        ],
+        "required": true
+      },
+      {
+        "operation": "mag_taxonomy",
+        "tool_ids": [
+          "megablast",
+          "taxator_tk"
+        ],
+        "required": true,
+        "note": "joint classification"
+      },
+      {
+        "operation": "bin_refinement",
+        "tool_ids": [
+          "metawrap"
+        ],
+        "required": true
+      },
+      {
+        "operation": "bin_reassembly",
+        "tool_ids": [
+          "spades"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HM02",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "MAG",
+    "source": "https://doi.org/10.1038/sdata.2016.50",
+    "title": "Red Sea MAG catalogue",
+    "methods": "Metagenomic sequencing and assembly; Genome binning, refinement, and annotation",
+    "scope": "HiSeq 2000 2x100; individual metagenome assembly; MetaBAT v0.26.1 is distinct from MetaBAT2.",
+    "screening": {
+      "query": "environmental metagenome assembled genomes microbial diversity metagenomic assembly binning methods Illumina paired end original research",
+      "date": "2026-12-23",
+      "search_result_rank": 3,
+      "reference_extraction": "publisher methods",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "MAG reconstruction",
+      "workflow_id": "metagenome_illumina_mag_single",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "prinseq"
+        ],
+        "required": true
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "idba_ud"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_mapping",
+        "tool_ids": [
+          "bwa_mem"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_binning",
+        "tool_ids": [
+          "metabat"
+        ],
+        "required": true
+      },
+      {
+        "operation": "mag_quality",
+        "tool_ids": [
+          "checkm"
+        ],
+        "required": true
+      },
+      {
+        "operation": "bin_refinement",
+        "tool_ids": [
+          "checkm"
+        ],
+        "required": true
+      },
+      {
+        "operation": "bin_reassembly",
+        "tool_ids": [
+          "finishm"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HM03",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "MAG",
+    "source": "https://doi.org/10.1186/s40793-024-00655-5",
+    "title": "Antarctic hydrothermal refugium",
+    "methods": "DNA extraction, library preparation and sequencing; Metagenome assembly and binning",
+    "scope": "Illumina HiSeq 1000 paired-end branch; both individual and coassembled branches; score coassembly and shared downstream, exclude 454. Parallel tools are not interchangeable.",
+    "screening": {
+      "query": "environmental metagenome assembled genomes microbial diversity metagenomic assembly binning methods Illumina paired end original research",
+      "date": "2026-12-23",
+      "search_result_rank": 5,
+      "reference_extraction": "publisher methods",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "MAG reconstruction",
+      "workflow_id": "metagenome_illumina_mag_coassembly",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "bbduk"
+        ],
+        "required": true
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "megahit",
+          "metaspades",
+          "spades"
+        ],
+        "required": true,
+        "note": "parallel assemblies"
+      },
+      {
+        "operation": "read_mapping",
+        "tool_ids": [
+          "bbmap"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_binning",
+        "tool_ids": [
+          "maxbin2",
+          "metabat2"
+        ],
+        "required": true,
+        "note": "parallel"
+      },
+      {
+        "operation": "mag_quality",
+        "tool_ids": [
+          "checkm"
+        ],
+        "required": true
+      },
+      {
+        "operation": "mag_dereplication",
+        "tool_ids": [
+          "drep"
+        ],
+        "required": true
+      },
+      {
+        "operation": "mag_taxonomy",
+        "tool_ids": [
+          "gtdbtk"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HM04",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "MAG",
+    "source": "https://doi.org/10.1038/s41597-020-00617-9",
+    "title": "Leafy greens phytobiome MAGs",
+    "methods": "Metagenomic DNA sequencing and assembly; Genome binning, decontamination and dereplication; Genome quality assessment",
+    "scope": "HiSeq 2500 2x250; coassembly branch selected for pooled niche samples; same downstream pipeline applied.",
+    "screening": {
+      "query": "environmental metagenome assembled genomes microbial diversity metagenomic assembly binning methods Illumina paired end original research",
+      "date": "2026-12-23",
+      "search_result_rank": 7,
+      "reference_extraction": "publisher methods",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "MAG reconstruction",
+      "workflow_id": "metagenome_illumina_mag_coassembly",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "cutadapt",
+          "bbduk"
+        ],
+        "required": true,
+        "note": "sequential"
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "megahit"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_mapping",
+        "tool_ids": [
+          "bowtie2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "alignment_processing",
+        "tool_ids": [
+          "samtools"
+        ],
+        "required": true
+      },
+      {
+        "operation": "coverage_estimation",
+        "tool_ids": [
+          "jgi_depth"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_binning",
+        "tool_ids": [
+          "metabat2",
+          "concoct",
+          "maxbin2"
+        ],
+        "required": true,
+        "note": "parallel"
+      },
+      {
+        "operation": "bin_refinement",
+        "tool_ids": [
+          "dastool",
+          "refinem",
+          "magpurify"
+        ],
+        "required": true,
+        "note": "sequential"
+      },
+      {
+        "operation": "mag_dereplication",
+        "tool_ids": [
+          "drep"
+        ],
+        "required": true
+      },
+      {
+        "operation": "mag_quality",
+        "tool_ids": [
+          "checkm"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HM05",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "MAG",
+    "source": "https://doi.org/10.1038/s41597-020-00656-2",
+    "title": "Bank vole gut MAGs",
+    "methods": "Assembly; Construction of metagenome assembled genomes; Technical Validation",
+    "scope": "HiSeq 4000 2x100; initial individual assemblies then combined contig assembly; coassembly strategy closest but not equivalent. FastQC post-trimming; not raw QC.",
+    "screening": {
+      "query": "environmental metagenome assembled genomes microbial diversity metagenomic assembly binning methods Illumina paired end original research",
+      "date": "2026-12-23",
+      "search_result_rank": 8,
+      "reference_extraction": "publisher methods",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "MAG reconstruction",
+      "workflow_id": "metagenome_illumina_mag_coassembly",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "atropos"
+        ],
+        "required": true
+      },
+      {
+        "operation": "host_read_removal",
+        "tool_ids": [
+          "bowtie2",
+          "samtools"
+        ],
+        "required": true,
+        "note": "sequential"
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "megahit",
+          "minimus2"
+        ],
+        "required": true,
+        "note": "individual assembly plus contig-level assembly"
+      },
+      {
+        "operation": "contig_dereplication",
+        "tool_ids": [
+          "cdhit_est"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_mapping",
+        "tool_ids": [
+          "bowtie2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "coverage_estimation",
+        "tool_ids": [
+          "binsanity"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_binning",
+        "tool_ids": [
+          "binsanity"
+        ],
+        "required": true
+      },
+      {
+        "operation": "mag_quality",
+        "tool_ids": [
+          "checkm",
+          "anvio"
+        ],
+        "required": true,
+        "note": "both tools"
+      },
+      {
+        "operation": "mag_taxonomy",
+        "tool_ids": [
+          "checkm",
+          "anvio"
+        ],
+        "required": true,
+        "note": "both tools"
+      }
+    ]
   }
 ]
