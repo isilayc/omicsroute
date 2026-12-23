@@ -1876,5 +1876,270 @@
         "required": true
       }
     ]
+  },
+  {
+    "id": "HW01",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "WGS",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11577784/",
+    "title": "Genomic characterization of a clonal emergent Salmonella Minnesota lineage in Brazil",
+    "methods": "Illumina NextSeq paired-end; Unicycler 0.5.0, QUAST 5.2.0, Prokka 1.14.6.",
+    "scope": "Short-read isolate assembly and annotation only",
+    "screening": {
+      "query": "bacterial isolate whole genome characterization sequencing genome assembly original research Illumina paired end methods 2023 2024",
+      "date": "2026-12-23",
+      "search_result_rank": 4,
+      "reference_extraction": "publisher or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Whole genome characterization",
+      "workflow_id": "bacterial_illumina_wgs",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "unicycler"
+        ],
+        "required": true
+      },
+      {
+        "operation": "assembly_qc",
+        "tool_ids": [
+          "quast"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_annotation",
+        "tool_ids": [
+          "prokka"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HW02",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "WGS",
+    "source": "https://www.mdpi.com/1422-0067/24/20/15402",
+    "title": "Genome-Scale Characterization of Mycobacterium abscessus Complex Isolates from Portugal",
+    "methods": "INNUca pipeline explicitly uses FastQC, Trimmomatic, SPAdes and Pilon; Kraken2/rMLST screening.",
+    "scope": "Newly sequenced paired-end isolate genomes; excludes downstream AMR and population analysis.",
+    "screening": {
+      "query": "bacterial isolate whole genome characterization sequencing genome assembly original research Illumina paired end methods 2023 2024",
+      "date": "2026-12-23",
+      "search_result_rank": 9,
+      "reference_extraction": "publisher or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Whole genome characterization",
+      "workflow_id": "bacterial_illumina_wgs",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "raw_read_qc",
+        "tool_ids": [
+          "fastqc"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "spades"
+        ],
+        "required": true,
+        "note": "INNUca wrapper explicitly names SPAdes"
+      },
+      {
+        "operation": "genome_polishing",
+        "tool_ids": [
+          "pilon"
+        ],
+        "required": true
+      },
+      {
+        "operation": "contamination_screening",
+        "tool_ids": [
+          "kraken2",
+          "rmlst"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HW03",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "WGS",
+    "source": "https://doi.org/10.1186/s12866-024-03389-z",
+    "title": "Pathogenomics analysis of high-risk clone ST147 multidrug-resistant Klebsiella pneumoniae isolated from a patient in Egypt",
+    "methods": "Paired-end NovaSeq; Trimmomatic, SPAdes, Prokka and PGAP.",
+    "scope": "WGS assembly and annotation only.",
+    "screening": {
+      "query": "bacterial isolate whole genome characterization sequencing genome assembly original research Illumina paired end methods 2023 2024",
+      "date": "2026-12-23",
+      "search_result_rank": 11,
+      "reference_extraction": "publisher or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Whole genome characterization",
+      "workflow_id": "bacterial_illumina_wgs",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "spades"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_annotation",
+        "tool_ids": [
+          "prokka",
+          "pgap"
+        ],
+        "required": true,
+        "note": "Both annotators reported; any-match scoring"
+      }
+    ]
+  },
+  {
+    "id": "HW04",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "WGS",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10434048/",
+    "title": "Widespread Detection of Yersiniabactin Gene Cluster and Its Encoding Integrative Conjugative Elements",
+    "methods": "Illumina paired-end, trimming and assembly in CLC Genomics Workbench; QUAST.",
+    "scope": "Short-read subset only; excludes long-read/hybrid subset and cgMLST.",
+    "screening": {
+      "query": "bacterial isolate whole genome characterization sequencing genome assembly original research Illumina paired end methods 2023 2024",
+      "date": "2026-12-23",
+      "search_result_rank": 27,
+      "reference_extraction": "publisher or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Whole genome characterization",
+      "workflow_id": "bacterial_illumina_wgs",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "clc_genomics_workbench"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "clc_genomics_workbench"
+        ],
+        "required": true
+      },
+      {
+        "operation": "assembly_qc",
+        "tool_ids": [
+          "quast"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HW05",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "WGS",
+    "source": "https://www.mdpi.com/2076-2607/13/1/195",
+    "title": "First Detection and Genomic Characterization of Linezolid-Resistant Enterococcus faecalis Clinical Isolates in Bulgaria",
+    "methods": "Galaxy workflow FastQC, Trimmomatic, SPAdes and QUAST.",
+    "scope": "Short-read WGS reconstruction and quality metrics only.",
+    "screening": {
+      "query": "bacterial isolate whole genome characterization sequencing genome assembly original research Illumina paired end methods 2023 2024",
+      "date": "2026-12-23",
+      "search_result_rank": 35,
+      "reference_extraction": "publisher or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Whole genome characterization",
+      "workflow_id": "bacterial_illumina_wgs",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "raw_read_qc",
+        "tool_ids": [
+          "fastqc"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "spades"
+        ],
+        "required": true
+      },
+      {
+        "operation": "assembly_qc",
+        "tool_ids": [
+          "quast"
+        ],
+        "required": true
+      }
+    ]
   }
 ]
