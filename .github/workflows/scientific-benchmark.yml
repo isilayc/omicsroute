@@ -7,6 +7,7 @@ on:
       - 'scripts/scientific_benchmark.py'
       - 'benchmarks/scientific_v1/cases.json'
       - 'benchmarks/scientific_v1/real_world_40.json'
+      - 'benchmarks/scientific_v1/FRESH_EXPLORATORY_8.json'
       - 'data/**'
       - 'engine/**'
       - 'api/**'
@@ -44,3 +45,17 @@ jobs:
         with:
           name: real-world-cohort
           path: real-world-results
+  fresh-exploratory-cohort:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m scripts.scientific_benchmark --cases benchmarks/scientific_v1/FRESH_EXPLORATORY_8.json --out fresh-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fresh-exploratory-cohort
+          path: fresh-results
