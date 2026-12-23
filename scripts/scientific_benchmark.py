@@ -64,6 +64,22 @@ def main():
                "cases": len(cases), "skipped": skipped, "errors": errors,
                "coverage": metric("covered", [r for r in rows if r["required"]]),
                "top1": metric("top1", rows), "top3": metric("top3", rows)}
+    # Retain the existing global metrics and report domain-level denominators.
+    study_domains = {c["id"]: c.get("domain", "unspecified") for c in cases}
+    summary["by_domain"] = {}
+    for domain in sorted(set(study_domains.values())):
+        subset = [r for r in rows if study_domains[r["study"]] == domain]
+        summary["by_domain"][domain] = {
+            "cases": sum(d == domain for d in study_domains.values()),
+            "coverage": metric("covered", [r for r in subset if r["required"]]),
+            "top1": metric("top1", subset),
+            "top3": metric("top3", subset),
+        }
+    from collections import Counter
+    summary["uncovered_operations"] = dict(Counter(
+        r["operation"] for r in rows if r["required"] and not r["covered"]).most_common())
+    summary["covered_but_no_top3_match"] = dict(Counter(
+        r["operation"] for r in rows if r["covered"] and r["top3"] is False).most_common())
     (args.out / "summary.json").write_text(json.dumps(summary, indent=2))
     fields = ["study","operation","covered","required","expected","recommended","top1","top3","parallel_agreement","scientific_validity","io_compatibility","critical_error"]
     with (args.out / "operations.csv").open("w", newline="") as f:
