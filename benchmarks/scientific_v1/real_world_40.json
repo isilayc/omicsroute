@@ -2141,5 +2141,302 @@
         "required": true
       }
     ]
+  },
+  {
+    "id": "HC01",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "Comparative genomics",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6199293/",
+    "title": "Comparative genomics of clinical strains of Pseudomonas aeruginosa strains isolated from different geographic sites",
+    "methods": "MiSeq paired-end; FastQC, Trimmomatic, SPAdes, Prokka and Roary.",
+    "scope": "New isolate short-read path through pangenome; external finished genomes not scored.",
+    "screening": {
+      "query": "bacterial comparative pangenome analysis bacterial isolates Illumina paired end whole genome sequencing comparative genomic diversity original research methods",
+      "date": "2026-12-23",
+      "search_result_rank": 3,
+      "reference_extraction": "publisher or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Pangenome analysis",
+      "workflow_id": "bacterial_illumina_pangenome",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "raw_read_qc",
+        "tool_ids": [
+          "fastqc"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "spades"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_annotation",
+        "tool_ids": [
+          "prokka"
+        ],
+        "required": true
+      },
+      {
+        "operation": "pangenome_analysis",
+        "tool_ids": [
+          "roary"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HC02",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "Comparative genomics",
+    "source": "https://www.nature.com/articles/s41598-019-54004-5",
+    "title": "An Escherichia coli ST131 pangenome atlas reveals population structure and evolution across 4,071 isolates",
+    "methods": "Public paired-end HiSeq libraries: fastp, Unicycler, QUAST, Prokka, Roary.",
+    "scope": "Illumina subset only; exclude PacBio and separate phylogeny.",
+    "screening": {
+      "query": "bacterial comparative pangenome analysis bacterial isolates Illumina paired end whole genome sequencing comparative genomic diversity original research methods",
+      "date": "2026-12-23",
+      "search_result_rank": 12,
+      "reference_extraction": "publisher or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Pangenome analysis",
+      "workflow_id": "bacterial_illumina_pangenome",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "fastp"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "unicycler"
+        ],
+        "required": true
+      },
+      {
+        "operation": "assembly_qc",
+        "tool_ids": [
+          "quast"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_annotation",
+        "tool_ids": [
+          "prokka"
+        ],
+        "required": true
+      },
+      {
+        "operation": "pangenome_analysis",
+        "tool_ids": [
+          "roary"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HC03",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "Comparative genomics",
+    "source": "https://doi.org/10.1128/msystems.01384-21",
+    "title": "Genomic Diversity of Hospital-Acquired Infections Revealed through Prospective Whole-Genome Sequencing-Based Surveillance",
+    "methods": "NextSeq paired-end, Trim Galore, Kraken v1, SPAdes, Prokka, QUAST and Roary.",
+    "scope": "Illumina subset through gene-content analysis; excludes hybrid and epidemiological analyses.",
+    "screening": {
+      "query": "bacterial comparative pangenome analysis bacterial isolates Illumina paired end whole genome sequencing comparative genomic diversity original research methods",
+      "date": "2026-12-23",
+      "search_result_rank": 13,
+      "reference_extraction": "publisher or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Pangenome analysis",
+      "workflow_id": "bacterial_illumina_pangenome",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trim_galore"
+        ],
+        "required": true
+      },
+      {
+        "operation": "contamination_screening",
+        "tool_ids": [
+          "kraken"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "spades"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_annotation",
+        "tool_ids": [
+          "prokka"
+        ],
+        "required": true
+      },
+      {
+        "operation": "assembly_qc",
+        "tool_ids": [
+          "quast"
+        ],
+        "required": true
+      },
+      {
+        "operation": "pangenome_analysis",
+        "tool_ids": [
+          "roary"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HC04",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "Comparative genomics",
+    "source": "https://doi.org/10.1128/msphere.00836-21",
+    "title": "Genomic Characterization of Imipenem- and Imipenem-Relebactam-Resistant Clinical Isolates of Pseudomonas aeruginosa",
+    "methods": "HiSeq paired-end, Trimmomatic, SPAdes, Prodigal, PPanGGOLiN.",
+    "scope": "Pangenome branch; Prodigal denotes gene prediction rather than full functional annotation.",
+    "screening": {
+      "query": "pangenome comparative genomic analysis clinical isolates Illumina paired-end pangenome analysis original investigation 2024 2023 gene presence absence",
+      "date": "2026-12-23",
+      "search_result_rank": 3,
+      "reference_extraction": "publisher or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Pangenome analysis",
+      "workflow_id": "bacterial_illumina_pangenome",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "spades"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_annotation",
+        "tool_ids": [
+          "prodigal"
+        ],
+        "required": true,
+        "note": "Gene prediction component; functional annotation was separately performed"
+      },
+      {
+        "operation": "pangenome_analysis",
+        "tool_ids": [
+          "ppanggolin"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HC05",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "Comparative genomics",
+    "source": "https://doi.org/10.1080/21505594.2026.2613506",
+    "title": "Pangenomic analysis reveals metabolic adaptation of Haemophilus parainfluenzae to the urogenital tract",
+    "methods": "iSeq/NextSeq paired-end, SPAdes, Prokka, PEPPAN.",
+    "scope": "Pangenome reconstruction from new and public short-read data.",
+    "screening": {
+      "query": "pangenome comparative genomic analysis clinical isolates Illumina paired-end pangenome analysis original investigation 2024 2023 gene presence absence",
+      "date": "2026-12-23",
+      "search_result_rank": 10,
+      "reference_extraction": "publisher or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Pangenome analysis",
+      "workflow_id": "bacterial_illumina_pangenome",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "spades"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_annotation",
+        "tool_ids": [
+          "prokka"
+        ],
+        "required": true
+      },
+      {
+        "operation": "pangenome_analysis",
+        "tool_ids": [
+          "peppan"
+        ],
+        "required": true
+      }
+    ]
   }
 ]
