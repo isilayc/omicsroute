@@ -1303,5 +1303,283 @@
         "required": true
       }
     ]
+  },
+  {
+    "id": "HR01",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "AMR",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11435151/",
+    "title": "Genomic insights into resistant Pseudomonas isolates",
+    "methods": "2.6 Whole-Genome Sequencing; 2.7 Draft Genome Assembly; 2.8 Resistome Analysis",
+    "scope": "NovaSeq 6000 2x150; assembly-based AMR screening.",
+    "screening": {
+      "query": "whole genome sequencing bacterial isolate antimicrobial resistance genomic surveillance original research Illumina paired end methods 2023 2024",
+      "date": "2026-12-23",
+      "search_result_rank": 5,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Antimicrobial resistance detection",
+      "workflow_id": "bacterial_illumina_amr",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "raw_read_qc",
+        "tool_ids": [
+          "fastqc"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "spades"
+        ],
+        "required": true
+      },
+      {
+        "operation": "assembly_qc",
+        "tool_ids": [
+          "quast"
+        ],
+        "required": true
+      },
+      {
+        "operation": "amr_detection",
+        "tool_ids": [
+          "abricate"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HR02",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "AMR",
+    "source": "https://doi.org/10.3390/microorganisms11092354",
+    "title": "Resistance surveillance in Sardinia",
+    "methods": "2.2 Whole-Genome Sequencing and Bioinformatics Analysis",
+    "scope": "NovaSeq 6000 PE150; AMR branch. FastQC after trimming not raw QC.",
+    "screening": {
+      "query": "whole genome sequencing bacterial isolate antimicrobial resistance genomic surveillance original research Illumina paired end methods 2023 2024",
+      "date": "2026-12-23",
+      "search_result_rank": 6,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Antimicrobial resistance detection",
+      "workflow_id": "bacterial_illumina_amr",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "fastp"
+        ],
+        "required": true
+      },
+      {
+        "operation": "post_trim_qc",
+        "tool_ids": [
+          "fastqc"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "spades"
+        ],
+        "required": true
+      },
+      {
+        "operation": "assembly_qc",
+        "tool_ids": [
+          "quast"
+        ],
+        "required": true
+      },
+      {
+        "operation": "amr_detection",
+        "tool_ids": [
+          "kleborate"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HR03",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "AMR",
+    "source": "https://doi.org/10.1038/s41467-024-45608-1",
+    "title": "Wales genomic epidemiology of ST131",
+    "methods": "Welsh E. coli isolate collection and genome sequencing; Draft genome assembly",
+    "scope": "Illumina NextSeq 500/HiSeq 2500 paired-end. Partial AMR branch; AMR detection implementation not confirmed from available sections.",
+    "screening": {
+      "query": "whole genome sequencing bacterial isolate antimicrobial resistance genomic surveillance original research Illumina paired end methods 2023 2024",
+      "date": "2026-12-23",
+      "search_result_rank": 14,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Antimicrobial resistance detection",
+      "workflow_id": "bacterial_illumina_amr",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "velvet"
+        ],
+        "required": true,
+        "note": "MGAP integrated assembly"
+      },
+      {
+        "operation": "assembly_qc",
+        "tool_ids": [
+          "quast"
+        ],
+        "required": true
+      },
+      {
+        "operation": "amr_detection",
+        "tool_ids": [],
+        "required": true,
+        "note": "unknown software in retrieved methods; coverage only"
+      }
+    ]
+  },
+  {
+    "id": "HR04",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "AMR",
+    "source": "https://doi.org/10.1038/s41467-023-44285-w",
+    "title": "Within-host diversity of resistant Enterobacterales",
+    "methods": "Whole-genome sequencing; Genome assembly and annotation; Assessment of plasmid diversity and persistence",
+    "scope": "NextSeq 500/550 PE150 Illumina branch only; other modalities excluded.",
+    "screening": {
+      "query": "whole genome sequencing bacterial isolate antimicrobial resistance genomic surveillance original research Illumina paired end methods 2023 2024",
+      "date": "2026-12-23",
+      "search_result_rank": 21,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Antimicrobial resistance detection",
+      "workflow_id": "bacterial_illumina_amr",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "fastp"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "shovill"
+        ],
+        "required": true,
+        "note": "Shovill uses SPAdes internally; exact comparison to wrapper"
+      },
+      {
+        "operation": "amr_detection",
+        "tool_ids": [
+          "abricate"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HR05",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "AMR",
+    "source": "https://doi.org/10.1038/s41598-024-65178-y",
+    "title": "Microevolution of antimicrobial resistance in Egyptian clinical isolates",
+    "methods": "Whole genome sequencing, assembly, and annotation; In silico identification of resistome and virolume",
+    "scope": "NextSeq 550 paired-end 300 cycles; resistome branch; multiple tools used for distinct AMR assessments.",
+    "screening": {
+      "query": "whole genome sequencing bacterial isolate antimicrobial resistance genomic surveillance original research Illumina paired end methods 2023 2024",
+      "date": "2026-12-23",
+      "search_result_rank": 26,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Antimicrobial resistance detection",
+      "workflow_id": "bacterial_illumina_amr",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "fastp"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "unicycler"
+        ],
+        "required": true
+      },
+      {
+        "operation": "assembly_qc",
+        "tool_ids": [
+          "quast"
+        ],
+        "required": true
+      },
+      {
+        "operation": "amr_detection",
+        "tool_ids": [
+          "abricate",
+          "rgi"
+        ],
+        "required": true,
+        "note": "ABRicate and RGI used for distinct assessments; any-match is partial"
+      }
+    ]
   }
 ]
