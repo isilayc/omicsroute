@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22T12:09:38.244226+00:00",
+  "checked_at": "2026-12-23T08:09:22.390451+00:00",
   "servers": {
     "https://usegalaxy.eu": {
       "status": "success",
@@ -11,7 +11,7 @@
     },
     "https://usegalaxy.org.au": {
       "status": "success",
-      "tool_count": 8000
+      "tool_count": 8013
     }
   },
   "tools": {
@@ -1526,6 +1526,7 @@
       }
     ],
     "catbat": [],
+    "checkm": [],
     "checkm2": [
       {
         "database_status": "unverified",
@@ -3032,6 +3033,7 @@
       }
     ],
     "dramv": [],
+    "drep": [],
     "edger": [
       {
         "database_status": "unverified",
@@ -6277,6 +6279,169 @@
         "version": "2.2.3+galaxy1"
       }
     ],
+    "htseq_count": [
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/2.0.5+galaxy0",
+        "version": "2.0.5+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/2.0.9+galaxy0",
+        "version": "2.0.9+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/2.1.2+galaxy0",
+        "version": "2.1.2+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/2.1.2+galaxy1",
+        "version": "2.1.2+galaxy1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/0.4.1",
+        "version": "0.4.1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/0.6.1galaxy1",
+        "version": "0.6.1galaxy1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/0.6.1galaxy2",
+        "version": "0.6.1galaxy2"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/0.6.1galaxy3",
+        "version": "0.6.1galaxy3"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/0.9.1",
+        "version": "0.9.1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/0.9.1+galaxy1",
+        "version": "0.9.1+galaxy1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/0.9.1+galaxy1",
+        "version": "0.9.1+galaxy1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/2.0.5+galaxy0",
+        "version": "2.0.5+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/2.0.9+galaxy0",
+        "version": "2.0.9+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/2.1.2+galaxy0",
+        "version": "2.1.2+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/2.1.2+galaxy1",
+        "version": "2.1.2+galaxy1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/0.6.1galaxy3",
+        "version": "0.6.1galaxy3"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/0.9.1",
+        "version": "0.9.1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org.au",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/0.9.1",
+        "version": "0.9.1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org.au",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/0.9.1+galaxy1",
+        "version": "0.9.1+galaxy1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org.au",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/2.0.5+galaxy0",
+        "version": "2.0.5+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org.au",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/2.0.9+galaxy0",
+        "version": "2.0.9+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org.au",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/2.1.2+galaxy0",
+        "version": "2.1.2+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org.au",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/lparsons/htseq_count/htseq_count/2.1.2+galaxy1",
+        "version": "2.1.2+galaxy1"
+      }
+    ],
     "humann": [
       {
         "database_status": "unverified",
@@ -9194,6 +9359,29 @@
     "plasx": [],
     "plasx_workflow": [],
     "ppanggolin": [],
+    "prodigal": [
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/prodigal/prodigal/2.6.3+galaxy0",
+        "version": "2.6.3+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/prodigal/prodigal/2.6.3+galaxy0",
+        "version": "2.6.3+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org.au",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/iuc/prodigal/prodigal/2.6.3+galaxy0",
+        "version": "2.6.3+galaxy0"
+      }
+    ],
     "prodigal_gv": [],
     "prokka": [
       {
@@ -11768,6 +11956,204 @@
         "version": "1.8.2+galaxy0"
       }
     ],
+    "trimmomatic": [
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.39+galaxy0",
+        "version": "0.39+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.39+galaxy2",
+        "version": "0.39+galaxy2"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.39+galaxy4",
+        "version": "0.39+galaxy4"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.41+galaxy0",
+        "version": "0.41+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.42+galaxy0",
+        "version": "0.42+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.42+galaxy1",
+        "version": "0.42+galaxy1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.32.3",
+        "version": "0.32.3"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.32.2",
+        "version": "0.32.2"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.32.1",
+        "version": "0.32.1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.36.4",
+        "version": "0.36.4"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.36.0",
+        "version": "0.36.0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.36.5",
+        "version": "0.36.5"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.eu",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.38.1",
+        "version": "0.38.1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.38.1",
+        "version": "0.38.1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.39+galaxy2",
+        "version": "0.39+galaxy2"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.39+galaxy3",
+        "version": "0.39+galaxy3"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.39+galaxy4",
+        "version": "0.39+galaxy4"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.41+galaxy0",
+        "version": "0.41+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.42+galaxy0",
+        "version": "0.42+galaxy0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.42+galaxy1",
+        "version": "0.42+galaxy1"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.32.3",
+        "version": "0.32.3"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.36.2",
+        "version": "0.36.2"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.36.3",
+        "version": "0.36.3"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.36.5",
+        "version": "0.36.5"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.36.6",
+        "version": "0.36.6"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.38.0",
+        "version": "0.38.0"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org.au",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.36.6",
+        "version": "0.36.6"
+      },
+      {
+        "database_status": "unverified",
+        "match_method": "exact_id",
+        "server": "https://usegalaxy.org.au",
+        "tool_id": "toolshed.g2.bx.psu.edu/repos/pjbriggs/trimmomatic/trimmomatic/0.36.5",
+        "version": "0.36.5"
+      }
+    ],
     "trinity": [
       {
         "database_status": "unverified",
@@ -12243,6 +12629,7 @@
         "version": "0.5.1+galaxy1"
       }
     ],
+    "unicycler_short": [],
     "vclust": [],
     "vegan": [],
     "virsorter2": [],
