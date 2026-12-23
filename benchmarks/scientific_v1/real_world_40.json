@@ -1581,5 +1581,300 @@
         "note": "ABRicate and RGI used for distinct assessments; any-match is partial"
       }
     ]
+  },
+  {
+    "id": "HT01",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "RNA-seq",
+    "source": "https://doi.org/10.3389/fpls.2023.1182461",
+    "title": "Sugarcane drought transcriptional response",
+    "methods": "RNA extraction and sequencing; Differential gene expression analysis",
+    "scope": "HiSeq 2000 paired-end; reference transcript mapping; integrated CLC software.",
+    "screening": {
+      "query": "plant leaf transcriptome drought stress RNA-seq differential expression Illumina paired-end methods 2023 2024 research",
+      "date": "2026-12-23",
+      "search_result_rank": 1,
+      "reference_extraction": "publisher methods",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bulk transcriptome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Differential expression",
+      "workflow_id": "bulk_transcriptome_illumina_differential_expression_alignment",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "clc_genomics_workbench"
+        ],
+        "required": true
+      },
+      {
+        "operation": "rna_alignment",
+        "tool_ids": [
+          "clc_genomics_workbench"
+        ],
+        "required": true
+      },
+      {
+        "operation": "gene_quantification",
+        "tool_ids": [
+          "clc_genomics_workbench"
+        ],
+        "required": true
+      },
+      {
+        "operation": "differential_expression",
+        "tool_ids": [
+          "clc_genomics_workbench"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HT02",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "RNA-seq",
+    "source": "https://doi.org/10.3389/fpls.2023.1186718",
+    "title": "Elephant grass drought response",
+    "methods": "Sequence read mapping and assembly; Gene functional annotation and differential expression analysis",
+    "scope": "NovaSeq 6000 paired-end; reference mapping plus transcript assembly; quantitative software not explicitly stated.",
+    "screening": {
+      "query": "plant leaf transcriptome drought stress RNA-seq differential expression Illumina paired-end methods 2023 2024 research",
+      "date": "2026-12-23",
+      "search_result_rank": 2,
+      "reference_extraction": "publisher methods",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bulk transcriptome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Differential expression",
+      "workflow_id": "bulk_transcriptome_illumina_differential_expression_alignment",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "seqprep",
+          "sickle"
+        ],
+        "required": true,
+        "note": "sequential"
+      },
+      {
+        "operation": "rna_alignment",
+        "tool_ids": [
+          "hisat2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "transcript_assembly",
+        "tool_ids": [
+          "stringtie"
+        ],
+        "required": true
+      },
+      {
+        "operation": "gene_quantification",
+        "tool_ids": [],
+        "required": true,
+        "note": "TPM reported; specific tool not explicitly stated"
+      },
+      {
+        "operation": "differential_expression",
+        "tool_ids": [
+          "deseq2"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HT03",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "RNA-seq",
+    "source": "https://doi.org/10.3389/fpls.2024.1430485",
+    "title": "Oak drought and rewatering",
+    "methods": "2.6 RNA sequencing and analysis of differentially expressed genes",
+    "scope": "NovaSeq 6000 paired-end; reference alignment and count-based differential expression.",
+    "screening": {
+      "query": "plant leaf transcriptome drought stress RNA-seq differential expression Illumina paired-end methods 2023 2024 research",
+      "date": "2026-12-23",
+      "search_result_rank": 5,
+      "reference_extraction": "publisher methods",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bulk transcriptome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Differential expression",
+      "workflow_id": "bulk_transcriptome_illumina_differential_expression_alignment",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "raw_read_qc",
+        "tool_ids": [
+          "fastqc"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "rna_alignment",
+        "tool_ids": [
+          "hisat2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "gene_quantification",
+        "tool_ids": [
+          "stringtie"
+        ],
+        "required": true
+      },
+      {
+        "operation": "differential_expression",
+        "tool_ids": [
+          "deseq2"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HT04",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "RNA-seq",
+    "source": "https://doi.org/10.1186/s12870-025-06603-w",
+    "title": "Wheat drought response transcriptomics",
+    "methods": "RNA extraction, sequencing, and data analysis",
+    "scope": "NovaSeq 6000 2x150; reference alignment and DESeq2. HISAT v2.1.0 normalized as HISAT2.",
+    "screening": {
+      "query": "plant leaf transcriptome drought stress RNA-seq differential expression Illumina paired-end methods 2023 2024 research",
+      "date": "2026-12-23",
+      "search_result_rank": 6,
+      "reference_extraction": "publisher methods",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bulk transcriptome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Differential expression",
+      "workflow_id": "bulk_transcriptome_illumina_differential_expression_alignment",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [],
+        "required": true,
+        "note": "filtering described, tool not named"
+      },
+      {
+        "operation": "rna_alignment",
+        "tool_ids": [
+          "hisat2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "gene_quantification",
+        "tool_ids": [],
+        "required": true,
+        "note": "FPKM reported, software not named"
+      },
+      {
+        "operation": "differential_expression",
+        "tool_ids": [
+          "deseq2"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HT05",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "RNA-seq",
+    "source": "https://doi.org/10.1007/s11032-023-01385-1",
+    "title": "Soybean leaf drought response",
+    "methods": "RNA isolation and RNA sequencing; Read alignment and RNA-seq analysis",
+    "scope": "Illumina 100-bp paired-end; reference alignment, gene counts and DE.",
+    "screening": {
+      "query": "plant leaf transcriptome drought stress RNA-seq differential expression Illumina paired-end methods 2023 2024 research",
+      "date": "2026-12-23",
+      "search_result_rank": 7,
+      "reference_extraction": "publisher methods",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Bulk transcriptome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Differential expression",
+      "workflow_id": "bulk_transcriptome_illumina_differential_expression_alignment",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "transcriptome_indexing",
+        "tool_ids": [
+          "bowtie2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "rna_alignment",
+        "tool_ids": [
+          "tophat"
+        ],
+        "required": true
+      },
+      {
+        "operation": "transcript_assembly",
+        "tool_ids": [
+          "cufflinks"
+        ],
+        "required": true
+      },
+      {
+        "operation": "gene_quantification",
+        "tool_ids": [
+          "htseq_count"
+        ],
+        "required": true
+      },
+      {
+        "operation": "differential_expression",
+        "tool_ids": [
+          "edger"
+        ],
+        "required": true
+      }
+    ]
   }
 ]
