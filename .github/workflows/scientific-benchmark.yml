@@ -6,6 +6,7 @@ on:
     paths:
       - 'scripts/scientific_benchmark.py'
       - 'benchmarks/scientific_v1/cases.json'
+      - 'benchmarks/scientific_v1/real_world_40.json'
       - '.github/workflows/scientific-benchmark.yml'
 permissions:
   contents: read
@@ -24,3 +25,17 @@ jobs:
         with:
           name: scientific-benchmark
           path: benchmark-results
+  real-world-cohort:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m scripts.scientific_benchmark --cases benchmarks/scientific_v1/real_world_40.json --out real-world-results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: real-world-cohort
+          path: real-world-results
