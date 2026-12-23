@@ -1,0 +1,520 @@
+[
+  {
+    "id": "F01",
+    "status": "ready",
+    "cohort": "fresh_exploratory_8",
+    "domain": "shotgun",
+    "source": "https://doi.org/10.1038/s41467-024-50800-4",
+    "title": "Dual roles of microbes in mediating soil carbon dynamics in response to warming",
+    "methods": "Illumina HiSeq 2x150; Trimmomatic, MEGAHIT, Prodigal, MMseqs2 linclust gene catalog, dbCAN and DIAMOND/KEGG.",
+    "scope": "Assembly to functional annotation branch; exclude subsequent mapping and abundance calculations because they are distinct output targets.",
+    "screening": {
+      "query": "soil shotgun metagenome sequencing assembly gene functional annotation paired-end Illumina soil microbial carbon original study methods 2024 2025",
+      "date": "2026-12-23",
+      "search_result_rank": 4,
+      "review_status": "single_curator_provisional",
+      "reference_extraction": "publisher methods and indexed methods excerpts; selected after revision frozen and before evaluation"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Functional profiling",
+      "workflow_id": "metagenome_illumina_functional_assembly_annotation",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "megahit"
+        ],
+        "required": true
+      },
+      {
+        "operation": "gene_prediction",
+        "tool_ids": [
+          "prodigal"
+        ],
+        "required": true
+      },
+      {
+        "operation": "gene_catalog_dereplication",
+        "tool_ids": [
+          "mmseqs2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "functional_annotation",
+        "tool_ids": [
+          "dbcan",
+          "diamond"
+        ],
+        "required": true,
+        "note": "Two distinct annotation outputs; any-match metric."
+      }
+    ]
+  },
+  {
+    "id": "F02",
+    "status": "ready",
+    "cohort": "fresh_exploratory_8",
+    "domain": "amplicon",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11756582/",
+    "title": "First-year dynamics of the anaerobic microbiome and archaeome in infants’ oral and gastrointestinal systems",
+    "methods": "MiSeq paired amplicon; QIIME2 DADA2, SILVA 138 classification (classifier not named in excerpt), decontam.",
+    "scope": "Bacterial 16S branch through ASV contamination filtering; exclude archaeal and downstream normalization.",
+    "screening": {
+      "query": "16S rRNA amplicon sequencing Illumina paired end gut microbiome study 2024 methods ASV taxonomy",
+      "date": "2026-12-23",
+      "search_result_rank": 3,
+      "review_status": "single_curator_provisional",
+      "reference_extraction": "publisher methods and indexed methods excerpts; selected after revision frozen and before evaluation"
+    },
+    "input": {
+      "sample_type": "Amplicon",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "16S rRNA analysis",
+      "workflow_id": "amplicon_illumina_16s",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "asv_inference",
+        "tool_ids": [
+          "dada2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "taxonomy_assignment",
+        "tool_ids": [],
+        "required": true
+      },
+      {
+        "operation": "amplicon_contamination_filtering",
+        "tool_ids": [
+          "decontam"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "F03",
+    "status": "ready",
+    "cohort": "fresh_exploratory_8",
+    "domain": "MAG",
+    "source": "https://doi.org/10.1038/s41597-025-05218-y",
+    "title": "Depth-dependent Metagenome-Assembled Genomes of Agricultural Soils under Managed Aquifer Recharge",
+    "methods": "NovaSeq PE151, Trimmomatic, FastQC, merged treatment replicates, MEGAHIT coassembly; MaxBin2, MetaBAT2, CONCOCT; DAS Tool; CheckM and Metagenome BinQC.",
+    "scope": "Coassembly-to-bin-quality workflow; sequential/parallel reference details preserved.",
+    "screening": {
+      "query": "metagenome assembled genome catalogue freshwater sediment sequencing Illumina paired-end assembly binning quality 2024 2025 metagenomic original research",
+      "date": "2026-12-23",
+      "search_result_rank": 2,
+      "review_status": "single_curator_provisional",
+      "reference_extraction": "publisher methods and indexed methods excerpts; selected after revision frozen and before evaluation"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "MAG reconstruction",
+      "workflow_id": "metagenome_illumina_mag_coassembly",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "post_trim_qc",
+        "tool_ids": [
+          "fastqc"
+        ],
+        "required": true
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "megahit"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_binning",
+        "tool_ids": [
+          "maxbin2",
+          "metabat2",
+          "concoct"
+        ],
+        "required": true
+      },
+      {
+        "operation": "bin_refinement",
+        "tool_ids": [
+          "dastool"
+        ],
+        "required": true
+      },
+      {
+        "operation": "mag_quality",
+        "tool_ids": [
+          "checkm",
+          "metagenome_binqc"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "F04",
+    "status": "ready",
+    "cohort": "fresh_exploratory_8",
+    "domain": "viral",
+    "source": "https://doi.org/10.1186/s40168-024-01922-w",
+    "title": "Seasonal variations of microbial communities and viral diversity in fishery-enhanced marine ranching sediments",
+    "methods": "HiSeq PE150; fastp, MEGAHIT, VIBRANT/VirSorter2/DeepVirFinder combined, CheckV, MMseqs2 vOTUs, geNomad taxonomy.",
+    "scope": "Shotgun metagenomic viral branch; vOTU step is scored even if absent from generic viral analysis route.",
+    "screening": {
+      "query": "marine environmental virome viral operational taxonomic units Illumina paired end sequencing assembly viral contig detection Check quality research methods 2024",
+      "date": "2026-12-23",
+      "search_result_rank": 2,
+      "review_status": "single_curator_provisional",
+      "reference_extraction": "publisher methods and indexed methods excerpts; selected after revision frozen and before evaluation"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Viral analysis",
+      "workflow_id": "metagenome_illumina_viral",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "fastp"
+        ],
+        "required": true
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "megahit"
+        ],
+        "required": true
+      },
+      {
+        "operation": "viral_sequence_detection",
+        "tool_ids": [
+          "vibrant",
+          "virsorter2",
+          "deepvirfinder"
+        ],
+        "required": true
+      },
+      {
+        "operation": "viral_quality",
+        "tool_ids": [
+          "checkv"
+        ],
+        "required": true
+      },
+      {
+        "operation": "viral_votu_clustering",
+        "tool_ids": [
+          "mmseqs2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "viral_taxonomy",
+        "tool_ids": [
+          "genomad"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "F05",
+    "status": "ready",
+    "cohort": "fresh_exploratory_8",
+    "domain": "AMR",
+    "source": "https://doi.org/10.1128/aem.01932-24",
+    "title": "Nationwide surveillance of carbapenem-resistant Gram-negative pathogens in the Lebanese environment",
+    "methods": "MiSeq 2x250; FastQC, Trimmomatic, Unicycler, AMRFinder (plus CARD resource).",
+    "scope": "Assembly-based AMR branch; database name not a tool; unchanged original exact ID policy records Unicycler as unicycler.",
+    "screening": {
+      "query": "bacterial isolates antibiotic resistance short read Illumina paired-end genomic surveillance original research 2024 methods AMR genes",
+      "date": "2026-12-23",
+      "search_result_rank": 23,
+      "review_status": "single_curator_provisional",
+      "reference_extraction": "publisher methods and indexed methods excerpts; selected after revision frozen and before evaluation"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Antimicrobial resistance detection",
+      "workflow_id": "bacterial_illumina_amr",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "raw_read_qc",
+        "tool_ids": [
+          "fastqc"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "unicycler"
+        ],
+        "required": true
+      },
+      {
+        "operation": "amr_detection",
+        "tool_ids": [
+          "amrfinderplus"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "F06",
+    "status": "ready",
+    "cohort": "fresh_exploratory_8",
+    "domain": "RNA-seq",
+    "source": "https://doi.org/10.3390/plants12183238",
+    "title": "Transcriptomic and Physiological Analysis Reveals Genes Associated with Drought Stress Responses in Populus alba × Populus glandulosa",
+    "methods": "NovaSeq PE101; Trimmomatic, FastQC, HISAT2, featureCounts, edgeR; results also mention StringTie transcript assembly/quantification.",
+    "scope": "Reference-aligned differential expression and accompanying transcript assembly; methods place FastQC after trimming.",
+    "screening": {
+      "query": "plant leaf drought stress transcriptome RNA sequencing Illumina paired end differential expression read assembly mapping 2025 plant study",
+      "date": "2026-12-23",
+      "search_result_rank": 4,
+      "review_status": "single_curator_provisional",
+      "reference_extraction": "publisher methods and indexed methods excerpts; selected after revision frozen and before evaluation"
+    },
+    "input": {
+      "sample_type": "Bulk transcriptome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Differential expression",
+      "workflow_id": "bulk_transcriptome_illumina_differential_expression_alignment",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "post_trim_qc",
+        "tool_ids": [
+          "fastqc"
+        ],
+        "required": true
+      },
+      {
+        "operation": "rna_alignment",
+        "tool_ids": [
+          "hisat2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "gene_quantification",
+        "tool_ids": [
+          "featurecounts"
+        ],
+        "required": true
+      },
+      {
+        "operation": "transcript_assembly",
+        "tool_ids": [
+          "stringtie"
+        ],
+        "required": true
+      },
+      {
+        "operation": "differential_expression",
+        "tool_ids": [
+          "edger"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "F07",
+    "status": "ready",
+    "cohort": "fresh_exploratory_8",
+    "domain": "WGS",
+    "source": "https://doi.org/10.3389/fmicb.2025.1535420",
+    "title": "Genomic and phenotypic insight into antimicrobial resistance of Pseudomonas fluorescens from King George Island, Antarctica",
+    "methods": "HiSeq PE150; FastQC, fastp, Unicycler, QUAST, CheckM2, GUNC, Prokka.",
+    "scope": "WGS reconstruction, assembly QC and annotation; distinct completeness and chimerism screening explicitly separate.",
+    "screening": {
+      "query": "whole genome characterization bacterial isolates Illumina paired end sequence genome assembly genome annotation original study 2025 bacterial comparative microbiology",
+      "date": "2026-12-23",
+      "search_result_rank": 5,
+      "review_status": "single_curator_provisional",
+      "reference_extraction": "publisher methods and indexed methods excerpts; selected after revision frozen and before evaluation"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Whole genome characterization",
+      "workflow_id": "bacterial_illumina_wgs",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "raw_read_qc",
+        "tool_ids": [
+          "fastqc"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "fastp"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "unicycler"
+        ],
+        "required": true
+      },
+      {
+        "operation": "assembly_qc",
+        "tool_ids": [
+          "quast"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_quality",
+        "tool_ids": [
+          "checkm2"
+        ],
+        "required": true
+      },
+      {
+        "operation": "contamination_screening",
+        "tool_ids": [
+          "gunc"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_annotation",
+        "tool_ids": [
+          "prokka"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "F08",
+    "status": "ready",
+    "cohort": "fresh_exploratory_8",
+    "domain": "Comparative genomics",
+    "source": "https://doi.org/10.1093/femsle/fnae090",
+    "title": "The pangenome analysis of the environmental source Salmonella enterica highlights a diverse accessory genome and a distinct serotype clustering",
+    "methods": "MiSeq PE250, FASTQC, Trimmomatic, A5-miseq, Prokka, Roary, anvi’o, PPanGGOLiN.",
+    "scope": "Newly sequenced short-read isolates through pangenome; exclude public genomes' upstream steps and phylogeny.",
+    "screening": {
+      "query": "pangenome genomic diversity bacterial isolates Illumina paired end sequencing pangenome analysis gene clustering 2025 original research methods",
+      "date": "2026-12-23",
+      "search_result_rank": 1,
+      "review_status": "single_curator_provisional",
+      "reference_extraction": "publisher methods and indexed methods excerpts; selected after revision frozen and before evaluation"
+    },
+    "input": {
+      "sample_type": "Bacterial isolate",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Pangenome analysis",
+      "workflow_id": "bacterial_illumina_pangenome",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "raw_read_qc",
+        "tool_ids": [
+          "fastqc"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_assembly",
+        "tool_ids": [
+          "a5_miseq"
+        ],
+        "required": true
+      },
+      {
+        "operation": "genome_annotation",
+        "tool_ids": [
+          "prokka"
+        ],
+        "required": true
+      },
+      {
+        "operation": "pangenome_analysis",
+        "tool_ids": [
+          "roary",
+          "anvio",
+          "ppanggolin"
+        ],
+        "required": true,
+        "note": "Any-match, not all three analysis approaches."
+      }
+    ]
+  }
+]
