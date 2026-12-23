@@ -983,5 +983,325 @@
         "note": "both tools"
       }
     ]
+  },
+  {
+    "id": "HV01",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "viral",
+    "source": "https://doi.org/10.1038/s41467-024-51230-y",
+    "title": "Groundwater virome catalogue",
+    "methods": "DNA extraction and metagenomic sequencing; Development of the Groundwater Virome Catalogue",
+    "scope": "Bulk metagenome HiSeq 4000 2x150; detection, filtering and viral catalogue clustering.",
+    "screening": {
+      "query": "environmental DNA virome viral metagenomic sequencing viral contig detection Illumina paired end methods primary research marine soil freshwater",
+      "date": "2026-12-23",
+      "search_result_rank": 1,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Viral analysis",
+      "workflow_id": "metagenome_illumina_viral",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "metawrap"
+        ],
+        "required": true
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "megahit"
+        ],
+        "required": true
+      },
+      {
+        "operation": "viral_sequence_detection",
+        "tool_ids": [
+          "earth_virome_pipeline",
+          "viralverify",
+          "vibrant",
+          "ppr_meta",
+          "genomad"
+        ],
+        "required": true,
+        "note": "four predictors then geNomad filter; partial any-match"
+      },
+      {
+        "operation": "viral_quality",
+        "tool_ids": [
+          "checkv"
+        ],
+        "required": true
+      },
+      {
+        "operation": "viral_votu_clustering",
+        "tool_ids": [
+          "cdhit"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HV02",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "viral",
+    "source": "https://doi.org/10.1038/s41564-018-0190-y",
+    "title": "Permafrost thaw gradient soil viruses",
+    "methods": "Computational workflow",
+    "scope": "Bulk metagenome NextSeq 2x150; 12-library assembly workflow only, enriched virome branch not extrapolated.",
+    "screening": {
+      "query": "environmental DNA virome viral metagenomic sequencing viral contig detection Illumina paired end methods primary research marine soil freshwater",
+      "date": "2026-12-23",
+      "search_result_rank": 2,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Metagenome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Viral analysis",
+      "workflow_id": "metagenome_illumina_viral",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "seqprep",
+          "nesoni"
+        ],
+        "required": true,
+        "note": "sequential"
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "clc_genomics_workbench"
+        ],
+        "required": true
+      },
+      {
+        "operation": "viral_sequence_detection",
+        "tool_ids": [
+          "virsorter"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HV03",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "viral",
+    "source": "https://doi.org/10.1038/s41467-025-65207-y",
+    "title": "Deep-sea sediment viral diversity",
+    "methods": "Viral metagenomic sequencing; Viral metagenomic de novo assembly, gene prediction, and annotation",
+    "scope": "NovaSeq 6000 PE150 DNA virome; RNA excluded. Detection and vOTU branch; no assumed CheckV.",
+    "screening": {
+      "query": "environmental DNA virome viral metagenomic sequencing viral contig detection Illumina paired end methods primary research marine soil freshwater",
+      "date": "2026-12-23",
+      "search_result_rank": 3,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Virome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Viral clustering / vOTU analysis",
+      "workflow_id": "virome_illumina_votu_clustering",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "trimmomatic"
+        ],
+        "required": true
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "megahit"
+        ],
+        "required": true
+      },
+      {
+        "operation": "viral_sequence_detection",
+        "tool_ids": [
+          "virfinder",
+          "virsorter2"
+        ],
+        "required": true,
+        "note": "also IMG/VR database; combined methods"
+      },
+      {
+        "operation": "viral_binning",
+        "tool_ids": [
+          "vrhyme"
+        ],
+        "required": true
+      },
+      {
+        "operation": "viral_votu_clustering",
+        "tool_ids": [
+          "mummer_dnadiff"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HV04",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "viral",
+    "source": "https://doi.org/10.1038/s41597-022-01153-4",
+    "title": "Pearl River estuary microbial and viral genomes",
+    "methods": "Sampling, DNA extraction and sequencing; Sequence quality check and assembly; Viral contig identification",
+    "scope": "HiSeq 2500 PE150; virome fraction branch; downstream viral quality and clustering.",
+    "screening": {
+      "query": "environmental DNA virome viral metagenomic sequencing viral contig detection Illumina paired end methods primary research marine soil freshwater",
+      "date": "2026-12-23",
+      "search_result_rank": 4,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Virome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Viral clustering / vOTU analysis",
+      "workflow_id": "virome_illumina_votu_clustering",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "raw_read_qc",
+        "tool_ids": [
+          "fastqc"
+        ],
+        "required": true
+      },
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "cutadapt"
+        ],
+        "required": true
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "idba_ud"
+        ],
+        "required": true
+      },
+      {
+        "operation": "viral_sequence_detection",
+        "tool_ids": [
+          "virsorter",
+          "virfinder",
+          "cat"
+        ],
+        "required": true,
+        "note": "combined sequential decision procedure"
+      },
+      {
+        "operation": "viral_votu_clustering",
+        "tool_ids": [
+          "cdhit",
+          "nucmer"
+        ],
+        "required": true,
+        "note": "sequence deduplication and population grouping"
+      },
+      {
+        "operation": "viral_genome_quality",
+        "tool_ids": [
+          "checkv"
+        ],
+        "required": true
+      }
+    ]
+  },
+  {
+    "id": "HV05",
+    "status": "ready",
+    "cohort": "real_world_40",
+    "domain": "viral",
+    "source": "https://doi.org/10.1186/s40793-025-00778-3",
+    "title": "Yongle Blue Hole oxic/anoxic viromes",
+    "methods": "Metagenomic data processing and assembly; Identification of viral contigs",
+    "scope": "NovaSeq 6000 2x150; viral fraction branch; cellular fraction also analyzed independently.",
+    "screening": {
+      "query": "environmental DNA virome viral metagenomic sequencing viral contig detection Illumina paired end methods primary research marine soil freshwater",
+      "date": "2026-12-23",
+      "search_result_rank": 5,
+      "reference_extraction": "publisher methods or indexed methods excerpts",
+      "review_status": "single_curator_provisional"
+    },
+    "input": {
+      "sample_type": "Virome",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Viral clustering / vOTU analysis",
+      "workflow_id": "virome_illumina_votu_clustering",
+      "dataset_profile": {}
+    },
+    "reference_operations": [
+      {
+        "operation": "read_preprocessing",
+        "tool_ids": [
+          "fastp"
+        ],
+        "required": true
+      },
+      {
+        "operation": "metagenome_assembly",
+        "tool_ids": [
+          "spades"
+        ],
+        "required": true
+      },
+      {
+        "operation": "viral_sequence_detection",
+        "tool_ids": [
+          "virsorter2",
+          "vibrant",
+          "deepvirfinder"
+        ],
+        "required": true,
+        "note": "combined evidence"
+      },
+      {
+        "operation": "viral_genome_quality",
+        "tool_ids": [
+          "checkv"
+        ],
+        "required": true
+      },
+      {
+        "operation": "viral_votu_clustering",
+        "tool_ids": [
+          "cdhit"
+        ],
+        "required": true
+      }
+    ]
   }
 ]
