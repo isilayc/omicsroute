@@ -318,6 +318,7 @@ _ROUTE_SPECS = {
                 "template_id": "virome_illumina_votu_clustering",
                 "external_inputs": ["viral_fasta"],
                 "remove_operations": [
+                    "raw_read_qc",
                     "read_preprocessing",
                     "metagenome_assembly",
                     "viral_sequence_detection",
@@ -350,6 +351,8 @@ _ROUTE_SPECS = {
                     "analysis_design",
                 ],
                 "remove_operations": [
+                    "raw_read_qc",
+                    "read_preprocessing",
                     "transcriptome_indexing",
                     "rna_alignment",
                     "alignment_processing",
