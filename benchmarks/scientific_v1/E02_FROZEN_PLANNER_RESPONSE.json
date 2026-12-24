@@ -1,0 +1,1705 @@
+{
+  "case": "E02",
+  "planner_commit": "81c15a4b0117c7bd0cea288414e6a99f7ce9a8cf",
+  "query_date": "2026-12-24",
+  "execution_outcome": "NOT_YET_EXECUTED",
+  "selection": "first displayed compatible strategy and tool per operation",
+  "request": {
+    "sample_type": "Bacterial isolate",
+    "data_state": "raw_reads",
+    "sequencing": "Illumina",
+    "read_type": "Paired-end",
+    "goal": "Whole genome characterization",
+    "workflow_id": "bacterial_illumina_wgs",
+    "dataset_profile": {},
+    "compute_profile": {
+      "enabled": false
+    }
+  },
+  "strategies": {
+    "context": {
+      "sample_type": "Bacterial isolate",
+      "data_state": "raw_reads",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Whole genome characterization"
+    },
+    "strategies": [
+      {
+        "id": "bacterial_illumina_wgs",
+        "name": "Bacterial isolate — Illumina WGS",
+        "description": ""
+      }
+    ]
+  },
+  "response": {
+    "workflow": {
+      "id": "bacterial_illumina_wgs",
+      "name": "Bacterial isolate — Illumina WGS",
+      "description": "",
+      "context": {
+        "sample_type": "Bacterial isolate",
+        "sequencing": "Illumina",
+        "read_type": "Paired-end",
+        "goal": "Whole genome characterization",
+        "data_state": "raw_reads"
+      },
+      "external_inputs": [],
+      "steps": [
+        {
+          "operation": "raw_read_qc",
+          "name": "Raw read quality control",
+          "description": "Inspect raw Illumina sequencing quality, base quality distributions and possible sequencing artefacts before downstream analysis.\n",
+          "context": {
+            "sample_type": "Bacterial isolate",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "fastqc"
+          ],
+          "candidate_ids": [
+            "fastqc"
+          ],
+          "tools": [
+            {
+              "name": "FastQC",
+              "description": "Raw sequencing read quality assessment.",
+              "operations": [
+                "raw_read_qc"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Eukaryotic genome",
+                "Metagenome",
+                "Bulk transcriptome",
+                "Virome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "QC report"
+              ],
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "fastqc",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "low",
+                    "memory_demand": "low",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "fastqc",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "low",
+                      "memory_demand": "low",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            }
+          ],
+          "recovery": null
+        },
+        {
+          "operation": "read_preprocessing",
+          "name": "Read preprocessing",
+          "description": "Adapter removal and quality filtering can be performed when indicated by raw-read QC.\n",
+          "context": {
+            "sample_type": "Bacterial isolate",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "fastp",
+            "cutadapt",
+            "trimmomatic"
+          ],
+          "candidate_ids": [
+            "fastp",
+            "cutadapt",
+            "trimmomatic"
+          ],
+          "tools": [
+            {
+              "name": "fastp",
+              "description": "Quality control, adapter trimming and filtering of short-read FASTQ data.",
+              "operations": [
+                "raw_read_qc",
+                "read_preprocessing"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Eukaryotic genome",
+                "Metagenome",
+                "Virome",
+                "Bulk transcriptome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "FASTQ",
+                "QC report"
+              ],
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "fastp",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "low",
+                    "memory_demand": "low",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "fastp",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "low",
+                      "memory_demand": "low",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            },
+            {
+              "name": "Cutadapt",
+              "description": "Adapter and primer trimming for sequencing reads, including locus-specific primer removal in amplicon workflows.",
+              "operations": [
+                "read_preprocessing",
+                "primer_trimming"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Metagenome",
+                "Amplicon",
+                "Bulk transcriptome",
+                "Virome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "FASTQ"
+              ],
+              "maintenance": "active",
+              "community": "high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "cutadapt",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 88,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 8,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 88,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "low",
+                    "memory_demand": "low",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "cutadapt",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "low",
+                      "memory_demand": "low",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 2
+              }
+            },
+            {
+              "name": "Trimmomatic",
+              "description": "Illumina adapter and quality trimming; keep surviving paired reads together and record adapter and clipping parameters. Use library-appropriate adapters.",
+              "operations": [
+                "read_preprocessing"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Eukaryotic genome",
+                "Metagenome",
+                "Virome",
+                "Bulk transcriptome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "Trimmed paired or single FASTQ",
+                "Unpaired reads when applicable"
+              ],
+              "official_docs": "https://github.com/usadellab/Trimmomatic",
+              "maintenance": "active",
+              "community": "high",
+              "bioconda": true,
+              "repository": "https://github.com/usadellab/Trimmomatic",
+              "id": "trimmomatic",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 77,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 4,
+                "reproducibility_max": 15,
+                "community": 8,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 77,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "low",
+                    "memory_demand": "low",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate; not a measured benchmark."
+                  ],
+                  "evidence": [
+                    {
+                      "type": "reference_for_review",
+                      "url": "https://github.com/usadellab/Trimmomatic"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "trimmomatic",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "low",
+                      "memory_demand": "low",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate; not a measured benchmark."
+                    ],
+                    "evidence": [
+                      {
+                        "type": "reference_for_review",
+                        "url": "https://github.com/usadellab/Trimmomatic"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 3
+              }
+            }
+          ],
+          "recovery": null
+        },
+        {
+          "operation": "genome_assembly",
+          "name": "Genome assembly",
+          "description": "Reconstruct the bacterial genome from Illumina paired-end reads.\n",
+          "context": {
+            "sample_type": "Bacterial isolate",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "spades",
+            "shovill",
+            "unicycler_short"
+          ],
+          "candidate_ids": [
+            "spades",
+            "shovill",
+            "unicycler_short"
+          ],
+          "tools": [
+            {
+              "name": "SPAdes",
+              "description": "De novo bacterial genome assembler for Illumina data that can also use ONT or PacBio reads as supplementary long-read libraries in hybrid assembly. SPAdes does not require a GPU; practical limits are mainly CPU, RAM, disk/I/O and dataset complexity.",
+              "operations": [
+                "genome_assembly",
+                "hybrid_genome_assembly"
+              ],
+              "sample_types": [
+                "Bacterial isolate"
+              ],
+              "sequencing": [
+                "Illumina",
+                "Oxford Nanopore",
+                "PacBio"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end",
+                "Long reads"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "FASTA"
+              ],
+              "official_docs": "https://ablab.github.io/spades/",
+              "repository": "https://github.com/ablab/spades",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "spades",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "platform": {
+                    "native": [
+                      "linux",
+                      "macos"
+                    ],
+                    "windows_via_wsl": true,
+                    "container_route": true
+                  },
+                  "compute": {
+                    "gpu_required": false,
+                    "cpu_demand": "high",
+                    "memory_demand": "high",
+                    "disk_demand": "high",
+                    "dataset_scaling": "high"
+                  },
+                  "large_downloads": false,
+                  "notes": [
+                    "SPAdes does not require a GPU. Assembly feasibility is mainly affected by RAM, CPU time, temporary/output disk use and dataset complexity.\n",
+                    "The official SPAdes binaries target 64-bit Linux and macOS. Windows users normally need a Linux execution route such as WSL, a container, remote Linux or HPC.\n",
+                    "SPAdes exposes a configurable memory limit; its documented default is a limit, not a statement that every dataset requires that much RAM.\n"
+                  ],
+                  "evidence": [
+                    {
+                      "type": "official_documentation",
+                      "url": "https://ablab.github.io/spades/installation.html"
+                    },
+                    {
+                      "type": "official_documentation",
+                      "url": "https://ablab.github.io/spades/running.html"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "spades",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "platform": {
+                      "native": [
+                        "linux",
+                        "macos"
+                      ],
+                      "windows_via_wsl": true,
+                      "container_route": true
+                    },
+                    "compute": {
+                      "gpu_required": false,
+                      "cpu_demand": "high",
+                      "memory_demand": "high",
+                      "disk_demand": "high",
+                      "dataset_scaling": "high"
+                    },
+                    "large_downloads": false,
+                    "notes": [
+                      "SPAdes does not require a GPU. Assembly feasibility is mainly affected by RAM, CPU time, temporary/output disk use and dataset complexity.\n",
+                      "The official SPAdes binaries target 64-bit Linux and macOS. Windows users normally need a Linux execution route such as WSL, a container, remote Linux or HPC.\n",
+                      "SPAdes exposes a configurable memory limit; its documented default is a limit, not a statement that every dataset requires that much RAM.\n"
+                    ],
+                    "evidence": [
+                      {
+                        "type": "official_documentation",
+                        "url": "https://ablab.github.io/spades/installation.html"
+                      },
+                      {
+                        "type": "official_documentation",
+                        "url": "https://ablab.github.io/spades/running.html"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            },
+            {
+              "name": "Shovill",
+              "description": "Pipeline for rapid assembly of bacterial isolate genomes from Illumina reads.",
+              "operations": [
+                "genome_assembly"
+              ],
+              "sample_types": [
+                "Bacterial isolate"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "FASTA"
+              ],
+              "maintenance": "moderate",
+              "community": "high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": false,
+              "id": "shovill",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 80,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 10,
+                "maintenance_max": 15,
+                "reproducibility": 12,
+                "reproducibility_max": 15,
+                "community": 8,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 80,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "high",
+                    "memory_demand": "high",
+                    "disk_demand": "high",
+                    "dataset_scaling": "very_high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "shovill",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "high",
+                      "memory_demand": "high",
+                      "disk_demand": "high",
+                      "dataset_scaling": "very_high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 2
+              }
+            },
+            {
+              "name": "Unicycler (Illumina-only)",
+              "description": "Read-pair-only bacterial assembly using Unicycler. Short reads alone cannot establish complete circular replicons. This mode is not a hybrid assembly.",
+              "operations": [
+                "genome_assembly"
+              ],
+              "sample_types": [
+                "Bacterial isolate"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end"
+              ],
+              "input": [
+                "Paired FASTQ"
+              ],
+              "output": [
+                "Genome FASTA"
+              ],
+              "official_docs": "https://github.com/rrwick/Unicycler",
+              "maintenance": "active",
+              "community": "high",
+              "bioconda": true,
+              "repository": "https://github.com/rrwick/Unicycler",
+              "id": "unicycler_short",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 77,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 4,
+                "reproducibility_max": 15,
+                "community": 8,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 77,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "high",
+                    "memory_demand": "high",
+                    "disk_demand": "high",
+                    "dataset_scaling": "very_high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate; not a measured benchmark."
+                  ],
+                  "evidence": [
+                    {
+                      "type": "reference_for_review",
+                      "url": "https://github.com/rrwick/Unicycler"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "unicycler_short",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "high",
+                      "memory_demand": "high",
+                      "disk_demand": "high",
+                      "dataset_scaling": "very_high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate; not a measured benchmark."
+                    ],
+                    "evidence": [
+                      {
+                        "type": "reference_for_review",
+                        "url": "https://github.com/rrwick/Unicycler"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 3
+              }
+            }
+          ],
+          "recovery": null
+        },
+        {
+          "operation": "assembly_qc",
+          "name": "Assembly quality control",
+          "description": "Evaluate assembly statistics and structural quality before downstream analysis.\n",
+          "context": {
+            "sample_type": "Bacterial isolate",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "quast"
+          ],
+          "candidate_ids": [
+            "quast"
+          ],
+          "tools": [
+            {
+              "name": "QUAST",
+              "description": "Genome and metagenome assembly quality assessment.",
+              "operations": [
+                "assembly_qc"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Metagenome",
+                "Eukaryotic genome"
+              ],
+              "sequencing": [
+                "Any"
+              ],
+              "read_types": [
+                "Any"
+              ],
+              "input": [
+                "FASTA"
+              ],
+              "output": [
+                "QC report"
+              ],
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "quast",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "low",
+                    "memory_demand": "low",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "quast",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "low",
+                      "memory_demand": "low",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            }
+          ],
+          "recovery": null
+        },
+        {
+          "operation": "genome_annotation",
+          "name": "Genome annotation",
+          "description": "Identify genes and other genomic features in the assembled bacterial genome.\n",
+          "context": {
+            "sample_type": "Bacterial isolate",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "bakta",
+            "prokka"
+          ],
+          "candidate_ids": [
+            "bakta",
+            "prokka"
+          ],
+          "tools": [
+            {
+              "name": "Bakta",
+              "description": "Rapid annotation of bacterial genomes and plasmids.",
+              "operations": [
+                "genome_annotation"
+              ],
+              "sample_types": [
+                "Bacterial isolate"
+              ],
+              "sequencing": [
+                "Any"
+              ],
+              "read_types": [
+                "Any"
+              ],
+              "input": [
+                "FASTA"
+              ],
+              "output": [
+                "Annotation"
+              ],
+              "maintenance": "active",
+              "community": "high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "bakta",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 88,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 8,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 88,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "moderate",
+                    "memory_demand": "moderate",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+                  ],
+                  "database": {
+                    "required": true,
+                    "footprint": "variable_high"
+                  },
+                  "large_downloads": true
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "bakta",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "moderate",
+                      "memory_demand": "moderate",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+                    ],
+                    "database": {
+                      "required": true,
+                      "footprint": "variable_high"
+                    },
+                    "large_downloads": true
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            },
+            {
+              "name": "Prokka",
+              "description": "Rapid prokaryotic genome annotation tool retained as a legacy/compatibility option. The Prokka maintainer states that Prokka is no longer actively maintained beyond limited fixes/database updates and recommends Bakta for new analysis pipelines; BioFlow therefore ranks Bakta more favorably for new workflows.",
+              "operations": [
+                "genome_annotation"
+              ],
+              "sample_types": [
+                "Bacterial isolate"
+              ],
+              "sequencing": [
+                "Any"
+              ],
+              "read_types": [
+                "Any"
+              ],
+              "input": [
+                "FASTA"
+              ],
+              "output": [
+                "Annotation"
+              ],
+              "maintenance": "legacy",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "official_docs": "https://github.com/tseemann/prokka",
+              "repository": "https://github.com/tseemann/prokka",
+              "id": "prokka",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 77,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 2,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 77,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "moderate",
+                    "memory_demand": "moderate",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "prokka",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "moderate",
+                      "memory_demand": "moderate",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 2
+              }
+            }
+          ],
+          "recovery": null
+        }
+      ]
+    },
+    "overview": {
+      "steps": 5,
+      "tool_options": 10,
+      "required_inputs": 1
+    },
+    "required_inputs": [
+      {
+        "id": "raw_paired_fastq",
+        "label": "Raw paired-end FASTQ",
+        "is_collection": false
+      }
+    ],
+    "dependency": {
+      "workflow_id": "bacterial_illumina_wgs",
+      "workflow_name": "Bacterial isolate — Illumina WGS",
+      "valid": true,
+      "initial_artifacts": [
+        "raw_paired_fastq"
+      ],
+      "final_artifacts": [
+        "annotated_genome_genbank",
+        "annotated_genome_gff",
+        "assembly_qc_report",
+        "cleaned_paired_fastq",
+        "genome_fasta",
+        "protein_fasta",
+        "qc_report",
+        "raw_paired_fastq"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "name": "Raw read quality control",
+          "operation": "raw_read_qc",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "fastqc"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 1,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 2,
+          "name": "Read preprocessing",
+          "operation": "read_preprocessing",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "fastp",
+            "cutadapt",
+            "trimmomatic"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 3,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 3,
+          "name": "Genome assembly",
+          "operation": "genome_assembly",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "spades",
+            "shovill",
+            "unicycler_short"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 3,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 4,
+          "name": "Assembly quality control",
+          "operation": "assembly_qc",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "quast"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 1,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 5,
+          "name": "Genome annotation",
+          "operation": "genome_annotation",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "bakta",
+            "prokka"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 2,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        }
+      ],
+      "error": null,
+      "initial_artifacts_labeled": [
+        {
+          "id": "raw_paired_fastq",
+          "label": "Raw paired-end FASTQ",
+          "is_collection": false
+        }
+      ],
+      "final_artifacts_labeled": [
+        {
+          "id": "annotated_genome_genbank",
+          "label": "Annotated genome GenBank",
+          "is_collection": false
+        },
+        {
+          "id": "annotated_genome_gff",
+          "label": "Annotated genome GFF/GFF3",
+          "is_collection": false
+        },
+        {
+          "id": "assembly_qc_report",
+          "label": "Assembly quality report",
+          "is_collection": false
+        },
+        {
+          "id": "cleaned_paired_fastq",
+          "label": "Preprocessed paired-end FASTQ",
+          "is_collection": false
+        },
+        {
+          "id": "genome_fasta",
+          "label": "Genome assembly FASTA",
+          "is_collection": false
+        },
+        {
+          "id": "protein_fasta",
+          "label": "Protein FASTA",
+          "is_collection": false
+        },
+        {
+          "id": "qc_report",
+          "label": "Read quality-control report",
+          "is_collection": false
+        },
+        {
+          "id": "raw_paired_fastq",
+          "label": "Raw paired-end FASTQ",
+          "is_collection": false
+        }
+      ]
+    },
+    "constraint_fields": {
+      "fields": {
+        "isolate_purity_assessed": {
+          "type": "boolean",
+          "label": "Isolate purity and contamination assessed?",
+          "description": "Assess mixed culture or contamination before interpreting a single-isolate assembly."
+        }
+      },
+      "sources": {
+        "isolate_purity_assessed": [
+          "Workflow strategy"
+        ]
+      },
+      "conflicts": []
+    },
+    "workflow_constraint": {
+      "workflow_id": "bacterial_illumina_wgs",
+      "subject_type": "workflow",
+      "status": "needs_input",
+      "checks": [
+        {
+          "id": "isolate_purity_assessed",
+          "kind": "equals",
+          "status": "needs_input",
+          "message": "Assess mixed culture or contamination before interpreting a single-isolate assembly.",
+          "missing_fields": [
+            "isolate_purity_assessed"
+          ],
+          "observed": null,
+          "expected": null
+        }
+      ],
+      "counts": {
+        "pass": 0,
+        "warning": 0,
+        "block": 0,
+        "needs_input": 1,
+        "unknown_rule": 0
+      },
+      "fields": {
+        "isolate_purity_assessed": {
+          "type": "boolean",
+          "label": "Isolate purity and contamination assessed?",
+          "description": "Assess mixed culture or contamination before interpreting a single-isolate assembly."
+        }
+      }
+    },
+    "reference_guidance": {
+      "scope_label": "Taxonomic scope",
+      "scope_options": [],
+      "selected_scope": null,
+      "guidance": null
+    },
+    "exports": {
+      "markdown": {
+        "filename": "bacterial_isolate_illumina_wgs.md",
+        "mime": "text/markdown",
+        "content": "# Bacterial isolate — Illumina WGS\n\nGenerated by OmicsRoute.\n\n## Dataset context\n\n- **Sample Type:** Bacterial isolate\n- **Sequencing:** Illumina\n- **Read Type:** Paired-end\n- **Goal:** Whole genome characterization\n- **Data State:** raw_reads\n\n## Workflow steps\n\n### 1. Raw read quality control\n\nInspect raw Illumina sequencing quality, base quality distributions and possible sequencing artefacts before downstream analysis.\n\n\n**Operation:** `raw_read_qc`\n\n**Candidate tools:**\n- FastQC — OmicsRoute score 90/100\n\n### 2. Read preprocessing\n\nAdapter removal and quality filtering can be performed when indicated by raw-read QC.\n\n\n**Operation:** `read_preprocessing`\n\n**Candidate tools:**\n- fastp — OmicsRoute score 90/100\n- Cutadapt — OmicsRoute score 88/100\n- Trimmomatic — OmicsRoute score 77/100\n\n### 3. Genome assembly\n\nReconstruct the bacterial genome from Illumina paired-end reads.\n\n\n**Operation:** `genome_assembly`\n\n**Candidate tools:**\n- SPAdes — OmicsRoute score 90/100\n- Shovill — OmicsRoute score 80/100\n- Unicycler (Illumina-only) — OmicsRoute score 77/100\n\n### 4. Assembly quality control\n\nEvaluate assembly statistics and structural quality before downstream analysis.\n\n\n**Operation:** `assembly_qc`\n\n**Candidate tools:**\n- QUAST — OmicsRoute score 90/100\n\n### 5. Genome annotation\n\nIdentify genes and other genomic features in the assembled bacterial genome.\n\n\n**Operation:** `genome_annotation`\n\n**Candidate tools:**\n- Bakta — OmicsRoute score 88/100\n- Prokka — OmicsRoute score 77/100\n\n---\n\nOmicsRoute recommendations should be interpreted together with the dataset-specific suitability checks shown in the application.\n"
+      },
+      "json": {
+        "filename": "bacterial_isolate_illumina_wgs.json",
+        "mime": "application/json",
+        "content": "{\n  \"schema_version\": 1,\n  \"generated_by\": \"OmicsRoute\",\n  \"workflow\": {\n    \"id\": \"bacterial_illumina_wgs\",\n    \"name\": \"Bacterial isolate — Illumina WGS\",\n    \"description\": \"\",\n    \"context\": {\n      \"sample_type\": \"Bacterial isolate\",\n      \"sequencing\": \"Illumina\",\n      \"read_type\": \"Paired-end\",\n      \"goal\": \"Whole genome characterization\",\n      \"data_state\": \"raw_reads\"\n    },\n    \"external_inputs\": [],\n    \"steps\": [\n      {\n        \"number\": 1,\n        \"name\": \"Raw read quality control\",\n        \"operation\": \"raw_read_qc\",\n        \"description\": \"Inspect raw Illumina sequencing quality, base quality distributions and possible sequencing artefacts before downstream analysis.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"fastqc\",\n            \"name\": \"FastQC\",\n            \"description\": \"Raw sequencing read quality assessment.\",\n            \"omicsroute_score\": 90\n          }\n        ]\n      },\n      {\n        \"number\": 2,\n        \"name\": \"Read preprocessing\",\n        \"operation\": \"read_preprocessing\",\n        \"description\": \"Adapter removal and quality filtering can be performed when indicated by raw-read QC.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"fastp\",\n            \"name\": \"fastp\",\n            \"description\": \"Quality control, adapter trimming and filtering of short-read FASTQ data.\",\n            \"omicsroute_score\": 90\n          },\n          {\n            \"id\": \"cutadapt\",\n            \"name\": \"Cutadapt\",\n            \"description\": \"Adapter and primer trimming for sequencing reads, including locus-specific primer removal in amplicon workflows.\",\n            \"omicsroute_score\": 88\n          },\n          {\n            \"id\": \"trimmomatic\",\n            \"name\": \"Trimmomatic\",\n            \"description\": \"Illumina adapter and quality trimming; keep surviving paired reads together and record adapter and clipping parameters. Use library-appropriate adapters.\",\n            \"omicsroute_score\": 77\n          }\n        ]\n      },\n      {\n        \"number\": 3,\n        \"name\": \"Genome assembly\",\n        \"operation\": \"genome_assembly\",\n        \"description\": \"Reconstruct the bacterial genome from Illumina paired-end reads.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"spades\",\n            \"name\": \"SPAdes\",\n            \"description\": \"De novo bacterial genome assembler for Illumina data that can also use ONT or PacBio reads as supplementary long-read libraries in hybrid assembly. SPAdes does not require a GPU; practical limits are mainly CPU, RAM, disk/I/O and dataset complexity.\",\n            \"omicsroute_score\": 90\n          },\n          {\n            \"id\": \"shovill\",\n            \"name\": \"Shovill\",\n            \"description\": \"Pipeline for rapid assembly of bacterial isolate genomes from Illumina reads.\",\n            \"omicsroute_score\": 80\n          },\n          {\n            \"id\": \"unicycler_short\",\n            \"name\": \"Unicycler (Illumina-only)\",\n            \"description\": \"Read-pair-only bacterial assembly using Unicycler. Short reads alone cannot establish complete circular replicons. This mode is not a hybrid assembly.\",\n            \"omicsroute_score\": 77\n          }\n        ]\n      },\n      {\n        \"number\": 4,\n        \"name\": \"Assembly quality control\",\n        \"operation\": \"assembly_qc\",\n        \"description\": \"Evaluate assembly statistics and structural quality before downstream analysis.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"quast\",\n            \"name\": \"QUAST\",\n            \"description\": \"Genome and metagenome assembly quality assessment.\",\n            \"omicsroute_score\": 90\n          }\n        ]\n      },\n      {\n        \"number\": 5,\n        \"name\": \"Genome annotation\",\n        \"operation\": \"genome_annotation\",\n        \"description\": \"Identify genes and other genomic features in the assembled bacterial genome.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"bakta\",\n            \"name\": \"Bakta\",\n            \"description\": \"Rapid annotation of bacterial genomes and plasmids.\",\n            \"omicsroute_score\": 88\n          },\n          {\n            \"id\": \"prokka\",\n            \"name\": \"Prokka\",\n            \"description\": \"Rapid prokaryotic genome annotation tool retained as a legacy/compatibility option. The Prokka maintainer states that Prokka is no longer actively maintained beyond limited fixes/database updates and recommends Bakta for new analysis pipelines; BioFlow therefore ranks Bakta more favorably for new workflows.\",\n            \"omicsroute_score\": 77\n          }\n        ]\n      }\n    ]\n  }\n}"
+      }
+    }
+  }
+}
