@@ -1,0 +1,119 @@
+{
+  "case_id": "E02",
+  "accession": "SRR42217345",
+  "date": "2026-12-24",
+  "planner_commit": "81c15a4b0117c7bd0cea288414e6a99f7ce9a8cf",
+  "verdict": "PARTIAL (assisted; FULL_DATA; infrastructure blocked at annotation)",
+  "fallback_used": false,
+  "raw_scope": {
+    "total_pairs": 497190,
+    "used_pairs": 497190,
+    "fraction": 1
+  },
+  "input_check": {
+    "input": "local normalized SRA FASTQ export, prior to network boundary rejection",
+    "pairs_verified": 497190,
+    "expected_pairs": 497190,
+    "SRA_md5": "7f3335846f7fb9c49515b8aaca60814c",
+    "scope": "FULL_DATA",
+    "note": "No further SRA Toolkit request made. Existing local FASTQ output verified offline."
+  },
+  "planner_response_path": "E02_FROZEN_PLANNER_RESPONSE.json",
+  "steps": [
+    {
+      "operation": "raw_read_qc",
+      "tool": "FastQC 0.12.1",
+      "verdict": "PASS",
+      "artifact_checks": "Two reports opened and internal zip CRC verified; each report records 497190 reads."
+    },
+    {
+      "operation": "read_preprocessing",
+      "tool": "fastp 1.4.0",
+      "verdict": "PASS",
+      "artifact_checks": {
+        "pairs_verified": 494507,
+        "matches_fastp_report": true,
+        "fastqc_zip_valid": true
+      },
+      "summary": {
+        "fastp_version": "1.4.0",
+        "sequencing": "paired end (151 cycles + 151 cycles)",
+        "before_filtering": {
+          "total_reads": 994380,
+          "total_bases": 144494521,
+          "q20_bases": 143095874,
+          "q30_bases": 138122217,
+          "q20_rate": 0.99032,
+          "q30_rate": 0.955899,
+          "read1_mean_length": 145,
+          "read2_mean_length": 145,
+          "gc_content": 0.43851
+        },
+        "after_filtering": {
+          "total_reads": 989014,
+          "total_bases": 143775643,
+          "q20_bases": 142597396,
+          "q30_bases": 137831461,
+          "q20_rate": 0.991805,
+          "q30_rate": 0.958657,
+          "read1_mean_length": 145,
+          "read2_mean_length": 145,
+          "gc_content": 0.438369
+        }
+      }
+    },
+    {
+      "operation": "genome_assembly",
+      "tool": "SPAdes 4.2.0",
+      "verdict": "PASS",
+      "artifact_checks": {
+        "fasta_records": 154,
+        "total_bp": 4160860,
+        "valid_sequence_characters": true,
+        "exit_message": "SPAdes pipeline finished"
+      }
+    },
+    {
+      "operation": "assembly_qc",
+      "tool": "QUAST 5.3.0",
+      "verdict": "PASS",
+      "artifact_checks": {
+        "tsv_report_nonempty": true,
+        "contig_count_and_total_bases_match_assembly": true
+      },
+      "report_tsv": "Assembly\tcontigs\n# contigs (>= 0 bp)\t154\n# contigs (>= 1000 bp)\t22\n# contigs (>= 5000 bp)\t18\n# contigs (>= 10000 bp)\t14\n# contigs (>= 25000 bp)\t12\n# contigs (>= 50000 bp)\t12\nTotal length (>= 0 bp)\t4160860\nTotal length (>= 1000 bp)\t4133382\nTotal length (>= 5000 bp)\t4127025\nTotal length (>= 10000 bp)\t4093974\nTotal length (>= 25000 bp)\t4062304\nTotal length (>= 50000 bp)\t4062304\n# contigs\t28\nLargest contig\t1076190\nTotal length\t4137638\nGC (%)\t43.69\nN50\t626411\nN90\t130926\nauN\t599031.7\nL50\t3\nL90\t8\n# N's per 100 kbp\t0.00\n"
+    },
+    {
+      "operation": "genome_annotation",
+      "tool": "Bakta (local installation attempted; official Bakta Web API attempted)",
+      "verdict": "INFRASTRUCTURE BLOCKED",
+      "artifact_checks": "No verified GFF or annotation. Local environment installer failed twice due TLS trust error; public assembly upload to official Bakta Web object store returned HTTP 200, but job start returned HTTP 422, also on minimal documented config repair. No substitute annotation program run."
+    }
+  ],
+  "manual_interventions": [
+    "NCBI SRA archive MD5 checked; existing local FASTQ output validated as paired records offline. The SRA tool process was stopped from making an unintended cloud instance-metadata request; no further toolkit request made. ENA alternative HTTPS download failed 503.",
+    "Direct official binary releases of FastQC, fastp and SPAdes and official QUAST tarball used after conda certificate error; no TLS verification disabled.",
+    "SPAdes isolate mode with 4 threads, 8 GB RAM; QUAST no reference alignment, min contig 500.",
+    "Attempted official Bakta Web service using only public SRA-derived contigs; credentials and signed URLs excluded from evidence."
+  ],
+  "logs": {
+    "fastqc": "5% complete for SRR42217345_2.fastq\nApprox 50% complete for SRR42217345_1.fastq\nApprox 50% complete for SRR42217345_2.fastq\nApprox 55% complete for SRR42217345_1.fastq\nApprox 55% complete for SRR42217345_2.fastq\nApprox 60% complete for SRR42217345_1.fastq\nApprox 60% complete for SRR42217345_2.fastq\nApprox 65% complete for SRR42217345_1.fastq\nApprox 65% complete for SRR42217345_2.fastq\nApprox 70% complete for SRR42217345_1.fastq\nApprox 70% complete for SRR42217345_2.fastq\nApprox 75% complete for SRR42217345_1.fastq\nApprox 75% complete for SRR42217345_2.fastq\nApprox 80% complete for SRR42217345_1.fastq\nApprox 80% complete for SRR42217345_2.fastq\nApprox 85% complete for SRR42217345_1.fastq\nApprox 85% complete for SRR42217345_2.fastq\nApprox 90% complete for SRR42217345_1.fastq\nApprox 90% complete for SRR42217345_2.fastq\nApprox 95% complete for SRR42217345_1.fastq\nApprox 95% complete for SRR42217345_2.fastq\nAnalysis complete for SRR42217345_1.fastq\nAnalysis complete for SRR42217345_2.fastq\n",
+    "fastp": "Detecting adapter sequence for read1...\nNo adapter detected for read1\n\nDetecting adapter sequence for read2...\nNo adapter detected for read2\n\nRead1 before filtering:\ntotal reads: 497190\ntotal bases: 72248777\nQ20 bases: 71663031(99.1893%)\nQ30 bases: 69461349(96.1419%)\nQ40 bases: 69461349(96.1419%)\n\nRead2 before filtering:\ntotal reads: 497190\ntotal bases: 72245744\nQ20 bases: 71432843(98.8748%)\nQ30 bases: 68660868(95.0379%)\nQ40 bases: 68660868(95.0379%)\n\nRead1 after filtering:\ntotal reads: 494507\ntotal bases: 71891236\nQ20 bases: 71401666(99.319%)\nQ30 bases: 69299844(96.3954%)\nQ40 bases: 69299844(96.3954%)\n\nRead2 after filtering:\ntotal reads: 494507\ntotal bases: 71884407\nQ20 bases: 71195730(99.042%)\nQ30 bases: 68531617(95.3359%)\nQ40 bases: 68531617(95.3359%)\n\nFiltering result:\nreads passed filter: 989014\nreads failed due to low quality: 4488\nreads failed due to too many N: 878\nreads failed due to too short: 0\nreads failed due to adapter dimer: 0\nreads with adapter trimmed: 2388\nbases trimmed due to adapters: 18127\n\nDuplication rate: 8.30025%\n\nInsert size peak (evaluated by paired-end reads): 254\n\nJSON report: fastp.json\nHTML report: fastp.html\n\n/workspace/scratch/bccce9fd53c5/pilot_env/wgs_standalone/fastp -i SRR42217345_1.fastq -I SRR42217345_2.fastq -o clean_R1.fastq.gz -O clean_R2.fastq.gz -w 4 --detect_adapter_for_pe --json fastp.json --html fastp.html \nfastp v1.4.0, time used: 63 seconds\n",
+    "spades": " finished. \n\n\n===== Copy files started. \n\n\n== Running: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/bccce9fd53c5/pilot_env/wgs_standalone/SPAdes-4.2.0-Linux/share/spades/spades_pipeline/scripts/copy_files.py /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/K77/before_rr.fasta /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/before_rr.fasta /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/K77/assembly_graph_after_simplification.gfa /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/assembly_graph_after_simplification.gfa /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/K77/final_contigs.fasta /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/contigs.fasta /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/K77/first_pe_contigs.fasta /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/first_pe_contigs.fasta /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/K77/strain_graph.gfa /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/strain_graph.gfa /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/K77/scaffolds.fasta /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/scaffolds.fasta /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/K77/scaffolds.paths /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/scaffolds.paths /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/K77/assembly_graph_with_scaffolds.gfa /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/assembly_graph_with_scaffolds.gfa /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/K77/assembly_graph.fastg /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/assembly_graph.fastg /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/K77/final_contigs.paths /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/contigs.paths\n\n\n===== Copy files finished. \n\n\n===== Assembling finished. \n\n\n===== Breaking scaffolds started. \n\n\n== Running: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3 /workspace/scratch/bccce9fd53c5/pilot_env/wgs_standalone/SPAdes-4.2.0-Linux/share/spades/spades_pipeline/scripts/breaking_scaffolds_script.py --result_scaffolds_filename /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/scaffolds.fasta --misc_dir /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/misc --threshold_for_breaking_scaffolds 3\n\n\n===== Breaking scaffolds finished. \n\n\n===== Terminate started. \n\n\n===== Terminate finished. \n\n * Assembled contigs are in /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/contigs.fasta\n * Assembled scaffolds are in /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/scaffolds.fasta\n * Paths in the assembly graph corresponding to the contigs are in /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/contigs.paths\n * Paths in the assembly graph corresponding to the scaffolds are in /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/scaffolds.paths\n * Assembly graph is in /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/assembly_graph.fastg\n * Assembly graph in GFA format is in /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/assembly_graph_with_scaffolds.gfa\n\n======= SPAdes pipeline finished.\n\nSPAdes log can be found here: /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/spades/spades.log\n\nThank you for using SPAdes! If you use it in your research, please cite:\n\n  Prjibelski, A., Antipov, D., Meleshko, D., Lapidus, A. and Korobeynikov, A., 2020. Using SPAdes de novo assembler. Current protocols in bioinformatics, 70(1), p.e102.\n  doi.org/10.1002/cpbi.102\n\n",
+    "quast": "cratch/bccce9fd53c5/pilot_env/wgs_standalone/quast-5.3.0/quast_libs/html_saver/html_saver.py:324: SyntaxWarning: invalid escape sequence '\\/'\n  ref_name = re.findall('<a.*>(.*)<\\/a>', line)[0]\n/workspace/scratch/bccce9fd53c5/pilot_env/wgs_standalone/quast-5.3.0/quast_libs/ra_utils/misc.py:212: SyntaxWarning: invalid escape sequence '\\S'\n  chr_name_pattern = 'SN:(\\S+)'\n/workspace/scratch/bccce9fd53c5/pilot_env/wgs_standalone/quast-5.3.0/quast_libs/ra_utils/misc.py:213: SyntaxWarning: invalid escape sequence '\\d'\n  chr_len_pattern = 'LN:(\\d+)'\n\n2026-12-24 11:42:05\nRunning Basic statistics processor...\n  Contig files: \n    contigs\n  Calculating N50 and L50...\n    contigs, N50 = 626411, L50 = 3, auN = 599031.7, Total length = 4137638, GC % = 43.69, # N's per 100 kbp =  0.00\n  Drawing Nx plot...\n    saved to /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/quast/basic_stats/Nx_plot.pdf\n  Drawing cumulative plot...\n    saved to /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/quast/basic_stats/cumulative_plot.pdf\n  Drawing GC content plot...\n    saved to /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/quast/basic_stats/GC_content_plot.pdf\n  Drawing contigs GC content plot...\n    saved to /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/quast/basic_stats/contigs_GC_content_plot.pdf\n  Drawing Coverage histogram (bin size: 1x)...\n    saved to /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/quast/basic_stats/coverage_histogram.pdf\n  Drawing contigs coverage histogram (bin size: 1x)...\n    saved to /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/quast/basic_stats/contigs_coverage_histogram.pdf\nDone.\n\nNOTICE: Genes are not predicted by default. Use --gene-finding or --glimmer option to enable it.\n\n2026-12-24 11:42:07\nCreating large visual summaries...\nThis may take a while: press Ctrl-C to skip this step..\n  1 of 2: Creating PDF with all tables and plots...\n  2 of 2: Creating Icarus viewers...\nDone\n\n2026-12-24 11:42:08\nRESULTS:\n  Text versions of total report are saved to /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/quast/report.txt, report.tsv, and report.tex\n  Text versions of transposed total report are saved to /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/quast/transposed_report.txt, transposed_report.tsv, and transposed_report.tex\n  HTML version (interactive tables and plots) is saved to /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/quast/report.html\n  PDF version (tables and plots) is saved to /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/quast/report.pdf\n  Icarus (contig browser) is saved to /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/quast/icarus.html\n  Log is saved to /workspace/scratch/bccce9fd53c5/publication_validation/E02/run/quast/quast.log\n\nFinished: 2026-12-24 11:42:08\nElapsed time: 0:00:06.316406\nNOTICEs: 1; WARNINGs: 0; non-fatal ERRORs: 0\n\nThank you for using QUAST!\n",
+    "installation_initial": "warning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\ncritical libmamba Multiple errors occurred:\n    Download error (60) SSL peer certificate or SSH remote key was not OK [https://conda.anaconda.org/conda-forge/noarch/repodata.json.zst]\n    SSL certificate problem: self-signed certificate in certificate chain\n    Subdir conda-forge/noarch not loaded!\n    Subdir bioconda/noarch not loaded!\n    If you run into this error repeatedly, your package cache may be corrupted.\n    Please try running `mamba clean -a` to remove this cache before retrying the operation.\n    \n    If you still are having issues, please report the error on `mamba-org/mamba`'s issue tracker:\n    https://github.com/mamba-org/mamba/issues/new?assignees=&labels=&projects=&template=bug.yml\n",
+    "installation_retry": "warning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\nwarning  libmamba Retrying in 2 seconds\ncritical libmamba Multiple errors occurred:\n    Download error (60) SSL peer certificate or SSH remote key was not OK [https://conda.anaconda.org/conda-forge/noarch/repodata.json.zst]\n    SSL certificate problem: self-signed certificate in certificate chain\n    Subdir conda-forge/noarch not loaded!\n    Subdir bioconda/noarch not loaded!\n    If you run into this error repeatedly, your package cache may be corrupted.\n    Please try running `mamba clean -a` to remove this cache before retrying the operation.\n    \n    If you still are having issues, please report the error on `mamba-org/mamba`'s issue tracker:\n    https://github.com/mamba-org/mamba/issues/new?assignees=&labels=&projects=&template=bug.yml\n"
+  },
+  "evidence_file_sha256": {
+    "SRR42217345_1.fastq": "903ea7f9d17da415baedd6e882de300996550c53207e647be5959091ca01933d",
+    "SRR42217345_2.fastq": "14f55b5ab3b9b64c371b6147e4ed22dda90cd1421bfcffaac03d14b278eaa9d6",
+    "fastqc/SRR42217345_1_fastqc.zip": "ab5a94ac9af8f73ccb11849ddbd42b259719aeb28f343ccb4227e2383996b037",
+    "fastqc/SRR42217345_2_fastqc.zip": "485c484c8b7a025c12ed1971f501b73c2bac210e2e6d59e0a18402a680aca81b",
+    "clean_R1.fastq.gz": "2ce9a17a67bf8824a45b1a9658b7731a799290a0ed0b18996075d97dbd11a6f0",
+    "clean_R2.fastq.gz": "4fb239f0acc7612c8042397945be0f42715691eb751ffa652fe5a5e769fa8b22",
+    "fastp.json": "6fe64195820f5f7d12fd1c1e247fcd3dd267d84d566f6f6e056d41de6ea461a9",
+    "spades/contigs.fasta": "aaf70819992c64c4a9b8567a3df69459ea09750d1a950f5aa98c5928a8d234dc",
+    "quast/report.tsv": "647cdfec89bbe35b0790aa63c139c993648c6361c0bfcb1011291b10383092a9"
+  },
+  "limitations": "Assembly contig count/length checked; not an independent genome completeness or contamination assessment. Annotation remains unverified; cannot count as primary success."
+}
