@@ -1,0 +1,1268 @@
+{
+  "case": "E03",
+  "planner_commit": "81c15a4b0117c7bd0cea288414e6a99f7ce9a8cf",
+  "query_date": "2026-12-24",
+  "execution_outcome": "NOT_YET_EXECUTED",
+  "selection": "first displayed compatible strategy and tool per operation",
+  "request": {
+    "sample_type": "Metagenome",
+    "data_state": "raw_reads",
+    "sequencing": "Illumina",
+    "read_type": "Paired-end",
+    "goal": "Taxonomic profiling",
+    "workflow_id": "metagenome_illumina_taxonomy_prokaryotic",
+    "dataset_profile": {},
+    "compute_profile": {
+      "enabled": false
+    }
+  },
+  "strategies": {
+    "context": {
+      "sample_type": "Metagenome",
+      "data_state": "raw_reads",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Taxonomic profiling"
+    },
+    "strategies": [
+      {
+        "id": "metagenome_illumina_taxonomy_prokaryotic",
+        "name": "Metagenome — Illumina prokaryotic taxonomic profiling",
+        "description": "Taxonomic profiling of bacterial and archaeal communities from Illumina shotgun metagenomic reads.\n"
+      },
+      {
+        "id": "metagenome_illumina_taxonomy_eukaryotic",
+        "name": "Metagenome — Illumina microbial eukaryotic taxonomic profiling",
+        "description": "Taxonomic profiling focused on fungi and other microbial eukaryotes from Illumina shotgun metagenomic reads.\n"
+      },
+      {
+        "id": "metagenome_illumina_taxonomy_broad",
+        "name": "Metagenome — Illumina broad multi-kingdom taxonomic profiling",
+        "description": "Broad taxonomic profiling of shotgun metagenomic reads across prokaryotic, microbial eukaryotic and viral diversity using reference databases with explicitly broad taxonomic coverage.\n"
+      }
+    ]
+  },
+  "response": {
+    "workflow": {
+      "id": "metagenome_illumina_taxonomy_prokaryotic",
+      "name": "Metagenome — Illumina prokaryotic taxonomic profiling",
+      "description": "Taxonomic profiling of bacterial and archaeal communities from Illumina shotgun metagenomic reads.\n",
+      "context": {
+        "sample_type": "Metagenome",
+        "sequencing": "Illumina",
+        "read_type": "Paired-end",
+        "goal": "Taxonomic profiling",
+        "data_state": "raw_reads"
+      },
+      "external_inputs": [
+        "raw_paired_fastq"
+      ],
+      "steps": [
+        {
+          "operation": "raw_read_qc",
+          "name": "Raw read quality control",
+          "description": "Assess raw paired-end metagenomic read quality before preprocessing.\n",
+          "context": {
+            "sample_type": "Metagenome",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "fastqc"
+          ],
+          "candidate_ids": [
+            "fastqc"
+          ],
+          "tools": [
+            {
+              "name": "FastQC",
+              "description": "Raw sequencing read quality assessment.",
+              "operations": [
+                "raw_read_qc"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Eukaryotic genome",
+                "Metagenome",
+                "Bulk transcriptome",
+                "Virome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "QC report"
+              ],
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "fastqc",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "low",
+                    "memory_demand": "low",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "fastqc",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "low",
+                      "memory_demand": "low",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            }
+          ],
+          "recovery": null
+        },
+        {
+          "operation": "read_preprocessing",
+          "name": "Read preprocessing",
+          "description": "Perform adapter trimming and quality filtering when preprocessing is required.\n",
+          "context": {
+            "sample_type": "Metagenome",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "fastp",
+            "cutadapt"
+          ],
+          "candidate_ids": [
+            "fastp",
+            "cutadapt"
+          ],
+          "tools": [
+            {
+              "name": "fastp",
+              "description": "Quality control, adapter trimming and filtering of short-read FASTQ data.",
+              "operations": [
+                "raw_read_qc",
+                "read_preprocessing"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Eukaryotic genome",
+                "Metagenome",
+                "Virome",
+                "Bulk transcriptome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "FASTQ",
+                "QC report"
+              ],
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "fastp",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "low",
+                    "memory_demand": "low",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "fastp",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "low",
+                      "memory_demand": "low",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            },
+            {
+              "name": "Cutadapt",
+              "description": "Adapter and primer trimming for sequencing reads, including locus-specific primer removal in amplicon workflows.",
+              "operations": [
+                "read_preprocessing",
+                "primer_trimming"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Metagenome",
+                "Amplicon",
+                "Bulk transcriptome",
+                "Virome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "FASTQ"
+              ],
+              "maintenance": "active",
+              "community": "high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "cutadapt",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 88,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 8,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 88,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "low",
+                    "memory_demand": "low",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "cutadapt",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "low",
+                      "memory_demand": "low",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 2
+              }
+            }
+          ],
+          "recovery": null
+        },
+        {
+          "operation": "taxonomic_profiling",
+          "name": "Prokaryotic taxonomic profiling",
+          "description": "Estimate bacterial and archaeal community composition from quality-controlled shotgun metagenomic reads.\n",
+          "context": {
+            "sample_type": "Metagenome",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "kraken2",
+            "kaiju",
+            "metaphlan"
+          ],
+          "candidate_ids": [
+            "kraken2",
+            "kaiju",
+            "metaphlan"
+          ],
+          "tools": [
+            {
+              "name": "Kraken2",
+              "description": "K-mer based taxonomic classification of metagenomic sequencing reads.",
+              "operations": [
+                "taxonomic_profiling"
+              ],
+              "sample_types": [
+                "Metagenome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "Taxonomic classification"
+              ],
+              "official_docs": "https://github.com/DerrickWood/kraken2/wiki/Manual",
+              "repository": "https://github.com/DerrickWood/kraken2",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "kraken2",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": {
+                "fit": "strong",
+                "rationale": "Kraken2 is well suited to rapid bacterial and archaeal taxonomic classification from shotgun metagenomic reads.\n",
+                "database_requirement": "Use a database with appropriate bacterial and archaeal coverage. The standard Kraken2 database includes bacterial and archaeal RefSeq genomes together with viral and several non-target libraries.\n"
+              },
+              "score": {
+                "version": "2.0",
+                "total": 100,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 60,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "strong",
+                "scientific_fit_display": "Strong fit",
+                "scientific_fit_priority": 4,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 100,
+                "strategy_fit": 60,
+                "strategy_fit_label": "strong",
+                "strategy_adjusted": true
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "platform": {
+                    "native": [
+                      "linux",
+                      "macos"
+                    ],
+                    "windows_via_wsl": true,
+                    "container_route": true
+                  },
+                  "compute": {
+                    "gpu_required": false,
+                    "cpu_demand": "moderate",
+                    "memory_demand": "high",
+                    "disk_demand": "high",
+                    "dataset_scaling": "moderate"
+                  },
+                  "database": {
+                    "required": true,
+                    "footprint": "variable_high",
+                    "memory_resident_default": true,
+                    "notes": [
+                      "Kraken2's practical RAM and disk requirements are strongly determined by the selected database.\n",
+                      "The official manual states that efficient default execution normally needs enough free memory to hold the database hash table, while memory mapping can be used to avoid loading the entire table into process-local RAM.\n",
+                      "Historical standard-database figures in the manual should not be treated as current fixed sizes because database contents change.\n"
+                    ]
+                  },
+                  "large_downloads": true,
+                  "notes": [
+                    "Kraken2 is often computationally fast once the database is ready, but database download/storage and RAM can be the limiting factors.\n",
+                    "A small/custom database and a broad multi-kingdom database should not be treated as having the same operational cost.\n"
+                  ],
+                  "evidence": [
+                    {
+                      "type": "official_documentation",
+                      "url": "https://github.com/DerrickWood/kraken2/wiki/Manual"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "kraken2",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "platform": {
+                      "native": [
+                        "linux",
+                        "macos"
+                      ],
+                      "windows_via_wsl": true,
+                      "container_route": true
+                    },
+                    "compute": {
+                      "gpu_required": false,
+                      "cpu_demand": "moderate",
+                      "memory_demand": "high",
+                      "disk_demand": "high",
+                      "dataset_scaling": "moderate"
+                    },
+                    "database": {
+                      "required": true,
+                      "footprint": "variable_high",
+                      "memory_resident_default": true,
+                      "notes": [
+                        "Kraken2's practical RAM and disk requirements are strongly determined by the selected database.\n",
+                        "The official manual states that efficient default execution normally needs enough free memory to hold the database hash table, while memory mapping can be used to avoid loading the entire table into process-local RAM.\n",
+                        "Historical standard-database figures in the manual should not be treated as current fixed sizes because database contents change.\n"
+                      ]
+                    },
+                    "large_downloads": true,
+                    "notes": [
+                      "Kraken2 is often computationally fast once the database is ready, but database download/storage and RAM can be the limiting factors.\n",
+                      "A small/custom database and a broad multi-kingdom database should not be treated as having the same operational cost.\n"
+                    ],
+                    "evidence": [
+                      {
+                        "type": "official_documentation",
+                        "url": "https://github.com/DerrickWood/kraken2/wiki/Manual"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            },
+            {
+              "name": "MetaPhlAn",
+              "description": "Marker-based microbial community profiling. MetaPhlAn 4.2+ supports long-read Oxford Nanopore and PacBio data using Minimap2. In metatranscriptomes, abundance remains an RNA/transcript-weighted signal rather than direct cell abundance.",
+              "operations": [
+                "taxonomic_profiling"
+              ],
+              "sample_types": [
+                "Metagenome",
+                "Metatranscriptome"
+              ],
+              "sequencing": [
+                "Illumina",
+                "Oxford Nanopore",
+                "PacBio"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end",
+                "Long reads"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "Taxonomic profile"
+              ],
+              "official_docs": "https://github.com/biobakery/MetaPhlAn",
+              "repository": "https://github.com/biobakery/MetaPhlAn",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "metaphlan",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": {
+                "fit": "strong",
+                "rationale": "MetaPhlAn provides marker-based species-level profiling and is well suited to bacterial and archaeal community composition analysis.\n",
+                "database_requirement": "Use the current MetaPhlAn marker database compatible with the installed MetaPhlAn version.\n"
+              },
+              "score": {
+                "version": "2.0",
+                "total": 100,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 60,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "strong",
+                "scientific_fit_display": "Strong fit",
+                "scientific_fit_priority": 4,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 100,
+                "strategy_fit": 60,
+                "strategy_fit_label": "strong",
+                "strategy_adjusted": true
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "platform": {
+                    "native": [
+                      "linux",
+                      "macos"
+                    ],
+                    "windows_via_wsl": true,
+                    "container_route": true
+                  },
+                  "compute": {
+                    "gpu_required": false,
+                    "cpu_demand": "moderate",
+                    "memory_demand": "high",
+                    "ram_minimum_gb": 30,
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "moderate"
+                  },
+                  "database": {
+                    "required": true,
+                    "footprint": "moderate",
+                    "memory_resident_default": false,
+                    "notes": [
+                      "MetaPhlAn uses a local marker database. Database installation and version should be tracked as part of reproducibility.\n"
+                    ]
+                  },
+                  "large_downloads": true,
+                  "notes": [
+                    "MetaPhlAn is marker-based rather than an exhaustive sequence classifier, so its scientific scope and its resource footprint should be considered separately.\n",
+                    "MetaPhlAn 4.2 documentation states that at least 30 GB of memory is needed for that release/database generation.\n"
+                  ],
+                  "evidence": [
+                    {
+                      "type": "official_documentation",
+                      "url": "https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4.2"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "metaphlan",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "platform": {
+                      "native": [
+                        "linux",
+                        "macos"
+                      ],
+                      "windows_via_wsl": true,
+                      "container_route": true
+                    },
+                    "compute": {
+                      "gpu_required": false,
+                      "cpu_demand": "moderate",
+                      "memory_demand": "high",
+                      "ram_minimum_gb": 30,
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "moderate"
+                    },
+                    "database": {
+                      "required": true,
+                      "footprint": "moderate",
+                      "memory_resident_default": false,
+                      "notes": [
+                        "MetaPhlAn uses a local marker database. Database installation and version should be tracked as part of reproducibility.\n"
+                      ]
+                    },
+                    "large_downloads": true,
+                    "notes": [
+                      "MetaPhlAn is marker-based rather than an exhaustive sequence classifier, so its scientific scope and its resource footprint should be considered separately.\n",
+                      "MetaPhlAn 4.2 documentation states that at least 30 GB of memory is needed for that release/database generation.\n"
+                    ],
+                    "evidence": [
+                      {
+                        "type": "official_documentation",
+                        "url": "https://github.com/biobakery/MetaPhlAn/wiki/MetaPhlAn-4.2"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            },
+            {
+              "name": "Kaiju",
+              "description": "Protein-level taxonomic classification of metagenomic sequencing reads.",
+              "operations": [
+                "taxonomic_profiling"
+              ],
+              "sample_types": [
+                "Metagenome",
+                "Metatranscriptome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "Taxonomic classification"
+              ],
+              "official_docs": "https://github.com/bioinformatics-centre/kaiju",
+              "repository": "https://github.com/bioinformatics-centre/kaiju",
+              "maintenance": "active",
+              "community": "high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "kaiju",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": {
+                "fit": "strong",
+                "rationale": "Kaiju performs protein-level taxonomic classification and is well suited to prokaryotic shotgun metagenomic profiling.\n",
+                "database_requirement": "Use an appropriate prokaryote-inclusive Kaiju database such as refseq, nr or another curated database suitable for the study.\n"
+              },
+              "score": {
+                "version": "2.0",
+                "total": 98,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 60,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "strong",
+                "scientific_fit_display": "Strong fit",
+                "scientific_fit_priority": 4,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 8,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 98,
+                "strategy_fit": 60,
+                "strategy_fit_label": "strong",
+                "strategy_adjusted": true
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "platform": {
+                    "native": [
+                      "linux",
+                      "macos"
+                    ],
+                    "windows_via_wsl": true,
+                    "container_route": true
+                  },
+                  "compute": {
+                    "gpu_required": false,
+                    "cpu_demand": "moderate",
+                    "memory_demand": "very_high",
+                    "disk_demand": "very_high",
+                    "dataset_scaling": "moderate"
+                  },
+                  "database": {
+                    "required": true,
+                    "footprint": "very_high",
+                    "memory_resident_default": true,
+                    "profiles": {
+                      "refseq_ref": {
+                        "run_ram_gb": 54
+                      },
+                      "refseq": {
+                        "run_ram_gb": 111
+                      },
+                      "refseq_nr": {
+                        "run_ram_gb": 153
+                      },
+                      "nr": {
+                        "run_ram_gb": 219
+                      },
+                      "nr_euk": {
+                        "run_ram_gb": 250
+                      }
+                    },
+                    "notes": [
+                      "Official Kaiju documentation reports very different RAM needs depending on the selected index.\n",
+                      "The broad nr_euk database used for fungi and microbial eukaryotes is especially demanding.\n",
+                      "Building local indexes can require very large temporary disk space; pre-built indexes may avoid part of that burden.\n"
+                    ]
+                  },
+                  "large_downloads": true,
+                  "notes": [
+                    "Database choice can dominate Kaiju's operational feasibility. Broad eukaryote-inclusive profiling is substantially more demanding than small targeted database configurations.\n",
+                    "The listed database RAM values are the official late-2024 figures published by the Kaiju project and should be versioned over time.\n"
+                  ],
+                  "evidence": [
+                    {
+                      "type": "official_repository",
+                      "url": "https://github.com/bioinformatics-centre/kaiju"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "kaiju",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "platform": {
+                      "native": [
+                        "linux",
+                        "macos"
+                      ],
+                      "windows_via_wsl": true,
+                      "container_route": true
+                    },
+                    "compute": {
+                      "gpu_required": false,
+                      "cpu_demand": "moderate",
+                      "memory_demand": "very_high",
+                      "disk_demand": "very_high",
+                      "dataset_scaling": "moderate"
+                    },
+                    "database": {
+                      "required": true,
+                      "footprint": "very_high",
+                      "memory_resident_default": true,
+                      "profiles": {
+                        "refseq_ref": {
+                          "run_ram_gb": 54
+                        },
+                        "refseq": {
+                          "run_ram_gb": 111
+                        },
+                        "refseq_nr": {
+                          "run_ram_gb": 153
+                        },
+                        "nr": {
+                          "run_ram_gb": 219
+                        },
+                        "nr_euk": {
+                          "run_ram_gb": 250
+                        }
+                      },
+                      "notes": [
+                        "Official Kaiju documentation reports very different RAM needs depending on the selected index.\n",
+                        "The broad nr_euk database used for fungi and microbial eukaryotes is especially demanding.\n",
+                        "Building local indexes can require very large temporary disk space; pre-built indexes may avoid part of that burden.\n"
+                      ]
+                    },
+                    "large_downloads": true,
+                    "notes": [
+                      "Database choice can dominate Kaiju's operational feasibility. Broad eukaryote-inclusive profiling is substantially more demanding than small targeted database configurations.\n",
+                      "The listed database RAM values are the official late-2024 figures published by the Kaiju project and should be versioned over time.\n"
+                    ],
+                    "evidence": [
+                      {
+                        "type": "official_repository",
+                        "url": "https://github.com/bioinformatics-centre/kaiju"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 3
+              }
+            }
+          ],
+          "recovery": null
+        }
+      ]
+    },
+    "overview": {
+      "steps": 3,
+      "tool_options": 6,
+      "required_inputs": 1
+    },
+    "required_inputs": [
+      {
+        "id": "raw_paired_fastq",
+        "label": "Raw paired-end FASTQ",
+        "is_collection": false
+      }
+    ],
+    "dependency": {
+      "workflow_id": "metagenome_illumina_taxonomy_prokaryotic",
+      "workflow_name": "Metagenome — Illumina prokaryotic taxonomic profiling",
+      "valid": true,
+      "initial_artifacts": [
+        "raw_paired_fastq"
+      ],
+      "final_artifacts": [
+        "cleaned_paired_fastq",
+        "metaphlan_sam",
+        "qc_report",
+        "raw_paired_fastq",
+        "taxonomic_profile"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "name": "Raw read quality control",
+          "operation": "raw_read_qc",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "fastqc"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 1,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 2,
+          "name": "Read preprocessing",
+          "operation": "read_preprocessing",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "fastp",
+            "cutadapt"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 2,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 3,
+          "name": "Prokaryotic taxonomic profiling",
+          "operation": "taxonomic_profiling",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "kraken2",
+            "kaiju",
+            "metaphlan"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 3,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        }
+      ],
+      "error": null,
+      "initial_artifacts_labeled": [
+        {
+          "id": "raw_paired_fastq",
+          "label": "Raw paired-end FASTQ",
+          "is_collection": false
+        }
+      ],
+      "final_artifacts_labeled": [
+        {
+          "id": "cleaned_paired_fastq",
+          "label": "Preprocessed paired-end FASTQ",
+          "is_collection": false
+        },
+        {
+          "id": "metaphlan_sam",
+          "label": "MetaPhlAn marker mapping SAM",
+          "is_collection": false
+        },
+        {
+          "id": "qc_report",
+          "label": "Read quality-control report",
+          "is_collection": false
+        },
+        {
+          "id": "raw_paired_fastq",
+          "label": "Raw paired-end FASTQ",
+          "is_collection": false
+        },
+        {
+          "id": "taxonomic_profile",
+          "label": "Taxonomic profile",
+          "is_collection": false
+        }
+      ]
+    },
+    "constraint_fields": {
+      "fields": {
+        "taxonomy_database_scope_appropriate": {
+          "type": "boolean",
+          "label": "Taxonomic database covers intended organisms?",
+          "description": "Confirm database taxonomic scope matches the organisms and reporting resolution of interest."
+        }
+      },
+      "sources": {
+        "taxonomy_database_scope_appropriate": [
+          "Workflow strategy"
+        ]
+      },
+      "conflicts": []
+    },
+    "workflow_constraint": {
+      "workflow_id": "metagenome_illumina_taxonomy_prokaryotic",
+      "subject_type": "workflow",
+      "status": "needs_input",
+      "checks": [
+        {
+          "id": "taxonomy_database_scope_appropriate",
+          "kind": "equals",
+          "status": "needs_input",
+          "message": "Confirm database taxonomic scope matches the organisms and reporting resolution of interest.",
+          "missing_fields": [
+            "taxonomy_database_scope_appropriate"
+          ],
+          "observed": null,
+          "expected": null
+        }
+      ],
+      "counts": {
+        "pass": 0,
+        "warning": 0,
+        "block": 0,
+        "needs_input": 1,
+        "unknown_rule": 0
+      },
+      "fields": {
+        "taxonomy_database_scope_appropriate": {
+          "type": "boolean",
+          "label": "Taxonomic database covers intended organisms?",
+          "description": "Confirm database taxonomic scope matches the organisms and reporting resolution of interest."
+        }
+      }
+    },
+    "reference_guidance": {
+      "scope_label": "Taxonomic scope",
+      "scope_options": [],
+      "selected_scope": null,
+      "guidance": null
+    },
+    "exports": {
+      "markdown": {
+        "filename": "metagenome_illumina_prokaryotic_taxonomic_profiling.md",
+        "mime": "text/markdown",
+        "content": "# Metagenome — Illumina prokaryotic taxonomic profiling\n\nGenerated by OmicsRoute.\n\nTaxonomic profiling of bacterial and archaeal communities from Illumina shotgun metagenomic reads.\n\n\n## Dataset context\n\n- **Sample Type:** Metagenome\n- **Sequencing:** Illumina\n- **Read Type:** Paired-end\n- **Goal:** Taxonomic profiling\n- **Data State:** raw_reads\n\n## Required inputs\n\n- raw paired fastq\n\n## Workflow steps\n\n### 1. Raw read quality control\n\nAssess raw paired-end metagenomic read quality before preprocessing.\n\n\n**Operation:** `raw_read_qc`\n\n**Candidate tools:**\n- FastQC — OmicsRoute score 90/100\n\n### 2. Read preprocessing\n\nPerform adapter trimming and quality filtering when preprocessing is required.\n\n\n**Operation:** `read_preprocessing`\n\n**Candidate tools:**\n- fastp — OmicsRoute score 90/100\n- Cutadapt — OmicsRoute score 88/100\n\n### 3. Prokaryotic taxonomic profiling\n\nEstimate bacterial and archaeal community composition from quality-controlled shotgun metagenomic reads.\n\n\n**Operation:** `taxonomic_profiling`\n\n**Candidate tools:**\n- Kraken2 — OmicsRoute score 100/100\n- MetaPhlAn — OmicsRoute score 100/100\n- Kaiju — OmicsRoute score 98/100\n\n---\n\nOmicsRoute recommendations should be interpreted together with the dataset-specific suitability checks shown in the application.\n"
+      },
+      "json": {
+        "filename": "metagenome_illumina_prokaryotic_taxonomic_profiling.json",
+        "mime": "application/json",
+        "content": "{\n  \"schema_version\": 1,\n  \"generated_by\": \"OmicsRoute\",\n  \"workflow\": {\n    \"id\": \"metagenome_illumina_taxonomy_prokaryotic\",\n    \"name\": \"Metagenome — Illumina prokaryotic taxonomic profiling\",\n    \"description\": \"Taxonomic profiling of bacterial and archaeal communities from Illumina shotgun metagenomic reads.\\n\",\n    \"context\": {\n      \"sample_type\": \"Metagenome\",\n      \"sequencing\": \"Illumina\",\n      \"read_type\": \"Paired-end\",\n      \"goal\": \"Taxonomic profiling\",\n      \"data_state\": \"raw_reads\"\n    },\n    \"external_inputs\": [\n      \"raw_paired_fastq\"\n    ],\n    \"steps\": [\n      {\n        \"number\": 1,\n        \"name\": \"Raw read quality control\",\n        \"operation\": \"raw_read_qc\",\n        \"description\": \"Assess raw paired-end metagenomic read quality before preprocessing.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"fastqc\",\n            \"name\": \"FastQC\",\n            \"description\": \"Raw sequencing read quality assessment.\",\n            \"omicsroute_score\": 90\n          }\n        ]\n      },\n      {\n        \"number\": 2,\n        \"name\": \"Read preprocessing\",\n        \"operation\": \"read_preprocessing\",\n        \"description\": \"Perform adapter trimming and quality filtering when preprocessing is required.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"fastp\",\n            \"name\": \"fastp\",\n            \"description\": \"Quality control, adapter trimming and filtering of short-read FASTQ data.\",\n            \"omicsroute_score\": 90\n          },\n          {\n            \"id\": \"cutadapt\",\n            \"name\": \"Cutadapt\",\n            \"description\": \"Adapter and primer trimming for sequencing reads, including locus-specific primer removal in amplicon workflows.\",\n            \"omicsroute_score\": 88\n          }\n        ]\n      },\n      {\n        \"number\": 3,\n        \"name\": \"Prokaryotic taxonomic profiling\",\n        \"operation\": \"taxonomic_profiling\",\n        \"description\": \"Estimate bacterial and archaeal community composition from quality-controlled shotgun metagenomic reads.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"kraken2\",\n            \"name\": \"Kraken2\",\n            \"description\": \"K-mer based taxonomic classification of metagenomic sequencing reads.\",\n            \"omicsroute_score\": 100\n          },\n          {\n            \"id\": \"metaphlan\",\n            \"name\": \"MetaPhlAn\",\n            \"description\": \"Marker-based microbial community profiling. MetaPhlAn 4.2+ supports long-read Oxford Nanopore and PacBio data using Minimap2. In metatranscriptomes, abundance remains an RNA/transcript-weighted signal rather than direct cell abundance.\",\n            \"omicsroute_score\": 100\n          },\n          {\n            \"id\": \"kaiju\",\n            \"name\": \"Kaiju\",\n            \"description\": \"Protein-level taxonomic classification of metagenomic sequencing reads.\",\n            \"omicsroute_score\": 98\n          }\n        ]\n      }\n    ]\n  }\n}"
+      }
+    }
+  }
+}
