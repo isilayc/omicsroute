@@ -142,3 +142,7 @@ The preceding 22 December matrix figures are historical. The later source-level
 285-strategy audit refers to a changed catalogue, not additional independent
 scientific test cases. Keep the prospective human study and external raw-data
 execution evidence separate from internal software validation.
+
+## Proposed usability expansion V2 (before collection)
+
+The four-task, 24-participant exploratory crossover design adds bacterial WGS and shotgun metagenomic profiling to the existing X/Y tasks. See [USABILITY_STUDY_PROTOCOL_V2.md](USABILITY_STUDY_PROTOCOL_V2.md) for allocation, new task rubrics and analysis. The [Google Forms V2 upgrade](upgrade_google_forms_v2.gs) and [Turkish setup guide](GOOGLE_FORMS_UPGRADE_V2_TR.md) extend the existing private form collection without duplicating its four original forms. Code is locally mock-tested, not run in the researcher's Google account. Adopt V2 only before recruitment/collection and applicable protocol approval; no human results exist in these files. V1 remains a historical draft.
