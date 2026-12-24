@@ -1,0 +1,1236 @@
+{
+  "case": "E07",
+  "planner_commit": "81c15a4b0117c7bd0cea288414e6a99f7ce9a8cf",
+  "query_date": "2026-12-24",
+  "execution_outcome": "NOT_YET_EXECUTED",
+  "selection": "first displayed compatible strategy and tool per operation",
+  "request": {
+    "sample_type": "Bulk transcriptome",
+    "data_state": "raw_reads",
+    "sequencing": "Illumina",
+    "read_type": "Paired-end",
+    "goal": "Alignment-based RNA-seq",
+    "workflow_id": "bulk_transcriptome_illumina_alignment_based",
+    "dataset_profile": {},
+    "compute_profile": {
+      "enabled": false
+    }
+  },
+  "strategies": {
+    "context": {
+      "sample_type": "Bulk transcriptome",
+      "data_state": "raw_reads",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Alignment-based RNA-seq"
+    },
+    "strategies": [
+      {
+        "id": "bulk_transcriptome_illumina_alignment_based",
+        "name": "Bulk transcriptome — Illumina alignment-based RNA-seq",
+        "description": ""
+      }
+    ]
+  },
+  "response": {
+    "workflow": {
+      "id": "bulk_transcriptome_illumina_alignment_based",
+      "name": "Bulk transcriptome — Illumina alignment-based RNA-seq",
+      "description": "",
+      "context": {
+        "sample_type": "Bulk transcriptome",
+        "sequencing": "Illumina",
+        "read_type": "Paired-end",
+        "goal": "Alignment-based RNA-seq",
+        "data_state": "raw_reads"
+      },
+      "external_inputs": [
+        "rna_fastq",
+        "reference_genome_fasta",
+        "gene_annotation_gtf"
+      ],
+      "steps": [
+        {
+          "operation": "transcriptome_indexing",
+          "name": "Reference genome indexing",
+          "description": "Build an aligner-specific genome index from the reference genome before RNA-seq read mapping.\n",
+          "context": {
+            "sample_type": "Bulk transcriptome",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "star",
+            "hisat2"
+          ],
+          "candidate_ids": [
+            "star",
+            "hisat2"
+          ],
+          "tools": [
+            {
+              "name": "STAR",
+              "description": "Splice-aware RNA-seq aligner for mapping transcriptomic sequencing reads to a reference genome. STAR can generate its own genome index and can directly produce coordinate-sorted BAM output for downstream expression analysis.\n",
+              "operations": [
+                "transcriptome_indexing",
+                "rna_alignment"
+              ],
+              "sample_types": [
+                "Bulk transcriptome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "RNA-seq FASTQ",
+                "Reference genome FASTA",
+                "Gene annotation GTF"
+              ],
+              "output": [
+                "STAR genome index",
+                "Sorted BAM"
+              ],
+              "official_docs": "https://github.com/alexdobin/STAR",
+              "repository": "https://github.com/alexdobin/STAR",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "star",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "high",
+                    "memory_demand": "high",
+                    "disk_demand": "high",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ],
+                  "evidence": [
+                    {
+                      "type": "reference_for_review",
+                      "url": "https://github.com/alexdobin/STAR"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "star",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "high",
+                      "memory_demand": "high",
+                      "disk_demand": "high",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ],
+                    "evidence": [
+                      {
+                        "type": "reference_for_review",
+                        "url": "https://github.com/alexdobin/STAR"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            },
+            {
+              "name": "HISAT2",
+              "description": "Splice-aware sequence alignment tool suitable for mapping RNA-seq reads to a reference genome. HISAT2 uses a dedicated genome index generated before read alignment.\n",
+              "operations": [
+                "transcriptome_indexing",
+                "rna_alignment"
+              ],
+              "sample_types": [
+                "Bulk transcriptome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "RNA-seq FASTQ",
+                "Reference genome FASTA"
+              ],
+              "output": [
+                "HISAT2 genome index",
+                "SAM alignment"
+              ],
+              "official_docs": "https://daehwankimlab.github.io/hisat2/",
+              "repository": "https://github.com/DaehwanKimLab/hisat2",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "hisat2",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "high",
+                    "memory_demand": "high",
+                    "disk_demand": "high",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ],
+                  "evidence": [
+                    {
+                      "type": "reference_for_review",
+                      "url": "https://daehwankimlab.github.io/hisat2/"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "hisat2",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "high",
+                      "memory_demand": "high",
+                      "disk_demand": "high",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ],
+                    "evidence": [
+                      {
+                        "type": "reference_for_review",
+                        "url": "https://daehwankimlab.github.io/hisat2/"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            }
+          ],
+          "recovery": null
+        },
+        {
+          "operation": "rna_alignment",
+          "name": "Splice-aware RNA-seq alignment",
+          "description": "Map RNA-seq reads to the reference genome using a splice-aware aligner. Each aligner uses its own compatible genome index.\n",
+          "context": {
+            "sample_type": "Bulk transcriptome",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "star",
+            "hisat2"
+          ],
+          "candidate_ids": [
+            "star",
+            "hisat2"
+          ],
+          "tools": [
+            {
+              "name": "STAR",
+              "description": "Splice-aware RNA-seq aligner for mapping transcriptomic sequencing reads to a reference genome. STAR can generate its own genome index and can directly produce coordinate-sorted BAM output for downstream expression analysis.\n",
+              "operations": [
+                "transcriptome_indexing",
+                "rna_alignment"
+              ],
+              "sample_types": [
+                "Bulk transcriptome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "RNA-seq FASTQ",
+                "Reference genome FASTA",
+                "Gene annotation GTF"
+              ],
+              "output": [
+                "STAR genome index",
+                "Sorted BAM"
+              ],
+              "official_docs": "https://github.com/alexdobin/STAR",
+              "repository": "https://github.com/alexdobin/STAR",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "star",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "high",
+                    "memory_demand": "high",
+                    "disk_demand": "high",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ],
+                  "evidence": [
+                    {
+                      "type": "reference_for_review",
+                      "url": "https://github.com/alexdobin/STAR"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "star",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "high",
+                      "memory_demand": "high",
+                      "disk_demand": "high",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ],
+                    "evidence": [
+                      {
+                        "type": "reference_for_review",
+                        "url": "https://github.com/alexdobin/STAR"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            },
+            {
+              "name": "HISAT2",
+              "description": "Splice-aware sequence alignment tool suitable for mapping RNA-seq reads to a reference genome. HISAT2 uses a dedicated genome index generated before read alignment.\n",
+              "operations": [
+                "transcriptome_indexing",
+                "rna_alignment"
+              ],
+              "sample_types": [
+                "Bulk transcriptome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "RNA-seq FASTQ",
+                "Reference genome FASTA"
+              ],
+              "output": [
+                "HISAT2 genome index",
+                "SAM alignment"
+              ],
+              "official_docs": "https://daehwankimlab.github.io/hisat2/",
+              "repository": "https://github.com/DaehwanKimLab/hisat2",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "hisat2",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "high",
+                    "memory_demand": "high",
+                    "disk_demand": "high",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ],
+                  "evidence": [
+                    {
+                      "type": "reference_for_review",
+                      "url": "https://daehwankimlab.github.io/hisat2/"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "hisat2",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "high",
+                      "memory_demand": "high",
+                      "disk_demand": "high",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ],
+                    "evidence": [
+                      {
+                        "type": "reference_for_review",
+                        "url": "https://daehwankimlab.github.io/hisat2/"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            }
+          ],
+          "recovery": null
+        },
+        {
+          "operation": "alignment_processing",
+          "name": "Alignment processing",
+          "description": "Sort and index RNA-seq alignments when required to produce a standardized BAM representation for downstream quantification.\n",
+          "context": {
+            "sample_type": "Bulk transcriptome",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "samtools"
+          ],
+          "candidate_ids": [
+            "samtools"
+          ],
+          "tools": [
+            {
+              "name": "SAMtools",
+              "description": "Widely used toolkit for manipulating sequence alignment files. BioFlow uses SAMtools after read alignment to convert, sort and index alignment data before downstream analyses.\n",
+              "operations": [
+                "alignment_processing",
+                "bam_sorting",
+                "bam_indexing",
+                "host_read_removal"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Metagenome",
+                "Metatranscriptome",
+                "Eukaryotic genome",
+                "Bulk transcriptome",
+                "Virome"
+              ],
+              "sequencing": [
+                "Any"
+              ],
+              "read_types": [
+                "Any"
+              ],
+              "input": [
+                "SAM",
+                "BAM"
+              ],
+              "output": [
+                "BAM",
+                "Sorted BAM",
+                "BAM index"
+              ],
+              "official_docs": "https://www.htslib.org/",
+              "repository": "https://github.com/samtools/samtools",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "samtools",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "moderate",
+                    "memory_demand": "moderate",
+                    "disk_demand": "high",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ],
+                  "evidence": [
+                    {
+                      "type": "reference_for_review",
+                      "url": "https://www.htslib.org/"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "samtools",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "moderate",
+                      "memory_demand": "moderate",
+                      "disk_demand": "high",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ],
+                    "evidence": [
+                      {
+                        "type": "reference_for_review",
+                        "url": "https://www.htslib.org/"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            }
+          ],
+          "recovery": null
+        },
+        {
+          "operation": "gene_quantification",
+          "name": "Gene-level quantification",
+          "description": "Assign aligned RNA-seq reads to annotated genes and generate a gene-level count matrix.\n",
+          "context": {
+            "sample_type": "Bulk transcriptome",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "featurecounts"
+          ],
+          "candidate_ids": [
+            "featurecounts"
+          ],
+          "tools": [
+            {
+              "name": "featureCounts",
+              "description": "Read summarization program distributed with the Subread package. It assigns aligned sequencing reads to genomic features such as genes and produces gene-level count matrices for downstream differential-expression analysis.\n",
+              "operations": [
+                "gene_quantification"
+              ],
+              "sample_types": [
+                "Bulk transcriptome",
+                "Metatranscriptome"
+              ],
+              "sequencing": [
+                "Any"
+              ],
+              "read_types": [
+                "Any"
+              ],
+              "input": [
+                "Sorted BAM",
+                "Gene annotation GTF/GFF"
+              ],
+              "output": [
+                "Gene count matrix"
+              ],
+              "official_docs": "https://subread.sourceforge.net/",
+              "repository": "https://github.com/ShiLab-Bioinformatics/subread",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "featurecounts",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "moderate",
+                    "memory_demand": "moderate",
+                    "disk_demand": "high",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ],
+                  "evidence": [
+                    {
+                      "type": "reference_for_review",
+                      "url": "https://subread.sourceforge.net/"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "featurecounts",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "moderate",
+                      "memory_demand": "moderate",
+                      "disk_demand": "high",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ],
+                    "evidence": [
+                      {
+                        "type": "reference_for_review",
+                        "url": "https://subread.sourceforge.net/"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            }
+          ],
+          "recovery": null
+        }
+      ]
+    },
+    "overview": {
+      "steps": 4,
+      "tool_options": 4,
+      "required_inputs": 3
+    },
+    "required_inputs": [
+      {
+        "id": "rna_fastq",
+        "label": "RNA-seq FASTQ",
+        "is_collection": false
+      },
+      {
+        "id": "reference_genome_fasta",
+        "label": "Reference genome FASTA",
+        "is_collection": false
+      },
+      {
+        "id": "gene_annotation_gtf",
+        "label": "Gene annotation GTF/GFF",
+        "is_collection": false
+      }
+    ],
+    "dependency": {
+      "workflow_id": "bulk_transcriptome_illumina_alignment_based",
+      "workflow_name": "Bulk transcriptome — Illumina alignment-based RNA-seq",
+      "valid": true,
+      "initial_artifacts": [
+        "gene_annotation_gtf",
+        "raw_paired_fastq",
+        "reference_genome_fasta",
+        "rna_fastq"
+      ],
+      "final_artifacts": [
+        "bam_index",
+        "gene_annotation_gtf",
+        "gene_count_matrix",
+        "hisat2_genome_index",
+        "raw_paired_fastq",
+        "reference_genome_fasta",
+        "rna_alignment_sam",
+        "rna_fastq",
+        "sorted_mapped_reads_bam",
+        "sorted_rna_bam",
+        "star_genome_index"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "name": "Reference genome indexing",
+          "operation": "transcriptome_indexing",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "star",
+            "hisat2"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 2,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 2,
+          "name": "Splice-aware RNA-seq alignment",
+          "operation": "rna_alignment",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "star",
+            "hisat2"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 2,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 3,
+          "name": "Alignment processing",
+          "operation": "alignment_processing",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "samtools"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 1,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 4,
+          "name": "Gene-level quantification",
+          "operation": "gene_quantification",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "featurecounts"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 1,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        }
+      ],
+      "error": null,
+      "initial_artifacts_labeled": [
+        {
+          "id": "gene_annotation_gtf",
+          "label": "Gene annotation GTF/GFF",
+          "is_collection": false
+        },
+        {
+          "id": "raw_paired_fastq",
+          "label": "Raw paired-end FASTQ",
+          "is_collection": false
+        },
+        {
+          "id": "reference_genome_fasta",
+          "label": "Reference genome FASTA",
+          "is_collection": false
+        },
+        {
+          "id": "rna_fastq",
+          "label": "RNA-seq FASTQ",
+          "is_collection": false
+        }
+      ],
+      "final_artifacts_labeled": [
+        {
+          "id": "bam_index",
+          "label": "BAM index",
+          "is_collection": false
+        },
+        {
+          "id": "gene_annotation_gtf",
+          "label": "Gene annotation GTF/GFF",
+          "is_collection": false
+        },
+        {
+          "id": "gene_count_matrix",
+          "label": "Gene-level count matrix",
+          "is_collection": false
+        },
+        {
+          "id": "hisat2_genome_index",
+          "label": "HISAT2 genome index",
+          "is_collection": false
+        },
+        {
+          "id": "raw_paired_fastq",
+          "label": "Raw paired-end FASTQ",
+          "is_collection": false
+        },
+        {
+          "id": "reference_genome_fasta",
+          "label": "Reference genome FASTA",
+          "is_collection": false
+        },
+        {
+          "id": "rna_alignment_sam",
+          "label": "RNA-seq alignment SAM",
+          "is_collection": false
+        },
+        {
+          "id": "rna_fastq",
+          "label": "RNA-seq FASTQ",
+          "is_collection": false
+        },
+        {
+          "id": "sorted_mapped_reads_bam",
+          "label": "Sorted mapped reads BAM",
+          "is_collection": false
+        },
+        {
+          "id": "sorted_rna_bam",
+          "label": "Sorted RNA-seq BAM",
+          "is_collection": false
+        },
+        {
+          "id": "star_genome_index",
+          "label": "STAR genome index",
+          "is_collection": false
+        }
+      ]
+    },
+    "constraint_fields": {
+      "fields": {
+        "rna_library_protocol_known": {
+          "type": "boolean",
+          "label": "RNA library protocol and strandedness known?",
+          "description": "Confirm library type, strandedness and compatible reference or assembly settings."
+        }
+      },
+      "sources": {
+        "rna_library_protocol_known": [
+          "Workflow strategy"
+        ]
+      },
+      "conflicts": []
+    },
+    "workflow_constraint": {
+      "workflow_id": "bulk_transcriptome_illumina_alignment_based",
+      "subject_type": "workflow",
+      "status": "needs_input",
+      "checks": [
+        {
+          "id": "rna_library_protocol_known",
+          "kind": "equals",
+          "status": "needs_input",
+          "message": "Confirm library type, strandedness and compatible reference or assembly settings.",
+          "missing_fields": [
+            "rna_library_protocol_known"
+          ],
+          "observed": null,
+          "expected": null
+        }
+      ],
+      "counts": {
+        "pass": 0,
+        "warning": 0,
+        "block": 0,
+        "needs_input": 1,
+        "unknown_rule": 0
+      },
+      "fields": {
+        "rna_library_protocol_known": {
+          "type": "boolean",
+          "label": "RNA library protocol and strandedness known?",
+          "description": "Confirm library type, strandedness and compatible reference or assembly settings."
+        }
+      }
+    },
+    "reference_guidance": {
+      "scope_label": "Taxonomic scope",
+      "scope_options": [],
+      "selected_scope": null,
+      "guidance": null
+    },
+    "exports": {
+      "markdown": {
+        "filename": "bulk_transcriptome_illumina_alignment_based_rna_seq.md",
+        "mime": "text/markdown",
+        "content": "# Bulk transcriptome — Illumina alignment-based RNA-seq\n\nGenerated by OmicsRoute.\n\n## Dataset context\n\n- **Sample Type:** Bulk transcriptome\n- **Sequencing:** Illumina\n- **Read Type:** Paired-end\n- **Goal:** Alignment-based RNA-seq\n- **Data State:** raw_reads\n\n## Required inputs\n\n- rna fastq\n- reference genome fasta\n- gene annotation gtf\n\n## Workflow steps\n\n### 1. Reference genome indexing\n\nBuild an aligner-specific genome index from the reference genome before RNA-seq read mapping.\n\n\n**Operation:** `transcriptome_indexing`\n\n**Candidate tools:**\n- STAR — OmicsRoute score 90/100\n- HISAT2 — OmicsRoute score 90/100\n\n### 2. Splice-aware RNA-seq alignment\n\nMap RNA-seq reads to the reference genome using a splice-aware aligner. Each aligner uses its own compatible genome index.\n\n\n**Operation:** `rna_alignment`\n\n**Candidate tools:**\n- STAR — OmicsRoute score 90/100\n- HISAT2 — OmicsRoute score 90/100\n\n### 3. Alignment processing\n\nSort and index RNA-seq alignments when required to produce a standardized BAM representation for downstream quantification.\n\n\n**Operation:** `alignment_processing`\n\n**Candidate tools:**\n- SAMtools — OmicsRoute score 90/100\n\n### 4. Gene-level quantification\n\nAssign aligned RNA-seq reads to annotated genes and generate a gene-level count matrix.\n\n\n**Operation:** `gene_quantification`\n\n**Candidate tools:**\n- featureCounts — OmicsRoute score 90/100\n\n---\n\nOmicsRoute recommendations should be interpreted together with the dataset-specific suitability checks shown in the application.\n"
+      },
+      "json": {
+        "filename": "bulk_transcriptome_illumina_alignment_based_rna_seq.json",
+        "mime": "application/json",
+        "content": "{\n  \"schema_version\": 1,\n  \"generated_by\": \"OmicsRoute\",\n  \"workflow\": {\n    \"id\": \"bulk_transcriptome_illumina_alignment_based\",\n    \"name\": \"Bulk transcriptome — Illumina alignment-based RNA-seq\",\n    \"description\": \"\",\n    \"context\": {\n      \"sample_type\": \"Bulk transcriptome\",\n      \"sequencing\": \"Illumina\",\n      \"read_type\": \"Paired-end\",\n      \"goal\": \"Alignment-based RNA-seq\",\n      \"data_state\": \"raw_reads\"\n    },\n    \"external_inputs\": [\n      \"rna_fastq\",\n      \"reference_genome_fasta\",\n      \"gene_annotation_gtf\"\n    ],\n    \"steps\": [\n      {\n        \"number\": 1,\n        \"name\": \"Reference genome indexing\",\n        \"operation\": \"transcriptome_indexing\",\n        \"description\": \"Build an aligner-specific genome index from the reference genome before RNA-seq read mapping.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"star\",\n            \"name\": \"STAR\",\n            \"description\": \"Splice-aware RNA-seq aligner for mapping transcriptomic sequencing reads to a reference genome. STAR can generate its own genome index and can directly produce coordinate-sorted BAM output for downstream expression analysis.\\n\",\n            \"omicsroute_score\": 90\n          },\n          {\n            \"id\": \"hisat2\",\n            \"name\": \"HISAT2\",\n            \"description\": \"Splice-aware sequence alignment tool suitable for mapping RNA-seq reads to a reference genome. HISAT2 uses a dedicated genome index generated before read alignment.\\n\",\n            \"omicsroute_score\": 90\n          }\n        ]\n      },\n      {\n        \"number\": 2,\n        \"name\": \"Splice-aware RNA-seq alignment\",\n        \"operation\": \"rna_alignment\",\n        \"description\": \"Map RNA-seq reads to the reference genome using a splice-aware aligner. Each aligner uses its own compatible genome index.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"star\",\n            \"name\": \"STAR\",\n            \"description\": \"Splice-aware RNA-seq aligner for mapping transcriptomic sequencing reads to a reference genome. STAR can generate its own genome index and can directly produce coordinate-sorted BAM output for downstream expression analysis.\\n\",\n            \"omicsroute_score\": 90\n          },\n          {\n            \"id\": \"hisat2\",\n            \"name\": \"HISAT2\",\n            \"description\": \"Splice-aware sequence alignment tool suitable for mapping RNA-seq reads to a reference genome. HISAT2 uses a dedicated genome index generated before read alignment.\\n\",\n            \"omicsroute_score\": 90\n          }\n        ]\n      },\n      {\n        \"number\": 3,\n        \"name\": \"Alignment processing\",\n        \"operation\": \"alignment_processing\",\n        \"description\": \"Sort and index RNA-seq alignments when required to produce a standardized BAM representation for downstream quantification.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"samtools\",\n            \"name\": \"SAMtools\",\n            \"description\": \"Widely used toolkit for manipulating sequence alignment files. BioFlow uses SAMtools after read alignment to convert, sort and index alignment data before downstream analyses.\\n\",\n            \"omicsroute_score\": 90\n          }\n        ]\n      },\n      {\n        \"number\": 4,\n        \"name\": \"Gene-level quantification\",\n        \"operation\": \"gene_quantification\",\n        \"description\": \"Assign aligned RNA-seq reads to annotated genes and generate a gene-level count matrix.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"featurecounts\",\n            \"name\": \"featureCounts\",\n            \"description\": \"Read summarization program distributed with the Subread package. It assigns aligned sequencing reads to genomic features such as genes and produces gene-level count matrices for downstream differential-expression analysis.\\n\",\n            \"omicsroute_score\": 90\n          }\n        ]\n      }\n    ]\n  }\n}"
+      }
+    }
+  }
+}
