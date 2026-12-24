@@ -1,0 +1,1393 @@
+{
+  "case_id": "E01",
+  "accession": "SRR42472218",
+  "date": "2026-12-24",
+  "planner_commit": "81c15a4b0117c7bd0cea288414e6a99f7ce9a8cf",
+  "verdict": "PASS (assisted; FULL_DATA)",
+  "unassisted": false,
+  "fallback_used": false,
+  "raw_scope": {
+    "original_pairs": 104010,
+    "used_pairs": 104010,
+    "fraction": 1
+  },
+  "input_provenance": {
+    "SRA_url": "https://sra-pub-run-odp.s3.amazonaws.com/sra/SRR42472218/SRR42472218",
+    "SRA_MD5_verified": "2933979f2080490403babc6a8ac286e2",
+    "conversion_tool": "SRA Toolkit fasterq-dump 3.4.1",
+    "conversion_command": "fasterq-dump --split-files -e 4 -O run -t run/tmp run/SRR42472218.sra",
+    "conversion_log": "spots read      : 104,010\nreads read      : 208,020\nreads written   : 208,020\n"
+  },
+  "planner_request": {
+    "sample_type": "Amplicon",
+    "data_state": "raw_reads",
+    "sequencing": "Illumina",
+    "read_type": "Paired-end",
+    "goal": "16S rRNA analysis",
+    "workflow_id": "amplicon_illumina_16s",
+    "dataset_profile": {},
+    "compute_profile": {
+      "enabled": false
+    }
+  },
+  "all_strategies": {
+    "context": {
+      "sample_type": "Amplicon",
+      "data_state": "raw_reads",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "16S rRNA analysis"
+    },
+    "strategies": [
+      {
+        "id": "amplicon_illumina_16s",
+        "name": "ASV · DADA2 modular (16S)",
+        "description": "Modular 16S ASV route: remove locus-specific primers when needed, infer exact sequence variants with DADA2, then classify representative ASVs. This route keeps the individual tools visible and replaceable."
+      },
+      {
+        "id": "amplicon_illumina_16s_qiime2_asv",
+        "name": "ASV · QIIME 2 q2-dada2 (16S)",
+        "description": "Integrated QIIME 2 16S ASV workflow using q2-cutadapt where primer removal is required, q2-dada2 for paired-end denoising/ASV inference, and q2-feature-classifier for taxonomy."
+      },
+      {
+        "id": "amplicon_illumina_16s_nfcore",
+        "name": "ASV turnkey · nf-core/ampliseq (16S)",
+        "description": "Turnkey, reproducible Nextflow route for 16S: QC, Cutadapt primer trimming, DADA2 ASV inference, taxonomy, tables, diversity outputs and reporting are managed inside nf-core/ampliseq rather than exposed as separate BioFlow steps."
+      },
+      {
+        "id": "amplicon_illumina_16s_frogs",
+        "name": "Flexible pipeline · FROGS (16S)",
+        "description": "FROGS route for 16S from raw amplicon reads through primer-aware preprocessing, Swarm or DADA2 feature generation, chimera handling, taxonomic affiliation and reports. Available through Galaxy or command line."
+      },
+      {
+        "id": "amplicon_illumina_16s_lotus2",
+        "name": "Flexible pipeline · LotuS2 (16S)",
+        "description": "LotuS2 complete 16S route supporting FASTA/FASTQ filtering, denoising/chimera handling, multiple OTU/ASV clustering options, taxonomy, abundance tables and phylogenetic/phyloseq outputs."
+      },
+      {
+        "id": "amplicon_illumina_16s_obitools4",
+        "name": "MOTU/metabarcoding · OBITools4-composed workflow (16S)",
+        "description": "A complete 16S workflow composed from OBITools4 commands: obipairing, obimultiplex/obitagpcr, obiuniq, obiclean, obitag and obimatrix. It is shown as a PCR-aware MOTU/denoised-sequence route rather than being forced into classical ASV or fixed-percent OTU terminology."
+      },
+      {
+        "id": "amplicon_illumina_16s_mothur",
+        "name": "OTU · mothur (16S)",
+        "description": "Well-established integrated mothur MiSeq-style OTU route for 16S, including contig assembly, quality control, chimera handling, clustering and taxonomy."
+      },
+      {
+        "id": "amplicon_illumina_16s_vsearch_otu",
+        "name": "OTU · VSEARCH-centered modular workflow (16S)",
+        "description": "VSEARCH-centered 16S OTU route for paired-read merging, quality filtering, dereplication, chimera checking and similarity clustering, followed by taxonomy. A dedicated primer trimmer may still be used if primers are present."
+      },
+      {
+        "id": "amplicon_illumina_16s_qiime2_otu",
+        "name": "OTU · QIIME 2 q2-vsearch (16S)",
+        "description": "QIIME 2 16S OTU route using q2-vsearch. Paired reads are prepared/merged, quality-filtered and dereplicated before de novo/open/closed-reference clustering; taxonomy is then assigned with a QIIME 2 classifier."
+      },
+      {
+        "id": "amplicon_illumina_16s_silvangs",
+        "name": "OTU web service · SILVAngs (16S)",
+        "description": "SILVAngs route for 16S rDNA. Because SILVAngs accepts per-sample DNA Multi-FASTA rather than raw paired FASTQ, BioFlow first prepares/assembles the paired reads into the upload format. SILVAngs then performs alignment, quality management, dereplication, user-defined OTU clustering and SILVA-based classification remotely."
+      }
+    ]
+  },
+  "full_planner_response": {
+    "workflow": {
+      "id": "amplicon_illumina_16s",
+      "name": "ASV · DADA2 modular (16S)",
+      "description": "Modular 16S ASV route: remove locus-specific primers when needed, infer exact sequence variants with DADA2, then classify representative ASVs. This route keeps the individual tools visible and replaceable.",
+      "context": {
+        "sample_type": "Amplicon",
+        "sequencing": "Illumina",
+        "read_type": "Paired-end",
+        "goal": "16S rRNA analysis",
+        "marker": "16S",
+        "feature_strategy": "asv",
+        "route_family": "modular_asv",
+        "route_name": "DADA2 modular 16S",
+        "data_state": "raw_reads"
+      },
+      "external_inputs": [
+        "amplicon_fastq",
+        "taxonomy_reference_database"
+      ],
+      "steps": [
+        {
+          "operation": "primer_trimming",
+          "name": "Primer and adapter removal",
+          "description": "Remove locus-specific 16S PCR primers and residual adapter sequence before DADA2 inference when primers are still present.",
+          "context": {
+            "sample_type": "Amplicon",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": "",
+            "marker": "16S",
+            "feature_strategy": "asv",
+            "route_family": "modular_asv",
+            "route_name": "DADA2 modular 16S"
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "cutadapt"
+          ],
+          "candidate_ids": [
+            "cutadapt"
+          ],
+          "tools": [
+            {
+              "name": "Cutadapt",
+              "description": "Adapter and primer trimming for sequencing reads, including locus-specific primer removal in amplicon workflows.",
+              "operations": [
+                "read_preprocessing",
+                "primer_trimming"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Metagenome",
+                "Amplicon",
+                "Bulk transcriptome",
+                "Virome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "FASTQ"
+              ],
+              "maintenance": "active",
+              "community": "high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "cutadapt",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 88,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 8,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 88,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "low",
+                    "memory_demand": "low",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "cutadapt",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "low",
+                      "memory_demand": "low",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            }
+          ],
+          "recovery": null
+        },
+        {
+          "operation": "asv_inference",
+          "name": "ASV inference",
+          "description": "Infer exact amplicon sequence variants with DADA2, including error modelling, quality filtering, paired-read merging and chimera removal.",
+          "context": {
+            "sample_type": "Amplicon",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": "",
+            "marker": "16S",
+            "feature_strategy": "asv",
+            "route_family": "modular_asv",
+            "route_name": "DADA2 modular 16S"
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "dada2"
+          ],
+          "candidate_ids": [
+            "dada2"
+          ],
+          "tools": [
+            {
+              "name": "DADA2",
+              "description": "Amplicon sequence inference method. OmicsRoute uses the standard short-read workflow for Illumina and the dedicated PacBio CCS error model/workflow for high-accuracy long amplicons supported by DADA2 for CCS reads up to about 3 kb.",
+              "operations": [
+                "asv_inference"
+              ],
+              "sample_types": [
+                "Amplicon"
+              ],
+              "sequencing": [
+                "Illumina",
+                "PacBio"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end",
+                "Long reads"
+              ],
+              "input": [
+                "Primer-trimmed FASTQ"
+              ],
+              "output": [
+                "ASV feature table",
+                "Representative sequences"
+              ],
+              "official_docs": "https://benjjneb.github.io/dada2/",
+              "repository": "https://github.com/benjjneb/dada2",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "capability_id": "dada2",
+              "id": "dada2",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "moderate",
+                    "memory_demand": "high",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ],
+                  "evidence": [
+                    {
+                      "type": "reference_for_review",
+                      "url": "https://benjjneb.github.io/dada2/"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "dada2",
+                  "subject_type": "tool",
+                  "status": "needs_input",
+                  "checks": [
+                    {
+                      "id": "paired_end_overlap_possible",
+                      "kind": "sum_minus_min",
+                      "status": "needs_input",
+                      "message": "Enter retained read lengths and expected amplicon length to check the default DADA2 paired-end overlap requirement.",
+                      "missing_fields": [
+                        "forward_retained_length",
+                        "reverse_retained_length",
+                        "expected_amplicon_length"
+                      ],
+                      "observed": null,
+                      "expected": null
+                    }
+                  ],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 1,
+                    "unknown_rule": 0
+                  },
+                  "fields": {
+                    "forward_retained_length": {
+                      "type": "integer",
+                      "label": "Retained forward-read length (bp)",
+                      "description": "Length remaining after primer removal / truncation for the forward read."
+                    },
+                    "reverse_retained_length": {
+                      "type": "integer",
+                      "label": "Retained reverse-read length (bp)",
+                      "description": "Length remaining after primer removal / truncation for the reverse read."
+                    },
+                    "expected_amplicon_length": {
+                      "type": "integer",
+                      "label": "Expected amplicon length (bp)",
+                      "description": "Approximate biological amplicon length after primer removal. ITS may vary substantially among taxa."
+                    }
+                  }
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "moderate",
+                      "memory_demand": "high",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ],
+                    "evidence": [
+                      {
+                        "type": "reference_for_review",
+                        "url": "https://benjjneb.github.io/dada2/"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            }
+          ],
+          "recovery": {
+            "status": "needs_input",
+            "message": "Complete the missing dataset information before proceeding.",
+            "ready_tools": [],
+            "pending_tools": [
+              "DADA2"
+            ],
+            "strategies": [],
+            "remediations": []
+          }
+        },
+        {
+          "operation": "taxonomy_assignment",
+          "name": "Taxonomic assignment",
+          "description": "Assign taxonomy to representative 16S ASVs using a classifier and reference database appropriate for the amplified 16S marker.",
+          "context": {
+            "sample_type": "Amplicon",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": "",
+            "marker": "16S",
+            "feature_strategy": "asv",
+            "route_family": "modular_asv",
+            "route_name": "DADA2 modular 16S"
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "dada2_taxonomy",
+            "decipher_idtaxa",
+            "qiime2_feature_classifier"
+          ],
+          "candidate_ids": [
+            "dada2_taxonomy",
+            "decipher_idtaxa",
+            "qiime2_feature_classifier"
+          ],
+          "tools": [
+            {
+              "name": "DADA2 assignTaxonomy",
+              "description": "DADA2 taxonomy-assignment component for classifying representative amplicon sequences against a DADA2-formatted training reference. It is especially natural in DADA2/ASV workflows because it stays within the same package.",
+              "operations": [
+                "taxonomy_assignment"
+              ],
+              "sample_types": [
+                "Amplicon"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "Representative ASV sequences",
+                "DADA2-compatible taxonomy reference database"
+              ],
+              "output": [
+                "Amplicon taxonomic assignments"
+              ],
+              "official_docs": "https://benjjneb.github.io/dada2/training.html",
+              "repository": "https://github.com/benjjneb/dada2",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "capability_id": "dada2",
+              "id": "dada2_taxonomy",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": {
+                "fit": "strong",
+                "rationale": "DADA2 assignTaxonomy is a natural continuation of a DADA2 ASV workflow and directly classifies the representative ASV sequences.",
+                "database_requirement": "Use a DADA2-compatible reference appropriate for 16S."
+              },
+              "score": {
+                "version": "2.0",
+                "total": 100,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 60,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "strong",
+                "scientific_fit_display": "Strong fit",
+                "scientific_fit_priority": 4,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 100,
+                "strategy_fit": 60,
+                "strategy_fit_label": "strong",
+                "strategy_adjusted": true
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "moderate",
+                    "memory_demand": "moderate",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "dada2_taxonomy",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "moderate",
+                      "memory_demand": "moderate",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            },
+            {
+              "name": "QIIME 2 feature-classifier",
+              "description": "QIIME 2 plugin for assigning taxonomy to representative amplicon sequences using trained classifiers or reference sequence databases.\n",
+              "operations": [
+                "taxonomy_assignment"
+              ],
+              "sample_types": [
+                "Amplicon"
+              ],
+              "sequencing": [
+                "Any"
+              ],
+              "read_types": [
+                "Any"
+              ],
+              "input": [
+                "Representative ASV or OTU sequences",
+                "Trained taxonomy classifier"
+              ],
+              "output": [
+                "Amplicon taxonomic assignments"
+              ],
+              "official_docs": "https://docs.qiime2.org/",
+              "repository": "https://github.com/qiime2/q2-feature-classifier",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "capability_id": "qiime2",
+              "id": "qiime2_feature_classifier",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": {
+                "fit": "strong",
+                "rationale": "q2-feature-classifier is appropriate for representative ASV sequences when the chosen classifier/reference is trained for the amplified marker region.",
+                "database_requirement": "Use a QIIME 2-compatible classifier or reference appropriate for 16S."
+              },
+              "score": {
+                "version": "2.0",
+                "total": 100,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 60,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "strong",
+                "scientific_fit_display": "Strong fit",
+                "scientific_fit_priority": 4,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 100,
+                "strategy_fit": 60,
+                "strategy_fit_label": "strong",
+                "strategy_adjusted": true
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "high",
+                    "memory_demand": "high",
+                    "disk_demand": "high",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "qiime2_feature_classifier",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "high",
+                      "memory_demand": "high",
+                      "disk_demand": "high",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            },
+            {
+              "name": "DECIPHER IdTaxa",
+              "description": "Taxonomic classification method in the DECIPHER Bioconductor package. IdTaxa classifies nucleotide sequences against a trained reference and can be applied to representative amplicon sequences independently of whether they originated as ASVs or OTUs.",
+              "operations": [
+                "taxonomy_assignment"
+              ],
+              "sample_types": [
+                "Amplicon"
+              ],
+              "sequencing": [
+                "Any"
+              ],
+              "read_types": [
+                "Any"
+              ],
+              "input": [
+                "Representative amplicon sequences",
+                "Trained taxonomy reference"
+              ],
+              "output": [
+                "Amplicon taxonomic assignments"
+              ],
+              "official_docs": "https://bioconductor.org/packages/release/bioc/html/DECIPHER.html",
+              "repository": "https://code.bioconductor.org/browse/DECIPHER/",
+              "maintenance": "active",
+              "community": "high",
+              "bioconda": false,
+              "container": false,
+              "galaxy": false,
+              "nfcore": false,
+              "capability_id": "decipher_idtaxa",
+              "id": "decipher_idtaxa",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": {
+                "fit": "strong",
+                "rationale": "DECIPHER IdTaxa provides an independent sequence classification method and is not tied to OTU clustering.",
+                "database_requirement": "Use an IdTaxa training set appropriate for 16S."
+              },
+              "score": {
+                "version": "2.0",
+                "total": 83,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 60,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "strong",
+                "scientific_fit_display": "Strong fit",
+                "scientific_fit_priority": 4,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 0,
+                "reproducibility_max": 15,
+                "community": 8,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 83,
+                "strategy_fit": 60,
+                "strategy_fit_label": "strong",
+                "strategy_adjusted": true
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "moderate",
+                    "memory_demand": "moderate",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "decipher_idtaxa",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "moderate",
+                      "memory_demand": "moderate",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 3
+              }
+            }
+          ],
+          "recovery": null
+        }
+      ]
+    },
+    "overview": {
+      "steps": 3,
+      "tool_options": 5,
+      "required_inputs": 2
+    },
+    "required_inputs": [
+      {
+        "id": "amplicon_fastq",
+        "label": "Amplicon sequencing FASTQ",
+        "is_collection": false
+      },
+      {
+        "id": "taxonomy_reference_database",
+        "label": "Taxonomic reference database",
+        "is_collection": false
+      }
+    ],
+    "dependency": {
+      "workflow_id": "amplicon_illumina_16s",
+      "workflow_name": "ASV · DADA2 modular (16S)",
+      "valid": true,
+      "initial_artifacts": [
+        "amplicon_fastq",
+        "raw_paired_fastq",
+        "taxonomy_reference_database"
+      ],
+      "final_artifacts": [
+        "amplicon_fastq",
+        "amplicon_taxonomy",
+        "asv_table",
+        "primer_trimmed_fastq",
+        "raw_paired_fastq",
+        "representative_sequences",
+        "taxonomy_reference_database"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "name": "Primer and adapter removal",
+          "operation": "primer_trimming",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "cutadapt"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 1,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 2,
+          "name": "ASV inference",
+          "operation": "asv_inference",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "dada2"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 1,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 3,
+          "name": "Taxonomic assignment",
+          "operation": "taxonomy_assignment",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "dada2_taxonomy",
+            "decipher_idtaxa",
+            "qiime2_feature_classifier"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 3,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        }
+      ],
+      "error": null,
+      "initial_artifacts_labeled": [
+        {
+          "id": "amplicon_fastq",
+          "label": "Amplicon sequencing FASTQ",
+          "is_collection": false
+        },
+        {
+          "id": "raw_paired_fastq",
+          "label": "Raw paired-end FASTQ",
+          "is_collection": false
+        },
+        {
+          "id": "taxonomy_reference_database",
+          "label": "Taxonomic reference database",
+          "is_collection": false
+        }
+      ],
+      "final_artifacts_labeled": [
+        {
+          "id": "amplicon_fastq",
+          "label": "Amplicon sequencing FASTQ",
+          "is_collection": false
+        },
+        {
+          "id": "amplicon_taxonomy",
+          "label": "Amplicon taxonomic assignments",
+          "is_collection": false
+        },
+        {
+          "id": "asv_table",
+          "label": "ASV feature table",
+          "is_collection": false
+        },
+        {
+          "id": "primer_trimmed_fastq",
+          "label": "Primer-trimmed amplicon FASTQ",
+          "is_collection": false
+        },
+        {
+          "id": "raw_paired_fastq",
+          "label": "Raw paired-end FASTQ",
+          "is_collection": false
+        },
+        {
+          "id": "representative_sequences",
+          "label": "Representative amplicon sequences",
+          "is_collection": false
+        },
+        {
+          "id": "taxonomy_reference_database",
+          "label": "Taxonomic reference database",
+          "is_collection": false
+        }
+      ]
+    },
+    "constraint_fields": {
+      "fields": {
+        "amplicon_marker_confirmed": {
+          "type": "boolean",
+          "label": "Target marker and primer region confirmed?",
+          "description": "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+        },
+        "forward_retained_length": {
+          "type": "integer",
+          "label": "Retained forward-read length (bp)",
+          "description": "Length remaining after primer removal / truncation for the forward read."
+        },
+        "reverse_retained_length": {
+          "type": "integer",
+          "label": "Retained reverse-read length (bp)",
+          "description": "Length remaining after primer removal / truncation for the reverse read."
+        },
+        "expected_amplicon_length": {
+          "type": "integer",
+          "label": "Expected amplicon length (bp)",
+          "description": "Approximate biological amplicon length after primer removal. ITS may vary substantially among taxa."
+        }
+      },
+      "sources": {
+        "amplicon_marker_confirmed": [
+          "Workflow strategy"
+        ],
+        "forward_retained_length": [
+          "DADA2"
+        ],
+        "reverse_retained_length": [
+          "DADA2"
+        ],
+        "expected_amplicon_length": [
+          "DADA2"
+        ]
+      },
+      "conflicts": []
+    },
+    "workflow_constraint": {
+      "workflow_id": "amplicon_illumina_16s",
+      "subject_type": "workflow",
+      "status": "needs_input",
+      "checks": [
+        {
+          "id": "amplicon_marker_confirmed",
+          "kind": "equals",
+          "status": "needs_input",
+          "message": "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference.",
+          "missing_fields": [
+            "amplicon_marker_confirmed"
+          ],
+          "observed": null,
+          "expected": null
+        }
+      ],
+      "counts": {
+        "pass": 0,
+        "warning": 0,
+        "block": 0,
+        "needs_input": 1,
+        "unknown_rule": 0
+      },
+      "fields": {
+        "amplicon_marker_confirmed": {
+          "type": "boolean",
+          "label": "Target marker and primer region confirmed?",
+          "description": "Confirm that the sequenced marker and primer region match the selected workflow and taxonomic reference."
+        }
+      }
+    },
+    "reference_guidance": {
+      "scope_label": "Taxonomic scope",
+      "scope_options": [],
+      "selected_scope": null,
+      "guidance": null
+    },
+    "exports": {
+      "markdown": {
+        "filename": "asv_dada2_modular_16s.md",
+        "mime": "text/markdown",
+        "content": "# ASV · DADA2 modular (16S)\n\nGenerated by OmicsRoute.\n\nModular 16S ASV route: remove locus-specific primers when needed, infer exact sequence variants with DADA2, then classify representative ASVs. This route keeps the individual tools visible and replaceable.\n\n## Dataset context\n\n- **Sample Type:** Amplicon\n- **Sequencing:** Illumina\n- **Read Type:** Paired-end\n- **Goal:** 16S rRNA analysis\n- **Marker:** 16S\n- **Feature Strategy:** asv\n- **Route Family:** modular_asv\n- **Route Name:** DADA2 modular 16S\n- **Data State:** raw_reads\n\n## Required inputs\n\n- amplicon fastq\n- taxonomy reference database\n\n## Workflow steps\n\n### 1. Primer and adapter removal\n\nRemove locus-specific 16S PCR primers and residual adapter sequence before DADA2 inference when primers are still present.\n\n**Operation:** `primer_trimming`\n\n**Candidate tools:**\n- Cutadapt — OmicsRoute score 88/100\n\n### 2. ASV inference\n\nInfer exact amplicon sequence variants with DADA2, including error modelling, quality filtering, paired-read merging and chimera removal.\n\n**Operation:** `asv_inference`\n\n**Candidate tools:**\n- DADA2 — OmicsRoute score 90/100\n\n### 3. Taxonomic assignment\n\nAssign taxonomy to representative 16S ASVs using a classifier and reference database appropriate for the amplified 16S marker.\n\n**Operation:** `taxonomy_assignment`\n\n**Candidate tools:**\n- DADA2 assignTaxonomy — OmicsRoute score 100/100\n- QIIME 2 feature-classifier — OmicsRoute score 100/100\n- DECIPHER IdTaxa — OmicsRoute score 83/100\n\n---\n\nOmicsRoute recommendations should be interpreted together with the dataset-specific suitability checks shown in the application.\n"
+      },
+      "json": {
+        "filename": "asv_dada2_modular_16s.json",
+        "mime": "application/json",
+        "content": "{\n  \"schema_version\": 1,\n  \"generated_by\": \"OmicsRoute\",\n  \"workflow\": {\n    \"id\": \"amplicon_illumina_16s\",\n    \"name\": \"ASV · DADA2 modular (16S)\",\n    \"description\": \"Modular 16S ASV route: remove locus-specific primers when needed, infer exact sequence variants with DADA2, then classify representative ASVs. This route keeps the individual tools visible and replaceable.\",\n    \"context\": {\n      \"sample_type\": \"Amplicon\",\n      \"sequencing\": \"Illumina\",\n      \"read_type\": \"Paired-end\",\n      \"goal\": \"16S rRNA analysis\",\n      \"marker\": \"16S\",\n      \"feature_strategy\": \"asv\",\n      \"route_family\": \"modular_asv\",\n      \"route_name\": \"DADA2 modular 16S\",\n      \"data_state\": \"raw_reads\"\n    },\n    \"external_inputs\": [\n      \"amplicon_fastq\",\n      \"taxonomy_reference_database\"\n    ],\n    \"steps\": [\n      {\n        \"number\": 1,\n        \"name\": \"Primer and adapter removal\",\n        \"operation\": \"primer_trimming\",\n        \"description\": \"Remove locus-specific 16S PCR primers and residual adapter sequence before DADA2 inference when primers are still present.\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"cutadapt\",\n            \"name\": \"Cutadapt\",\n            \"description\": \"Adapter and primer trimming for sequencing reads, including locus-specific primer removal in amplicon workflows.\",\n            \"omicsroute_score\": 88\n          }\n        ]\n      },\n      {\n        \"number\": 2,\n        \"name\": \"ASV inference\",\n        \"operation\": \"asv_inference\",\n        \"description\": \"Infer exact amplicon sequence variants with DADA2, including error modelling, quality filtering, paired-read merging and chimera removal.\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"dada2\",\n            \"name\": \"DADA2\",\n            \"description\": \"Amplicon sequence inference method. OmicsRoute uses the standard short-read workflow for Illumina and the dedicated PacBio CCS error model/workflow for high-accuracy long amplicons supported by DADA2 for CCS reads up to about 3 kb.\",\n            \"omicsroute_score\": 90\n          }\n        ]\n      },\n      {\n        \"number\": 3,\n        \"name\": \"Taxonomic assignment\",\n        \"operation\": \"taxonomy_assignment\",\n        \"description\": \"Assign taxonomy to representative 16S ASVs using a classifier and reference database appropriate for the amplified 16S marker.\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"dada2_taxonomy\",\n            \"name\": \"DADA2 assignTaxonomy\",\n            \"description\": \"DADA2 taxonomy-assignment component for classifying representative amplicon sequences against a DADA2-formatted training reference. It is especially natural in DADA2/ASV workflows because it stays within the same package.\",\n            \"omicsroute_score\": 100\n          },\n          {\n            \"id\": \"qiime2_feature_classifier\",\n            \"name\": \"QIIME 2 feature-classifier\",\n            \"description\": \"QIIME 2 plugin for assigning taxonomy to representative amplicon sequences using trained classifiers or reference sequence databases.\\n\",\n            \"omicsroute_score\": 100\n          },\n          {\n            \"id\": \"decipher_idtaxa\",\n            \"name\": \"DECIPHER IdTaxa\",\n            \"description\": \"Taxonomic classification method in the DECIPHER Bioconductor package. IdTaxa classifies nucleotide sequences against a trained reference and can be applied to representative amplicon sequences independently of whether they originated as ASVs or OTUs.\",\n            \"omicsroute_score\": 83\n          }\n        ]\n      }\n    ]\n  }\n}"
+      }
+    }
+  },
+  "route_selection": "First compatible displayed strategy; DADA2 taxonomy and QIIME 2 classifier tied at score 100, selected DADA2 by displayed order.",
+  "step_results": [
+    {
+      "operation": "primer_trimming",
+      "tool": "Cutadapt 5.2",
+      "verdict": "PASS",
+      "artifact": "trimmed_R1.fastq.gz and trimmed_R2.fastq.gz",
+      "details": {
+        "tag": "Cutadapt report",
+        "schema_version": [
+          0,
+          3
+        ],
+        "cutadapt_version": "5.2",
+        "python_version": "3.12.16",
+        "command_line_arguments": [
+          "-j",
+          "4",
+          "-e",
+          "0.15",
+          "--no-indels",
+          "-O",
+          "16",
+          "-g",
+          "CCTAYGGGRBGCASCAG",
+          "-G",
+          "GGACTACNNGGGTATCTAAT",
+          "--discard-untrimmed",
+          "--pair-filter=any",
+          "-o",
+          "trimmed_R1.fastq.gz",
+          "-p",
+          "trimmed_R2.fastq.gz",
+          "SRR42472218_1.fastq.gz",
+          "SRR42472218_2.fastq.gz",
+          "--json",
+          "cutadapt.json"
+        ],
+        "cores": 4,
+        "input": {
+          "path1": "SRR42472218_1.fastq.gz",
+          "path2": "SRR42472218_2.fastq.gz",
+          "paired": true
+        },
+        "read_counts": {
+          "input": 104010,
+          "filtered": {
+            "too_short": null,
+            "too_long": null,
+            "too_many_n": null,
+            "too_many_expected_errors": null,
+            "casava_filtered": null,
+            "discard_trimmed": null,
+            "discard_untrimmed": 735
+          },
+          "output": 103275,
+          "reverse_complemented": null,
+          "read1_with_adapter": 103852,
+          "read2_with_adapter": 103433
+        },
+        "basepair_counts": {
+          "input": 53253120,
+          "input_read1": 26626560,
+          "input_read2": 26626560,
+          "quality_trimmed": null,
+          "quality_trimmed_read1": null,
+          "quality_trimmed_read2": null,
+          "poly_a_trimmed": null,
+          "poly_a_trimmed_read1": null,
+          "poly_a_trimmed_read2": null,
+          "output": 46680364,
+          "output_read1": 23856292,
+          "output_read2": 22824072
+        },
+        "adapters_read1": [
+          {
+            "name": "1",
+            "total_matches": 103852,
+            "on_reverse_complement": null,
+            "linked": false,
+            "five_prime_end": {
+              "type": "regular_five_prime",
+              "sequence": "CCTAYGGGRBGCASCAG",
+              "error_rate": 0.15,
+              "indels": false,
+              "error_lengths": [
+                5,
+                12,
+                17
+              ],
+              "matches": 103852,
+              "adjacent_bases": null,
+              "dominant_adjacent_base": null,
+              "trimmed_lengths": [
+                {
+                  "len": 25,
+                  "expect": 0,
+                  "counts": [
+                    102253,
+                    1278,
+                    87
+                  ]
+                },
+                {
+                  "len": 26,
+                  "expect": 0,
+                  "counts": [
+                    178,
+                    18,
+                    36
+                  ]
+                },
+                {
+                  "len": 27,
+                  "expect": 0,
+                  "counts": [
+                    0,
+                    2
+                  ]
+                }
+              ]
+            },
+            "three_prime_end": null
+          }
+        ],
+        "adapters_read2": [
+          {
+            "name": "2",
+            "total_matches": 103433,
+            "on_reverse_complement": null,
+            "linked": false,
+            "five_prime_end": {
+              "type": "regular_five_prime",
+              "sequence": "GGACTACNNGGGTATCTAAT",
+              "error_rate": 0.15,
+              "indels": false,
+              "error_lengths": [
+                5,
+                12,
+                18
+              ],
+              "matches": 103433,
+              "adjacent_bases": null,
+              "dominant_adjacent_base": null,
+              "trimmed_lengths": [
+                {
+                  "len": 31,
+                  "expect": 0,
+                  "counts": [
+                    2,
+                    1
+                  ]
+                },
+                {
+                  "len": 32,
+                  "expect": 0,
+                  "counts": [
+                    3,
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "len": 33,
+                  "expect": 0,
+                  "counts": [
+                    13,
+                    9,
+                    2
+                  ]
+                },
+                {
+                  "len": 34,
+                  "expect": 0,
+                  "counts": [
+                    462,
+                    64,
+                    108
+                  ]
+                },
+                {
+                  "len": 35,
+                  "expect": 0,
+                  "counts": [
+                    101482,
+                    816,
+                    54
+                  ]
+                },
+                {
+                  "len": 36,
+                  "expect": 0,
+                  "counts": [
+                    392,
+                    7,
+                    9
+                  ]
+                },
+                {
+                  "len": 37,
+                  "expect": 0,
+                  "counts": [
+                    5
+                  ]
+                }
+              ]
+            },
+            "three_prime_end": null
+          }
+        ],
+        "poly_a_trimmed_read1": null,
+        "poly_a_trimmed_read2": null
+      }
+    },
+    {
+      "operation": "asv_inference",
+      "tool": "DADA2 1.38.0",
+      "verdict": "PASS",
+      "artifact": "asv_table.tsv, asv.fasta, asv_table.rds",
+      "tracking_tsv": "stage\tpairs\nprimer_trimmed\t103275\nfiltered\t98183\ndenoised_forward\t98146\ndenoised_reverse\t98088\nmerged\t97943\nnonchimeric\t90784\n"
+    },
+    {
+      "operation": "taxonomy_assignment",
+      "tool": "DADA2 assignTaxonomy 1.38.0",
+      "verdict": "PASS",
+      "artifact": "taxonomy.tsv, taxonomy_bootstrap.tsv, taxonomy.rds",
+      "reference": "SILVA 138.2 SSURef NR99 truncated, official prokaryotic sequences and rank paths converted locally for assignTaxonomy; 451706 records with six rank fields. Not a separately validated published DADA2 training set."
+    }
+  ],
+  "manual_interventions": [
+    "Retrieved SRA normalized input because the ENA run file report was empty; validated SRA archive MD5.",
+    "Identified metadata PCR primers and checked staggered primer positions; ran Cutadapt with indicated primers, allowed mismatches and required matched paired primers.",
+    "Selected full read lengths after inspecting quality and considering V3–V4 overlap; DADA2 maxEE c(2,5), minimum length 200, 4 threads.",
+    "Canonical packaged training file inaccessible (HTTP 403); prepared SILVA 138.2 reference from official FASTA and rank files, no classifier substitution.",
+    "Wrote R scripts for export and checks; source methods not consulted."
+  ],
+  "reference_sources": [
+    "https://ftp.arb-silva.de/release_138.2/Exports/SILVA_138.2_SSURef_NR99_tax_silva_trunc.fasta.gz",
+    "https://ftp.arb-silva.de/release_138.2/Exports/taxonomy/tax_slv_ssu_138.2.txt.gz",
+    "https://ftp.arb-silva.de/release_138.2/Exports/taxonomy/taxmap_slv_ssu_ref_nr_138.2.txt.gz"
+  ],
+  "reference_preparation_log": "{'excluded_nonprok_or_unmatched': 58789, 'written_6_ranks': 451706}\nSILVA_138.2_SSURef_NR99_tax_silva_trunc.fasta.gz 2e597253f5a78a57b281f8e8365082b9d0f2dac6fa9beed0eb4868878fe2af50\ntax_slv_ssu_138.2.txt.gz 847c794b0a3a5f4e66ca09682f349d28e96e44e5069a29bb4f358ae804169d42\ntaxmap_slv_ssu_ref_nr_138.2.txt.gz 062127455d7e0a9775ecec2df768533565b5b418666d012caad212807be487d8\nsilva138.2_prokaryotic_dada2_train.fa.gz 24f222391acd4fe4949d2d540e568e0fa81dc193b6eb2f59c42d62b65d161d6c\n",
+  "reference_preparation_script": "import gzip,csv,collections,pathlib,hashlib\np=pathlib.Path(__file__).parent\nrank_names=['domain','phylum','class','order','family','genus']\nrankmap={}\nwith gzip.open(p/'tax_slv_ssu_138.2.txt.gz','rt') as f:\n for row in csv.reader(f,delimiter='\\t'):\n  if len(row)>2:rankmap[row[0]]=row[2]\npaths={}\nwith gzip.open(p/'taxmap_slv_ssu_ref_nr_138.2.txt.gz','rt') as f:\n for r in csv.DictReader(f,delimiter='\\t'):\n  if r['path'].startswith(('Bacteria;','Archaea;')):paths[f\"{r['primaryAccession']}.{r['start']}.{r['stop']}\"]=r['path']\ndef levels(path):\n vals={}\n parts=path.strip(';').split(';')\n for i,name in enumerate(parts):\n  rank=rankmap.get(';'.join(parts[:i+1])+';')\n  if rank in rank_names:vals[rank]=name\n # DADA2 needs each rank aligned to fixed positions; stop at the first missing rank rather than inventing classification.\n out=[]\n for rank in rank_names:\n  if rank not in vals:break\n  out.append(vals[rank])\n return out\ndef records(f):\n h=None;s=[]\n for line in f:\n  if line.startswith('>'):\n   if h:yield h,''.join(s)\n   h=line[1:].split()[0];s=[]\n  else:s.append(line.strip())\n if h:yield h,''.join(s)\ncount=collections.Counter()\nout=p/'silva138.2_prokaryotic_dada2_train.fa.gz'\nwith gzip.open(p/'SILVA_138.2_SSURef_NR99_tax_silva_trunc.fasta.gz','rt') as f,gzip.open(out,'wt',compresslevel=4) as w:\n for h,s in records(f):\n  path=paths.get(h)\n  if not path:count['excluded_nonprok_or_unmatched']+=1;continue\n  rank=levels(path)\n  if not rank:count['excluded_no_domain']+=1;continue\n  if rank[0] not in ('Bacteria','Archaea'):raise ValueError(rank)\n  if len(rank)<2: count['excluded_only_domain']+=1;continue\n  s=s.upper().replace('U','T').replace('.','').replace('-','')\n  w.write('>'+(';'.join(rank))+';\\n'+s+'\\n')\n  count[f'written_{len(rank)}_ranks']+=1\nprint(dict(count),flush=True)\nfor n in ['SILVA_138.2_SSURef_NR99_tax_silva_trunc.fasta.gz','tax_slv_ssu_138.2.txt.gz','taxmap_slv_ssu_ref_nr_138.2.txt.gz',out.name]:\n h=hashlib.sha256()\n with open(p/n,'rb') as f:\n  while b:=f.read(1048576):h.update(b)\n print(n,h.hexdigest(),flush=True)\n",
+  "checks": {
+    "ASV_rows": 13,
+    "taxonomy_rows": 13,
+    "all_ASV_ids_match": true,
+    "all_ASV_abundances_positive": true,
+    "all_domain_assignments_nonempty": true,
+    "all_fasta_records_match": true,
+    "read_count_consistent": true,
+    "biological_accuracy_not_assessed": true
+  },
+  "file_sha256": {
+    "SRR42472218_1.fastq.gz": "7f742b3cf9945dc7841a474819c67dcebab1e36e4d32c3514f15f7f562a9b435",
+    "SRR42472218_2.fastq.gz": "b8569f6440b1fa7a594cfd980bfd9fffaa4f0b910831f0d95e6a8df4d70d21be",
+    "trimmed_R1.fastq.gz": "ac6c0842828a162af0b720a9fa0d6472d545bbd039f377fa3ee4fd41f5ce4b01",
+    "trimmed_R2.fastq.gz": "af813a4fd12c1bb70d168b57731648b2e0f08649767fb36c4823ddd5b7b531f6",
+    "asv_table.tsv": "954ed811570828602fbf4f4a55206bd5d90d423678a2502b60057c0a919373d2",
+    "asv.fasta": "993a87834129831875677afd1157fe895de343e847529fca7e305c61644c57e1",
+    "asv_table.rds": "38ce5979704e488324580cdd6513d8d3e26afef7a6c60a4ce72ebd3de5a3f6ea",
+    "taxonomy.tsv": "82c7ed588711827e5f16c8f1fbcefbab724c489dcbb48488aa835c283a1d8596",
+    "taxonomy_bootstrap.tsv": "6577a4ead0528e7f33b2c6f98b402929991280b4568a7cb8391cef7f94bd91cb",
+    "taxonomy.rds": "4ff45594c1b85660ab067ab2a5c5e355fa71cf6d1fcf1f316dda5738adff4629"
+  },
+  "outputs": {
+    "asv_table.tsv": "ASV\tsequence\tabundance\nASV0001\tTGGGGAATATTGGACAATGGGCGCAAGCCTGATCCAGCCATACCGCGTGGGTGAAGAAGGCCTTCGGGTTGTAAAGCCCTTTTGTTGGGAAAGAAATCCAGCTGGCTAATACCCGGTTGGGATGACGGTACCCAAAGAATAAGCACCGGCTAACTTCGTGCCAGCAGCCGCGGTAATACGAAGGGTGCAAGCGTTACTCGGAATTACTGGGCGTAAAGCGTGCGTAGGTGGTCGTTTAAGTCCGTTGTGAAAGCCCTGGGCTCAACCTGGGAACTGCAGTGGATACTGGGCGACTAGAGTGTGGTAGAGGGTAGCGGAATTCCTGGTGTAGCAGTGAAATGCGTAGAGATCAGGAGGAACATCCATGGCGAAGGCAGCTACCTGGACCAACACTGACACTGAGGCACGAAAGCGTGGGGAGCAAACAGG\t56822\nASV0002\tTGGGGAATATTGGACAATGGGCGCAAGCCTGATCCAGCCATACCGCGTGGGTGAAGAAGGCCTTCGGGTTGTAAAGCCCTTTTGTTGGGAAAGAAATCCAGCTGGCTAATACCCGGTTGGGATGACGGTACCCAAAGAATAAGCACCGGCTAACTTCGTGCCAGCAGCCGCGGTAATACGAAGGGTGCAAGCGTTACTCGGAATTACTGGGCGTAAAGCGTGCGTAGGTGGTCGTTTAAGTCCGTTGTGAAAGCCCTGGGCTCAACCTGGGAACTGCAGTGGATACTGGACGACTAGAGTGTGGTAGAGGGTAGCGGAATTCCTGGTGTAGCAGTGAAATGCGTAGAGATCAGGAGGAACATCCATGGCGAAGGCAGCTACCTGGACCAACACTGACACTGAGGCACGAAAGCGTGGGGAGCAAACAGG\t19231\nASV0003\tTGGGGAATATTGCACAATGGGCGAAAGCCTGATGCAGCGACGCCGCGTGAGGGATGACGGCCTTCGGGTTGTAAACCTCTTTCAGCAGGGACGAAGCGAAAGTGACGGTACCTGCAGAAGAAGCACCGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGGTGCAAGCGTTGTCCGGAATTACTGGGCGTAAAGAGTTCGTAGGCGGTTTGTCGCGTCGTTTGTGAAAACTCACAGCTCAACTGTGAGCCTGCAGGCGATACGGGCAGACTTGAGTACTGCAGGGGAGACTGGAATTCCTGGTGTAGCGGTGAAATGCGCAGATATCAGGAGGAACACCGGTGGCGAAGGCGGGTCTCTGGGCAGTAACTGACGCTGAGGAACGAAAGCGTGGGTAGCAAACAGG\t11547\nASV0004\tTGGGGAATTTTGGACAATGGGCGCAAGCCTGATCCAGCCATGCCGCGTGCGGGAAGAAGGCCTTCGGGTTGTAAACCGCTTTTGTCAGGGAAGAAACGCGCTGGGTTAATACCTCGGCGTAATGACGGTACCTGAAGAATAAGCACCGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGGTGCAAGCGTTAATCGGAATTACTGGGCGTAAAGCGTGCGCAGGCGGTTGCGTAAGACAGATGTGAAATCCCCGGGCTCAACCTGGGAACTGCATTTGTGACTGCGTGACTTGAGTGCGGCAGAGGGGGATGGAATTCCGCGTGTAGCAGTGAAATGCGTAGATATGCGGAGGAACACCGATGGCGAAGGCAATCCCCTGGGCCTGCACTGACGCTCATGCACGAAAGCGTGGGGAGCAAACAGG\t2017\nASV0005\tTAGGGAATTTTCCACAATGGACGAAAGTCTGATGGAGCAACGCCGCGTGAACGATGAAGGTCTTCGGATTGTAAAGTTCTGTTGTCAGGGACGAACACGTGCCGTTCGAATAGGGCGGTACCTTGACGGTACCTGACGAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTGTCCGGATTTATTGGGCGTAAAGCGCGCGCAGGCGGCTATGTAAGTCTGGTGTTAAAGCCCGGAGCTCAACTCCGGTTCGCATCGGAAACTGTGTAGCTTGAGTGCAGAAGAGGAAAGCGGTATTCCACGTGTAGCGGTGAAATGCGTAGAGATGTGGAGGAACACCAGTGGCGAAGGCGGCTTTCTGGTCTGTAACTGACGCTGAGGCGCGAAAGCGTGGGGAGCAAACAGG\t489\nASV0006\tTAGGGAATTTTCCACAATGGACGAAAGTCTGATGGAGCAACGCCGCGTGAACGATGAAGGTCTTCGGATTGTAAAGTTCTGTTGTCAGGGACGAACACGTGCCGTTCGAATAGGGCGGCACCTTGACGGTACCTGACGAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTGTCCGGATTTATTGGGCGTAAAGCGCGCGCAGGCGGCTATGTAAGTCTGGTGTTAAAGCCCGGAGCTCAACTCCGGTTCGCATCGGAAACTGTGTAGCTTGAGTGCAGAAGAGGAAAGCGGTATTCCACGTGTAGCGGTGAAATGCGTAGAGATGTGGAGGAACACCAGTGGCGAAGGCGGCTTTCTGGTCTGTAACTGACGCTGAGGCGCGAAAGCGTGGGGAGCAAACAGG\t231\nASV0007\tTAGGGAATTTTCCACAATGGACGAAAGTCTGATGGAGCAACGCCGCGTGAACGATGAAGGTCTTCGGATTGTAAAGTTCTGTTGTCAGGGACGAACACGTACCGTTCGAATAGGGCGGTACCTTGACGGTACCTGACGAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTGTCCGGATTTATTGGGCGTAAAGCGCGCGCAGGCGGCTATGTAAGTCTGGTGTTAAAGCCCGGAGCTCAACTCCGGTTCGCATCGGAAACTGTGTAGCTTGAGTGCAGAAGAGGAAAGCGGTATTCCACGTGTAGCGGTGAAATGCGTAGAGATGTGGAGGAACACCAGTGGCGAAGGCGGCTTTCTGGTCTGTAACTGACGCTGAGGCGCGAAAGCGTGGGGAGCAAACAGG\t181\nASV0008\tTGGGGAATATTGGACAATGGGCGCAAGCCTGATCCAGCCATACCGCGTGGGTGAAGAAGGCCTTCGGGTTGTAAAGCCCCTTTGTTGGGAAAGAAATCCAGCTGGCTAATACCCGGTTGGGATGACGGTACCCAAAGAATAAGCACCGGCTAACTTCGTGCCAGCAGCCGCGGTAATACGAAGGGTGCAAGCGTTACTCGGAATTACTGGGCGTAAAGCGTGCGTAGGTGGTCGTTTAAGTCCGTTGTGAAAGCCCTGGGCTCAACCTGGGAACTGCAGTGGATACTGGGCGACTAGAGTGTGGTAGAGGGTAGCGGAATTCCTGGTGTAGCAGTGAAATGCGTAGAGATCAGGAGGAACATCCATGGCGAAGGCAGCTACCTGGACCAACACTGACACTGAGGCACGAAAGCGTGGGGAGCAAACAGG\t116\nASV0009\tTAGGGAATTTTCCACAATGGACGAAAGTCTGATGGAGCAACGCCGCGTGAACGATGAAGGTCTTCGGATTGTAAAGTTCTGTTGTCAGGGACGAACACGTGCCGTTCGAACAGGGCGGTACCTTGACGGTACCTGACGAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTGTCCGGATTTATTGGGCGTAAAGCGCGCGCAGGCGGCTATGTAAGTCTGGTGTTAAAGCCCGGAGCTCAACTCCGGTTCGCATCGGAAACTGTGTAGCTTGAGTGCAGAAGAGGAAAGCGGTATTCCACGTGTAGCGGTGAAATGCGTAGAGATGTGGAGGAACACCAGTGGCGAAGGCGGCTTTCTGGTCTGTAACTGACGCTGAGGCGCGAAAGCGTGGGGAGCAAACAGG\t80\nASV0010\tTAGGGAATTTTCCACAATGGACGAAAGTCTGATGGAGCAACGCCGCGTGAACGATGAAGGTCTTCGGATTGTAAAGTTCTGTTGTCAGGGACGAACACGTGTCGTTCGAATAGGGCGGTACCTTGACGGTACCTGACGAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTGTCCGGATTTATTGGGCGTAAAGCGCGCGCAGGCGGCTATGTAAGTCTGGTGTTAAAGCCCGGAGCTCAACTCCGGTTCGCATCGGAAACTGTGTAGCTTGAGTGCAGAAGAGGAAAGCGGTATTCCACGTGTAGCGGTGAAATGCGTAGAGATGTGGAGGAACACCAGTGGCGAAGGCGGCTTTCTGGTCTGTAACTGACGCTGAGGCGCGAAAGCGTGGGGAGCAAACAGG\t54\nASV0011\tTGGGGAATATTGGACAATGGGCGCAAGCCTGATCCAGCCATACCGCGTGGGTGAAGAAGGCCTTCGGGTTGTAAAGCCCTTTTGTTGGGAAAGAAATCCAGCTGGCTAATACCCGGTTGGGATGACGGTACCCAAAGAATAAGCACCGGCTAACTTCGTGCCAGCAGCCGCGGTAATACGAAGGGTGCAAGCGTTACTCGGAATTACTGGGCGTAAAGCGTGCGTAGGTGGTCGTTTAAGTCCGTTGTGAAAGCCCTGGGCTCAACCTGGGAACTGCATTTGTGACTGCGTGACTTGAGTGCGGCAGAGGGGGATGGAATTCCGCGTGCAGCAGTGAAATGCGTAGATATGCGGAGGAACACCGATGGCGAAGGCAGCTACCTGGACCAACACTGACACTGAGGCACGAAAGCGTGGGGAGCAAACAGG\t9\nASV0012\tTGGGGAATATTGCACAATGGGCGAAAGCCTGATGCAGCGACGCCGCGTGAGGGATGACGGCCTTCGGATTGTAAAGTTCTGTTGTCAGGGACGAACACGTGTCGTTCGAATAGGGCGGTACCTTGACGGTACCTGACGAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTGTCCGGATTTATTGGGCGTAAAGCGCGCGCAGGCGGCTATGTAAGTCTGGTGTTAAAGCCCGGAGCTCAACTCCGGTTCGCATCGGAAACTGTGTAGCTTGAGTGCAGAAGAGGAAAGCGGTATTCCACGTGTAGCGGTGAAATGCGTAGAGATCAGGAGGAACATCCATGGCGAAGGCAGCTACCTGGACCAACACTGACACTGAGGCACGAAAGCGTGGGGAGCAAACAGG\t4\nASV0013\tTGGGGAATATTGCACAATGGGCGAAAGCCTGATGCAGCGACGCCGCGTGAGGGATGACGGTACCCAAAGAATAAGCACCGGCTAACTTCGTGCCAGCAGCCGCGGTAATACGAAGGGTGCAAGCGTTACTCGGAATTACTGGGCGTAAAGCGTGCGTAGGTGGTCGTTTAAGTCCGTTGTGAAAGCCCTGGGCTCAACCTGGGAACTGCAGTGGATACTGGGCGACTAGAGTGTGGTAGAGGGTAGCGGAATTCCTGGTGTAGCAGTGAAATGCGTAGAGATCAGGAGGAACATCCATGGCGAAGGCAGCTACCTGGACCAACACTGACACTGAGGCACGAAAGCGTGGGGAGCAAACAGG\t3\n",
+    "asv.fasta": ">ASV0001\nTGGGGAATATTGGACAATGGGCGCAAGCCTGATCCAGCCATACCGCGTGGGTGAAGAAGGCCTTCGGGTTGTAAAGCCCTTTTGTTGGGAAAGAAATCCAGCTGGCTAATACCCGGTTGGGATGACGGTACCCAAAGAATAAGCACCGGCTAACTTCGTGCCAGCAGCCGCGGTAATACGAAGGGTGCAAGCGTTACTCGGAATTACTGGGCGTAAAGCGTGCGTAGGTGGTCGTTTAAGTCCGTTGTGAAAGCCCTGGGCTCAACCTGGGAACTGCAGTGGATACTGGGCGACTAGAGTGTGGTAGAGGGTAGCGGAATTCCTGGTGTAGCAGTGAAATGCGTAGAGATCAGGAGGAACATCCATGGCGAAGGCAGCTACCTGGACCAACACTGACACTGAGGCACGAAAGCGTGGGGAGCAAACAGG\n>ASV0002\nTGGGGAATATTGGACAATGGGCGCAAGCCTGATCCAGCCATACCGCGTGGGTGAAGAAGGCCTTCGGGTTGTAAAGCCCTTTTGTTGGGAAAGAAATCCAGCTGGCTAATACCCGGTTGGGATGACGGTACCCAAAGAATAAGCACCGGCTAACTTCGTGCCAGCAGCCGCGGTAATACGAAGGGTGCAAGCGTTACTCGGAATTACTGGGCGTAAAGCGTGCGTAGGTGGTCGTTTAAGTCCGTTGTGAAAGCCCTGGGCTCAACCTGGGAACTGCAGTGGATACTGGACGACTAGAGTGTGGTAGAGGGTAGCGGAATTCCTGGTGTAGCAGTGAAATGCGTAGAGATCAGGAGGAACATCCATGGCGAAGGCAGCTACCTGGACCAACACTGACACTGAGGCACGAAAGCGTGGGGAGCAAACAGG\n>ASV0003\nTGGGGAATATTGCACAATGGGCGAAAGCCTGATGCAGCGACGCCGCGTGAGGGATGACGGCCTTCGGGTTGTAAACCTCTTTCAGCAGGGACGAAGCGAAAGTGACGGTACCTGCAGAAGAAGCACCGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGGTGCAAGCGTTGTCCGGAATTACTGGGCGTAAAGAGTTCGTAGGCGGTTTGTCGCGTCGTTTGTGAAAACTCACAGCTCAACTGTGAGCCTGCAGGCGATACGGGCAGACTTGAGTACTGCAGGGGAGACTGGAATTCCTGGTGTAGCGGTGAAATGCGCAGATATCAGGAGGAACACCGGTGGCGAAGGCGGGTCTCTGGGCAGTAACTGACGCTGAGGAACGAAAGCGTGGGTAGCAAACAGG\n>ASV0004\nTGGGGAATTTTGGACAATGGGCGCAAGCCTGATCCAGCCATGCCGCGTGCGGGAAGAAGGCCTTCGGGTTGTAAACCGCTTTTGTCAGGGAAGAAACGCGCTGGGTTAATACCTCGGCGTAATGACGGTACCTGAAGAATAAGCACCGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGGTGCAAGCGTTAATCGGAATTACTGGGCGTAAAGCGTGCGCAGGCGGTTGCGTAAGACAGATGTGAAATCCCCGGGCTCAACCTGGGAACTGCATTTGTGACTGCGTGACTTGAGTGCGGCAGAGGGGGATGGAATTCCGCGTGTAGCAGTGAAATGCGTAGATATGCGGAGGAACACCGATGGCGAAGGCAATCCCCTGGGCCTGCACTGACGCTCATGCACGAAAGCGTGGGGAGCAAACAGG\n>ASV0005\nTAGGGAATTTTCCACAATGGACGAAAGTCTGATGGAGCAACGCCGCGTGAACGATGAAGGTCTTCGGATTGTAAAGTTCTGTTGTCAGGGACGAACACGTGCCGTTCGAATAGGGCGGTACCTTGACGGTACCTGACGAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTGTCCGGATTTATTGGGCGTAAAGCGCGCGCAGGCGGCTATGTAAGTCTGGTGTTAAAGCCCGGAGCTCAACTCCGGTTCGCATCGGAAACTGTGTAGCTTGAGTGCAGAAGAGGAAAGCGGTATTCCACGTGTAGCGGTGAAATGCGTAGAGATGTGGAGGAACACCAGTGGCGAAGGCGGCTTTCTGGTCTGTAACTGACGCTGAGGCGCGAAAGCGTGGGGAGCAAACAGG\n>ASV0006\nTAGGGAATTTTCCACAATGGACGAAAGTCTGATGGAGCAACGCCGCGTGAACGATGAAGGTCTTCGGATTGTAAAGTTCTGTTGTCAGGGACGAACACGTGCCGTTCGAATAGGGCGGCACCTTGACGGTACCTGACGAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTGTCCGGATTTATTGGGCGTAAAGCGCGCGCAGGCGGCTATGTAAGTCTGGTGTTAAAGCCCGGAGCTCAACTCCGGTTCGCATCGGAAACTGTGTAGCTTGAGTGCAGAAGAGGAAAGCGGTATTCCACGTGTAGCGGTGAAATGCGTAGAGATGTGGAGGAACACCAGTGGCGAAGGCGGCTTTCTGGTCTGTAACTGACGCTGAGGCGCGAAAGCGTGGGGAGCAAACAGG\n>ASV0007\nTAGGGAATTTTCCACAATGGACGAAAGTCTGATGGAGCAACGCCGCGTGAACGATGAAGGTCTTCGGATTGTAAAGTTCTGTTGTCAGGGACGAACACGTACCGTTCGAATAGGGCGGTACCTTGACGGTACCTGACGAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTGTCCGGATTTATTGGGCGTAAAGCGCGCGCAGGCGGCTATGTAAGTCTGGTGTTAAAGCCCGGAGCTCAACTCCGGTTCGCATCGGAAACTGTGTAGCTTGAGTGCAGAAGAGGAAAGCGGTATTCCACGTGTAGCGGTGAAATGCGTAGAGATGTGGAGGAACACCAGTGGCGAAGGCGGCTTTCTGGTCTGTAACTGACGCTGAGGCGCGAAAGCGTGGGGAGCAAACAGG\n>ASV0008\nTGGGGAATATTGGACAATGGGCGCAAGCCTGATCCAGCCATACCGCGTGGGTGAAGAAGGCCTTCGGGTTGTAAAGCCCCTTTGTTGGGAAAGAAATCCAGCTGGCTAATACCCGGTTGGGATGACGGTACCCAAAGAATAAGCACCGGCTAACTTCGTGCCAGCAGCCGCGGTAATACGAAGGGTGCAAGCGTTACTCGGAATTACTGGGCGTAAAGCGTGCGTAGGTGGTCGTTTAAGTCCGTTGTGAAAGCCCTGGGCTCAACCTGGGAACTGCAGTGGATACTGGGCGACTAGAGTGTGGTAGAGGGTAGCGGAATTCCTGGTGTAGCAGTGAAATGCGTAGAGATCAGGAGGAACATCCATGGCGAAGGCAGCTACCTGGACCAACACTGACACTGAGGCACGAAAGCGTGGGGAGCAAACAGG\n>ASV0009\nTAGGGAATTTTCCACAATGGACGAAAGTCTGATGGAGCAACGCCGCGTGAACGATGAAGGTCTTCGGATTGTAAAGTTCTGTTGTCAGGGACGAACACGTGCCGTTCGAACAGGGCGGTACCTTGACGGTACCTGACGAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTGTCCGGATTTATTGGGCGTAAAGCGCGCGCAGGCGGCTATGTAAGTCTGGTGTTAAAGCCCGGAGCTCAACTCCGGTTCGCATCGGAAACTGTGTAGCTTGAGTGCAGAAGAGGAAAGCGGTATTCCACGTGTAGCGGTGAAATGCGTAGAGATGTGGAGGAACACCAGTGGCGAAGGCGGCTTTCTGGTCTGTAACTGACGCTGAGGCGCGAAAGCGTGGGGAGCAAACAGG\n>ASV0010\nTAGGGAATTTTCCACAATGGACGAAAGTCTGATGGAGCAACGCCGCGTGAACGATGAAGGTCTTCGGATTGTAAAGTTCTGTTGTCAGGGACGAACACGTGTCGTTCGAATAGGGCGGTACCTTGACGGTACCTGACGAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTGTCCGGATTTATTGGGCGTAAAGCGCGCGCAGGCGGCTATGTAAGTCTGGTGTTAAAGCCCGGAGCTCAACTCCGGTTCGCATCGGAAACTGTGTAGCTTGAGTGCAGAAGAGGAAAGCGGTATTCCACGTGTAGCGGTGAAATGCGTAGAGATGTGGAGGAACACCAGTGGCGAAGGCGGCTTTCTGGTCTGTAACTGACGCTGAGGCGCGAAAGCGTGGGGAGCAAACAGG\n>ASV0011\nTGGGGAATATTGGACAATGGGCGCAAGCCTGATCCAGCCATACCGCGTGGGTGAAGAAGGCCTTCGGGTTGTAAAGCCCTTTTGTTGGGAAAGAAATCCAGCTGGCTAATACCCGGTTGGGATGACGGTACCCAAAGAATAAGCACCGGCTAACTTCGTGCCAGCAGCCGCGGTAATACGAAGGGTGCAAGCGTTACTCGGAATTACTGGGCGTAAAGCGTGCGTAGGTGGTCGTTTAAGTCCGTTGTGAAAGCCCTGGGCTCAACCTGGGAACTGCATTTGTGACTGCGTGACTTGAGTGCGGCAGAGGGGGATGGAATTCCGCGTGCAGCAGTGAAATGCGTAGATATGCGGAGGAACACCGATGGCGAAGGCAGCTACCTGGACCAACACTGACACTGAGGCACGAAAGCGTGGGGAGCAAACAGG\n>ASV0012\nTGGGGAATATTGCACAATGGGCGAAAGCCTGATGCAGCGACGCCGCGTGAGGGATGACGGCCTTCGGATTGTAAAGTTCTGTTGTCAGGGACGAACACGTGTCGTTCGAATAGGGCGGTACCTTGACGGTACCTGACGAGAAAGCCACGGCTAACTACGTGCCAGCAGCCGCGGTAATACGTAGGTGGCAAGCGTTGTCCGGATTTATTGGGCGTAAAGCGCGCGCAGGCGGCTATGTAAGTCTGGTGTTAAAGCCCGGAGCTCAACTCCGGTTCGCATCGGAAACTGTGTAGCTTGAGTGCAGAAGAGGAAAGCGGTATTCCACGTGTAGCGGTGAAATGCGTAGAGATCAGGAGGAACATCCATGGCGAAGGCAGCTACCTGGACCAACACTGACACTGAGGCACGAAAGCGTGGGGAGCAAACAGG\n>ASV0013\nTGGGGAATATTGCACAATGGGCGAAAGCCTGATGCAGCGACGCCGCGTGAGGGATGACGGTACCCAAAGAATAAGCACCGGCTAACTTCGTGCCAGCAGCCGCGGTAATACGAAGGGTGCAAGCGTTACTCGGAATTACTGGGCGTAAAGCGTGCGTAGGTGGTCGTTTAAGTCCGTTGTGAAAGCCCTGGGCTCAACCTGGGAACTGCAGTGGATACTGGGCGACTAGAGTGTGGTAGAGGGTAGCGGAATTCCTGGTGTAGCAGTGAAATGCGTAGAGATCAGGAGGAACATCCATGGCGAAGGCAGCTACCTGGACCAACACTGACACTGAGGCACGAAAGCGTGGGGAGCAAACAGG\n",
+    "taxonomy.tsv": "ASV\tDomain\tPhylum\tClass\tOrder\tFamily\tGenus\nASV0001\tBacteria\tPseudomonadota\tGammaproteobacteria\tLysobacterales\tLysobacteraceae\tStenotrophomonas\nASV0002\tBacteria\tPseudomonadota\tGammaproteobacteria\tLysobacterales\tLysobacteraceae\tStenotrophomonas\nASV0003\tBacteria\tActinomycetota\tActinobacteria\tMycobacteriales\tNocardiaceae\tRhodococcus\nASV0004\tBacteria\tPseudomonadota\tGammaproteobacteria\tBurkholderiales\tComamonadaceae\tIdeonella\nASV0005\tBacteria\tBacillota\tBacilli\tBrevibacillales\tBrevibacillaceae\tBrevibacillus\nASV0006\tBacteria\tBacillota\tBacilli\tBrevibacillales\tBrevibacillaceae\tBrevibacillus\nASV0007\tBacteria\tBacillota\tBacilli\tBrevibacillales\tBrevibacillaceae\tBrevibacillus\nASV0008\tBacteria\tPseudomonadota\tGammaproteobacteria\tLysobacterales\tLysobacteraceae\tStenotrophomonas\nASV0009\tBacteria\tBacillota\tBacilli\tBrevibacillales\tBrevibacillaceae\tBrevibacillus\nASV0010\tBacteria\tBacillota\tBacilli\tBrevibacillales\tBrevibacillaceae\tBrevibacillus\nASV0011\tBacteria\tPseudomonadota\tGammaproteobacteria\tLysobacterales\tLysobacteraceae\tStenotrophomonas\nASV0012\tBacteria\tBacillota\tBacilli\tBrevibacillales\tBrevibacillaceae\tBrevibacillus\nASV0013\tBacteria\tPseudomonadota\tGammaproteobacteria\tLysobacterales\tLysobacteraceae\tStenotrophomonas\n",
+    "taxonomy_bootstrap.tsv": "ASV\tDomain\tPhylum\tClass\tOrder\tFamily\tGenus\nASV0001\t100\t100\t100\t100\t100\t100\nASV0002\t100\t100\t100\t100\t100\t100\nASV0003\t100\t100\t100\t100\t100\t100\nASV0004\t100\t100\t100\t100\t100\t84\nASV0005\t100\t100\t100\t100\t100\t100\nASV0006\t100\t100\t100\t100\t100\t100\nASV0007\t100\t100\t100\t100\t100\t100\nASV0008\t100\t100\t100\t100\t100\t100\nASV0009\t100\t100\t100\t100\t100\t100\nASV0010\t100\t100\t100\t100\t100\t100\nASV0011\t100\t100\t100\t97\t97\t87\nASV0012\t100\t95\t93\t79\t79\t79\nASV0013\t100\t100\t100\t100\t100\t96\n",
+    "cutadapt.log": "This is cutadapt 5.2 with Python 3.12.16\nCommand line parameters: -j 4 -e 0.15 --no-indels -O 16 -g CCTAYGGGRBGCASCAG -G GGACTACNNGGGTATCTAAT --discard-untrimmed --pair-filter=any -o trimmed_R1.fastq.gz -p trimmed_R2.fastq.gz SRR42472218_1.fastq.gz SRR42472218_2.fastq.gz --json cutadapt.json\nProcessing paired-end reads on 4 cores ...\n\n=== Summary ===\n\nTotal read pairs processed:            104,010\n  Read 1 with adapter:                 103,852 (99.8%)\n  Read 2 with adapter:                 103,433 (99.4%)\n\n== Read fate breakdown ==\nPairs discarded as untrimmed:              735 (0.7%)\nPairs written (passing filters):       103,275 (99.3%)\n\nTotal basepairs processed:    53,253,120 bp\n  Read 1:    26,626,560 bp\n  Read 2:    26,626,560 bp\nTotal written (filtered):     46,680,364 bp (87.7%)\n  Read 1:    23,856,292 bp\n  Read 2:    22,824,072 bp\n\n=== First read: Adapter 1 ===\n\nSequence: CCTAYGGGRBGCASCAG; Type: regular 5'; Length: 17; Trimmed: 103852 times\n\nMinimum overlap: 16\nNo. of allowed errors:\n1-5 bp: 0; 6-12 bp: 1; 13-17 bp: 2\n\nOverview of removed sequences\nlength\tcount\texpect\tmax.err\terror counts\n25\t103618\t0.0\t2\t102253 1278 87\n26\t232\t0.0\t2\t178 18 36\n27\t2\t0.0\t2\t0 2\n\n\n=== Second read: Adapter 2 ===\n\nSequence: GGACTACNNGGGTATCTAAT; Type: regular 5'; Length: 20; Trimmed: 103433 times\n\nMinimum overlap: 16\nNo. of allowed errors:\n1-5 bp: 0; 6-12 bp: 1; 13-18 bp: 2\n\nOverview of removed sequences\nlength\tcount\texpect\tmax.err\terror counts\n31\t3\t0.0\t2\t2 1\n32\t7\t0.0\t2\t3 0 4\n33\t24\t0.0\t2\t13 9 2\n34\t634\t0.0\t2\t462 64 108\n35\t102352\t0.0\t2\t101482 816 54\n36\t408\t0.0\t2\t392 7 9\n37\t5\t0.0\t2\t5\n",
+    "dada2_infer.log": "DADA2_VERSION 1.38.0 \n                    reads.in reads.out\ntrimmed_R1.fastq.gz   103275     98183\n22679994 total bases in 98183 reads from 1 samples will be used for learning the error rates.\nInitializing error rates to maximum possible estimate.\nselfConsist step 1 .\n   selfConsist step 2\n   selfConsist step 3\n   selfConsist step 4\n   selfConsist step 5\nConvergence after  5  rounds.\n21698717 total bases in 98183 reads from 1 samples will be used for learning the error rates.\nInitializing error rates to maximum possible estimate.\nselfConsist step 1 .\n   selfConsist step 2\n   selfConsist step 3\n   selfConsist step 4\n   selfConsist step 5\nConvergence after  5  rounds.\nSample 1 - 98183 reads in 3686 unique sequences.\nSample 1 - 98183 reads in 4240 unique sequences.\n97943 paired-reads (in 368 unique pairings) successfully merged out of 98052 (in 419 pairings) input.\nIdentified 355 bimeras out of 368 input sequences.\nCHECK final ASVs: 13 paired reads: 90784  ASV length range: 361 429 \n",
+    "dada2_taxonomy.log": "Finished processing reference fasta.CHECK rows 13 domain assigned 13 genus assigned 13 \n",
+    "dada2_infer.R": "suppressPackageStartupMessages(library(dada2))\nset.seed(20261224)\ncat(\"DADA2_VERSION\",as.character(packageVersion(\"dada2\")),\"\\n\")\nf <- \"trimmed_R1.fastq.gz\"; r <- \"trimmed_R2.fastq.gz\"\nff <- \"filtered_R1.fastq.gz\"; rr <- \"filtered_R2.fastq.gz\"\nout <- filterAndTrim(f,ff,r,rr,truncLen=c(0,0),maxN=0,maxEE=c(2,5),truncQ=2,minLen=200,compress=TRUE,multithread=4,verbose=TRUE)\nprint(out)\nwrite.table(out,\"filtering.tsv\",sep=\"\\t\",quote=FALSE,col.names=NA)\neF <- learnErrors(ff,nbases=1e8,multithread=4,randomize=FALSE,verbose=TRUE)\neR <- learnErrors(rr,nbases=1e8,multithread=4,randomize=FALSE,verbose=TRUE)\ndF <- derepFastq(ff); dR <- derepFastq(rr)\naF <- dada(dF,err=eF,multithread=4)\naR <- dada(dR,err=eR,multithread=4)\nm <- mergePairs(aF,dF,aR,dR,minOverlap=12,maxMismatch=0,verbose=TRUE)\nst <- makeSequenceTable(list(SRR42472218=m))\nnochim <- removeBimeraDenovo(st,method=\"consensus\",multithread=4,verbose=TRUE)\nstopifnot(ncol(nochim)>0,sum(nochim)>0)\nsaveRDS(nochim,\"asv_table.rds\")\nseqs <- colnames(nochim); ids <- sprintf(\"ASV%04d\",seq_along(seqs))\nwrite.table(data.frame(ASV=ids,sequence=seqs,abundance=as.integer(nochim[1,])),file=\"asv_table.tsv\",sep=\"\\t\",row.names=FALSE,quote=FALSE)\nwriteLines(as.vector(rbind(paste0(\">\",ids),seqs)),\"asv.fasta\")\ntrack <- data.frame(stage=c(\"primer_trimmed\",\"filtered\",\"denoised_forward\",\"denoised_reverse\",\"merged\",\"nonchimeric\"),pairs=c(out[1,1],out[1,2],sum(getUniques(aF)),sum(getUniques(aR)),sum(m$abundance),sum(nochim)))\nwrite.table(track,\"dada2_tracking.tsv\",sep=\"\\t\",row.names=FALSE,quote=FALSE)\ncat(\"CHECK final ASVs:\", length(seqs), \"paired reads:\",sum(nochim),\" ASV length range:\",range(nchar(seqs)),\"\\n\")\n",
+    "dada2_taxonomy.R": "suppressPackageStartupMessages(library(dada2))\nset.seed(20261224)\nst <- readRDS(\"asv_table.rds\")\nasv <- read.delim(\"asv_table.tsv\",stringsAsFactors=FALSE)\nstopifnot(identical(asv$sequence,colnames(st)))\nref <- \"../../reference/silva138.2_prokaryotic_dada2_train.fa.gz\"\nres <- assignTaxonomy(st,ref,minBoot=50,tryRC=TRUE,outputBootstraps=TRUE,taxLevels=c(\"Domain\",\"Phylum\",\"Class\",\"Order\",\"Family\",\"Genus\"),multithread=4,verbose=TRUE)\nsaveRDS(res,\"taxonomy.rds\")\nstopifnot(is.list(res),is.matrix(res$tax),nrow(res$tax)==nrow(asv),identical(rownames(res$tax),asv$sequence))\nwrite.table(data.frame(ASV=asv$ASV,res$tax,check.names=FALSE),\"taxonomy.tsv\",row.names=FALSE,quote=FALSE,sep=\"\\t\",na=\"\")\nwrite.table(data.frame(ASV=asv$ASV,res$boot,check.names=FALSE),\"taxonomy_bootstrap.tsv\",row.names=FALSE,quote=FALSE,sep=\"\\t\",na=\"\")\nstopifnot(nrow(res$tax)>0,any(!is.na(res$tax[,1])))\ncat(\"CHECK rows\",nrow(res$tax),\"domain assigned\",sum(!is.na(res$tax[,1])),\"genus assigned\",sum(!is.na(res$tax[,\"Genus\"])),\"\\n\")\n"
+  },
+  "limitations": "One synthetic consortium sample, evaluator-assisted feasibility only; no reference ground-truth or biological accuracy test. This is not automatically executed by OmicsRoute."
+}
