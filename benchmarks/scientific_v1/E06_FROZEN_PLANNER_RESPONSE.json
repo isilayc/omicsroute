@@ -1,0 +1,1274 @@
+{
+  "case": "E06",
+  "planner_commit": "81c15a4b0117c7bd0cea288414e6a99f7ce9a8cf",
+  "query_date": "2026-12-24",
+  "execution_outcome": "NOT_YET_EXECUTED",
+  "selection": "first displayed compatible strategy and tool per operation; E06 quality assessment strategy includes both prespecified detection and quality endpoints",
+  "request": {
+    "sample_type": "Virome",
+    "data_state": "raw_reads",
+    "sequencing": "Illumina",
+    "read_type": "Paired-end",
+    "goal": "Viral genome quality assessment",
+    "workflow_id": "virome_illumina_quality_assessment",
+    "dataset_profile": {},
+    "compute_profile": {
+      "enabled": false
+    }
+  },
+  "strategies": {
+    "context": {
+      "sample_type": "Virome",
+      "data_state": "raw_reads",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Viral genome quality assessment"
+    },
+    "strategies": [
+      {
+        "id": "virome_illumina_quality_assessment",
+        "name": "Virome — Illumina viral genome quality assessment",
+        "description": "Assemble viral-enriched reads, identify viral contigs with geNomad and assess viral-genome completeness/contamination with CheckV. CheckV quality tiers are reported rather than automatically being treated as a hard quality-filtering threshold."
+      }
+    ]
+  },
+  "response": {
+    "workflow": {
+      "id": "virome_illumina_quality_assessment",
+      "name": "Virome — Illumina viral genome quality assessment",
+      "description": "Assemble viral-enriched reads, identify viral contigs with geNomad and assess viral-genome completeness/contamination with CheckV. CheckV quality tiers are reported rather than automatically being treated as a hard quality-filtering threshold.",
+      "context": {
+        "sample_type": "Virome",
+        "sequencing": "Illumina",
+        "read_type": "Paired-end",
+        "goal": "Viral genome quality assessment",
+        "data_state": "raw_reads"
+      },
+      "external_inputs": [
+        "raw_paired_fastq"
+      ],
+      "steps": [
+        {
+          "operation": "read_preprocessing",
+          "name": "Read preprocessing",
+          "description": "Perform quality filtering and preprocessing of paired-end virome sequencing reads.\n",
+          "context": {
+            "sample_type": "Virome",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "fastp"
+          ],
+          "candidate_ids": [
+            "fastp"
+          ],
+          "tools": [
+            {
+              "name": "fastp",
+              "description": "Quality control, adapter trimming and filtering of short-read FASTQ data.",
+              "operations": [
+                "raw_read_qc",
+                "read_preprocessing"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Eukaryotic genome",
+                "Metagenome",
+                "Virome",
+                "Bulk transcriptome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "FASTQ",
+                "QC report"
+              ],
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "fastp",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "low",
+                    "memory_demand": "low",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "fastp",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "low",
+                      "memory_demand": "low",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            }
+          ],
+          "recovery": null
+        },
+        {
+          "operation": "metagenome_assembly",
+          "name": "Virome assembly",
+          "description": "Assemble quality-controlled reads into contigs.\n",
+          "context": {
+            "sample_type": "Virome",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "megahit"
+          ],
+          "candidate_ids": [
+            "megahit"
+          ],
+          "tools": [
+            {
+              "name": "MEGAHIT",
+              "description": "Fast and memory-efficient de novo assembler designed for large metagenomic sequencing datasets.",
+              "operations": [
+                "metagenome_assembly"
+              ],
+              "sample_types": [
+                "Metagenome",
+                "Virome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "FASTA"
+              ],
+              "repository": "https://github.com/voutcn/megahit",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "megahit",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "platform": {
+                    "native": [
+                      "linux"
+                    ],
+                    "windows_via_wsl": true,
+                    "container_route": true
+                  },
+                  "compute": {
+                    "gpu_required": false,
+                    "cpu_demand": "high",
+                    "memory_demand": "moderate",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "large_downloads": false,
+                  "notes": [
+                    "MEGAHIT is designed as a memory-efficient assembler for large and complex metagenomic datasets.\n",
+                    "Current standard use does not require a GPU. The project provides Linux binaries and a Docker execution route.\n",
+                    "Resource use still scales with read volume and metagenome complexity, so very large datasets may benefit from HPC.\n"
+                  ],
+                  "evidence": [
+                    {
+                      "type": "official_repository",
+                      "url": "https://github.com/voutcn/megahit"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "megahit",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "platform": {
+                      "native": [
+                        "linux"
+                      ],
+                      "windows_via_wsl": true,
+                      "container_route": true
+                    },
+                    "compute": {
+                      "gpu_required": false,
+                      "cpu_demand": "high",
+                      "memory_demand": "moderate",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "large_downloads": false,
+                    "notes": [
+                      "MEGAHIT is designed as a memory-efficient assembler for large and complex metagenomic datasets.\n",
+                      "Current standard use does not require a GPU. The project provides Linux binaries and a Docker execution route.\n",
+                      "Resource use still scales with read volume and metagenome complexity, so very large datasets may benefit from HPC.\n"
+                    ],
+                    "evidence": [
+                      {
+                        "type": "official_repository",
+                        "url": "https://github.com/voutcn/megahit"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            }
+          ],
+          "recovery": null
+        },
+        {
+          "operation": "viral_sequence_detection",
+          "name": "Viral sequence detection",
+          "description": "Detect candidate viral contigs in the assembly.\n",
+          "context": {
+            "sample_type": "Virome",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "genomad",
+            "virsorter2"
+          ],
+          "candidate_ids": [
+            "genomad",
+            "virsorter2"
+          ],
+          "tools": [
+            {
+              "name": "geNomad",
+              "description": "Identification and characterization of viruses and plasmids in isolate genomes, metagenomes and metatranscriptomes. geNomad can output predicted virus/plasmid sequences, integrated proviruses, viral taxonomic assignments and marker-based functional annotations.",
+              "operations": [
+                "plasmid_detection",
+                "prophage_detection",
+                "viral_sequence_detection",
+                "viral_taxonomy"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Metagenome",
+                "Virome",
+                "Metatranscriptome"
+              ],
+              "sequencing": [
+                "Any"
+              ],
+              "read_types": [
+                "Any"
+              ],
+              "input": [
+                "FASTA"
+              ],
+              "output": [
+                "Viral sequences",
+                "Plasmid sequences",
+                "Provirus predictions",
+                "Viral taxonomy",
+                "Protein annotations"
+              ],
+              "official_docs": "https://portal.nersc.gov/genomad/",
+              "repository": "https://github.com/apcamargo/genomad",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "genomad",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "high",
+                    "memory_demand": "high",
+                    "disk_demand": "high",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ],
+                  "evidence": [
+                    {
+                      "type": "reference_for_review",
+                      "url": "https://portal.nersc.gov/genomad/"
+                    }
+                  ],
+                  "database": {
+                    "required": true,
+                    "footprint": "variable_high"
+                  },
+                  "large_downloads": true,
+                  "hosted_execution": {
+                    "galaxy": {
+                      "integration_status": "wrapper_verified",
+                      "instance_status": "unverified",
+                      "database_status": "unverified",
+                      "checked_on": "2026-12-22",
+                      "wrapper_url": "https://toolshed.g2.bx.psu.edu/view/ufz/genomad_end_to_end"
+                    }
+                  }
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "genomad",
+                  "subject_type": "tool",
+                  "status": "needs_input",
+                  "checks": [
+                    {
+                      "id": "genomad_database_available",
+                      "kind": "equals",
+                      "status": "needs_input",
+                      "message": "Specify whether the geNomad database is available.",
+                      "missing_fields": [
+                        "genomad_database_available"
+                      ],
+                      "observed": null,
+                      "expected": null
+                    },
+                    {
+                      "id": "genomad_short_sequence_default_filter",
+                      "kind": "numeric_min",
+                      "status": "needs_input",
+                      "message": "Enter the shortest sequence length you intend to interpret from geNomad.",
+                      "missing_fields": [
+                        "genomad_min_sequence_length"
+                      ],
+                      "observed": null,
+                      "expected": null
+                    }
+                  ],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 2,
+                    "unknown_rule": 0
+                  },
+                  "fields": {
+                    "genomad_database_available": {
+                      "type": "boolean",
+                      "label": "geNomad database configured / available",
+                      "description": "Choose Yes when the geNomad marker/taxonomy database is installed and accessible."
+                    },
+                    "genomad_min_sequence_length": {
+                      "type": "integer",
+                      "label": "Shortest geNomad sequence to interpret",
+                      "unit": "bp",
+                      "description": "Shortest input sequence whose geNomad classification you intend to interpret. Under default filters, sequences shorter than 2,500 bp receive stricter evidence requirements."
+                    }
+                  }
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "high",
+                      "memory_demand": "high",
+                      "disk_demand": "high",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ],
+                    "evidence": [
+                      {
+                        "type": "reference_for_review",
+                        "url": "https://portal.nersc.gov/genomad/"
+                      }
+                    ],
+                    "database": {
+                      "required": true,
+                      "footprint": "variable_high"
+                    },
+                    "large_downloads": true,
+                    "hosted_execution": {
+                      "galaxy": {
+                        "integration_status": "wrapper_verified",
+                        "instance_status": "unverified",
+                        "database_status": "unverified",
+                        "checked_on": "2026-12-22",
+                        "wrapper_url": "https://toolshed.g2.bx.psu.edu/view/ufz/genomad_end_to_end"
+                      }
+                    }
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            },
+            {
+              "name": "VirSorter2",
+              "description": "Multi-classifier workflow for identifying diverse viral sequences in genomic/metagenomic assemblies. When DRAM-v is the downstream goal, VirSorter2 must be run with --prep-for-dramv so the viral FASTA and affi-contigs metadata expected by DRAM-v are generated together.",
+              "operations": [
+                "viral_detection",
+                "dramv_preparation",
+                "viral_sequence_detection"
+              ],
+              "sample_types": [
+                "Metagenome",
+                "Virome"
+              ],
+              "sequencing": [
+                "Any"
+              ],
+              "read_types": [
+                "Any"
+              ],
+              "input": [
+                "FASTA"
+              ],
+              "output": [
+                "Viral contigs",
+                "Viral classification scores"
+              ],
+              "official_docs": "https://github.com/jiarong/VirSorter2",
+              "repository": "https://github.com/jiarong/VirSorter2",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": false,
+              "id": "virsorter2",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 87,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 12,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 87,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "high",
+                    "memory_demand": "high",
+                    "disk_demand": "high",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ],
+                  "evidence": [
+                    {
+                      "type": "reference_for_review",
+                      "url": "https://github.com/jiarong/VirSorter2"
+                    }
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "virsorter2",
+                  "subject_type": "tool",
+                  "status": "needs_input",
+                  "checks": [
+                    {
+                      "id": "virsorter2_database_available",
+                      "kind": "equals",
+                      "status": "needs_input",
+                      "message": "Specify whether the VirSorter2 database is available.",
+                      "missing_fields": [
+                        "virsorter2_database_available"
+                      ],
+                      "observed": null,
+                      "expected": null
+                    },
+                    {
+                      "id": "virsorter2_min_length_advisory",
+                      "kind": "numeric_min",
+                      "status": "needs_input",
+                      "message": "Enter the VirSorter2 minimum sequence length.",
+                      "missing_fields": [
+                        "virsorter2_min_length"
+                      ],
+                      "observed": null,
+                      "expected": null
+                    }
+                  ],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 2,
+                    "unknown_rule": 0
+                  },
+                  "fields": {
+                    "virsorter2_database_available": {
+                      "type": "boolean",
+                      "label": "VirSorter2 database configured / available",
+                      "description": "Choose Yes when the VirSorter2 databases/dependencies have been set up and are accessible."
+                    },
+                    "virsorter2_min_length": {
+                      "type": "integer",
+                      "label": "VirSorter2 --min-length",
+                      "unit": "bp",
+                      "description": "Minimum sequence length passed to VirSorter2. The official quick-start example uses 1,500 bp."
+                    }
+                  }
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "high",
+                      "memory_demand": "high",
+                      "disk_demand": "high",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ],
+                    "evidence": [
+                      {
+                        "type": "reference_for_review",
+                        "url": "https://github.com/jiarong/VirSorter2"
+                      }
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 2
+              }
+            }
+          ],
+          "recovery": {
+            "status": "needs_input",
+            "message": "Complete the missing dataset information before proceeding.",
+            "ready_tools": [],
+            "pending_tools": [
+              "geNomad",
+              "VirSorter2"
+            ],
+            "strategies": [],
+            "remediations": []
+          }
+        },
+        {
+          "operation": "viral_genome_quality",
+          "name": "Viral genome quality assessment",
+          "description": "Assess completeness and contamination of predicted viral genomes and retain quality-assessed viral sequences for downstream analyses.\n",
+          "context": {
+            "sample_type": "Virome",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "checkv"
+          ],
+          "candidate_ids": [
+            "checkv"
+          ],
+          "tools": [
+            {
+              "name": "CheckV",
+              "description": "Quality assessment of single-contig viral genomes, including completeness, host-contamination assessment, provirus extraction and closed-genome detection. CheckV reports quality tiers, but its viruses.fna/proviruses.fna outputs should not be mislabeled as automatically filtered to a chosen quality threshold.",
+              "operations": [
+                "viral_quality",
+                "viral_genome_quality"
+              ],
+              "sample_types": [
+                "Metagenome",
+                "Virome"
+              ],
+              "sequencing": [
+                "Any"
+              ],
+              "read_types": [
+                "Any"
+              ],
+              "input": [
+                "Viral FASTA"
+              ],
+              "output": [
+                "Viral quality report",
+                "Completeness/contamination estimates",
+                "Extracted virus/provirus sequences"
+              ],
+              "official_docs": "https://bitbucket.org/berkeleylab/checkv/src/master/",
+              "repository": "https://bitbucket.org/berkeleylab/checkv/src/master/",
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "checkv",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "moderate",
+                    "memory_demand": "moderate",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ],
+                  "evidence": [
+                    {
+                      "type": "reference_for_review",
+                      "url": "https://bitbucket.org/berkeleylab/checkv/src/master/"
+                    }
+                  ],
+                  "hosted_execution": {
+                    "galaxy": {
+                      "integration_status": "wrapper_verified",
+                      "instance_status": "unverified",
+                      "database_status": "unverified",
+                      "checked_on": "2026-12-22",
+                      "wrapper_url": "https://toolshed.g2.bx.psu.edu/view/ufz/checkv_end_to_end"
+                    }
+                  }
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "checkv",
+                  "subject_type": "tool",
+                  "status": "needs_input",
+                  "checks": [
+                    {
+                      "id": "checkv_minimum_contig_length",
+                      "kind": "numeric_min",
+                      "status": "needs_input",
+                      "message": "Enter the minimum viral contig length to evaluate CheckV suitability.",
+                      "missing_fields": [
+                        "min_viral_contig_length"
+                      ],
+                      "observed": null,
+                      "expected": null
+                    },
+                    {
+                      "id": "checkv_database_available",
+                      "kind": "equals",
+                      "status": "needs_input",
+                      "message": "Specify whether the CheckV database is available.",
+                      "missing_fields": [
+                        "checkv_database_available"
+                      ],
+                      "observed": null,
+                      "expected": null
+                    }
+                  ],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 2,
+                    "unknown_rule": 0
+                  },
+                  "fields": {
+                    "min_viral_contig_length": {
+                      "type": "integer",
+                      "label": "Minimum viral contig length",
+                      "unit": "bp",
+                      "description": "Shortest viral contig that will be interpreted with CheckV quality outputs."
+                    },
+                    "checkv_database_available": {
+                      "type": "boolean",
+                      "label": "CheckV database configured / available",
+                      "description": "Choose Yes when the CheckV reference database is installed and accessible in the execution environment."
+                    }
+                  }
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "moderate",
+                      "memory_demand": "moderate",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ],
+                    "evidence": [
+                      {
+                        "type": "reference_for_review",
+                        "url": "https://bitbucket.org/berkeleylab/checkv/src/master/"
+                      }
+                    ],
+                    "hosted_execution": {
+                      "galaxy": {
+                        "integration_status": "wrapper_verified",
+                        "instance_status": "unverified",
+                        "database_status": "unverified",
+                        "checked_on": "2026-12-22",
+                        "wrapper_url": "https://toolshed.g2.bx.psu.edu/view/ufz/checkv_end_to_end"
+                      }
+                    }
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            }
+          ],
+          "recovery": {
+            "status": "needs_input",
+            "message": "Complete the missing dataset information before proceeding.",
+            "ready_tools": [],
+            "pending_tools": [
+              "CheckV"
+            ],
+            "strategies": [],
+            "remediations": []
+          }
+        }
+      ]
+    },
+    "overview": {
+      "steps": 4,
+      "tool_options": 5,
+      "required_inputs": 1
+    },
+    "required_inputs": [
+      {
+        "id": "raw_paired_fastq",
+        "label": "Raw paired-end FASTQ",
+        "is_collection": false
+      }
+    ],
+    "dependency": {
+      "workflow_id": "virome_illumina_quality_assessment",
+      "workflow_name": "Virome — Illumina viral genome quality assessment",
+      "valid": true,
+      "initial_artifacts": [
+        "raw_paired_fastq"
+      ],
+      "final_artifacts": [
+        "checkv_processed_viral_fasta",
+        "cleaned_paired_fastq",
+        "dramv_prepared_viral_fasta",
+        "metagenome_contigs_fasta",
+        "plasmid_fasta",
+        "plasmid_prediction",
+        "qc_report",
+        "raw_paired_fastq",
+        "viral_contigs_fasta",
+        "viral_quality_report",
+        "viral_taxonomy",
+        "virsorter2_dramv_metadata"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "name": "Read preprocessing",
+          "operation": "read_preprocessing",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "fastp"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 1,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 2,
+          "name": "Virome assembly",
+          "operation": "metagenome_assembly",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "megahit"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 1,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 3,
+          "name": "Viral sequence detection",
+          "operation": "viral_sequence_detection",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "genomad",
+            "virsorter2"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 2,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 4,
+          "name": "Viral genome quality assessment",
+          "operation": "viral_genome_quality",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "checkv"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 1,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        }
+      ],
+      "error": null,
+      "initial_artifacts_labeled": [
+        {
+          "id": "raw_paired_fastq",
+          "label": "Raw paired-end FASTQ",
+          "is_collection": false
+        }
+      ],
+      "final_artifacts_labeled": [
+        {
+          "id": "checkv_processed_viral_fasta",
+          "label": "CheckV-extracted viral/proviral sequences",
+          "is_collection": false
+        },
+        {
+          "id": "cleaned_paired_fastq",
+          "label": "Preprocessed paired-end FASTQ",
+          "is_collection": false
+        },
+        {
+          "id": "dramv_prepared_viral_fasta",
+          "label": "DRAM-v prepared viral sequences",
+          "is_collection": false
+        },
+        {
+          "id": "metagenome_contigs_fasta",
+          "label": "Metagenome contig FASTA",
+          "is_collection": false
+        },
+        {
+          "id": "plasmid_fasta",
+          "label": "Plasmid sequence FASTA",
+          "is_collection": false
+        },
+        {
+          "id": "plasmid_prediction",
+          "label": "Plasmid prediction",
+          "is_collection": false
+        },
+        {
+          "id": "qc_report",
+          "label": "Read quality-control report",
+          "is_collection": false
+        },
+        {
+          "id": "raw_paired_fastq",
+          "label": "Raw paired-end FASTQ",
+          "is_collection": false
+        },
+        {
+          "id": "viral_contigs_fasta",
+          "label": "Predicted viral contigs FASTA",
+          "is_collection": false
+        },
+        {
+          "id": "viral_quality_report",
+          "label": "Viral genome quality report",
+          "is_collection": false
+        },
+        {
+          "id": "viral_taxonomy",
+          "label": "Viral taxonomic assignments",
+          "is_collection": false
+        },
+        {
+          "id": "virsorter2_dramv_metadata",
+          "label": "VirSorter2 DRAM-v preparation metadata",
+          "is_collection": false
+        }
+      ]
+    },
+    "constraint_fields": {
+      "fields": {
+        "genomad_database_available": {
+          "type": "boolean",
+          "label": "geNomad database configured / available",
+          "description": "Choose Yes when the geNomad marker/taxonomy database is installed and accessible."
+        },
+        "genomad_min_sequence_length": {
+          "type": "integer",
+          "label": "Shortest geNomad sequence to interpret",
+          "unit": "bp",
+          "description": "Shortest input sequence whose geNomad classification you intend to interpret. Under default filters, sequences shorter than 2,500 bp receive stricter evidence requirements."
+        },
+        "virsorter2_database_available": {
+          "type": "boolean",
+          "label": "VirSorter2 database configured / available",
+          "description": "Choose Yes when the VirSorter2 databases/dependencies have been set up and are accessible."
+        },
+        "virsorter2_min_length": {
+          "type": "integer",
+          "label": "VirSorter2 --min-length",
+          "unit": "bp",
+          "description": "Minimum sequence length passed to VirSorter2. The official quick-start example uses 1,500 bp."
+        },
+        "min_viral_contig_length": {
+          "type": "integer",
+          "label": "Minimum viral contig length",
+          "unit": "bp",
+          "description": "Shortest viral contig that will be interpreted with CheckV quality outputs."
+        },
+        "checkv_database_available": {
+          "type": "boolean",
+          "label": "CheckV database configured / available",
+          "description": "Choose Yes when the CheckV reference database is installed and accessible in the execution environment."
+        }
+      },
+      "sources": {
+        "genomad_database_available": [
+          "geNomad"
+        ],
+        "genomad_min_sequence_length": [
+          "geNomad"
+        ],
+        "virsorter2_database_available": [
+          "VirSorter2"
+        ],
+        "virsorter2_min_length": [
+          "VirSorter2"
+        ],
+        "min_viral_contig_length": [
+          "CheckV"
+        ],
+        "checkv_database_available": [
+          "CheckV"
+        ]
+      },
+      "conflicts": []
+    },
+    "workflow_constraint": {
+      "workflow_id": "virome_illumina_quality_assessment",
+      "subject_type": "workflow",
+      "status": "not_defined",
+      "checks": [],
+      "counts": {
+        "pass": 0,
+        "warning": 0,
+        "block": 0,
+        "needs_input": 0,
+        "unknown_rule": 0
+      },
+      "fields": {}
+    },
+    "reference_guidance": {
+      "scope_label": "Taxonomic scope",
+      "scope_options": [],
+      "selected_scope": null,
+      "guidance": null
+    },
+    "exports": {
+      "markdown": {
+        "filename": "virome_illumina_viral_genome_quality_assessment.md",
+        "mime": "text/markdown",
+        "content": "# Virome — Illumina viral genome quality assessment\n\nGenerated by OmicsRoute.\n\nAssemble viral-enriched reads, identify viral contigs with geNomad and assess viral-genome completeness/contamination with CheckV. CheckV quality tiers are reported rather than automatically being treated as a hard quality-filtering threshold.\n\n## Dataset context\n\n- **Sample Type:** Virome\n- **Sequencing:** Illumina\n- **Read Type:** Paired-end\n- **Goal:** Viral genome quality assessment\n- **Data State:** raw_reads\n\n## Required inputs\n\n- raw paired fastq\n\n## Workflow steps\n\n### 1. Read preprocessing\n\nPerform quality filtering and preprocessing of paired-end virome sequencing reads.\n\n\n**Operation:** `read_preprocessing`\n\n**Candidate tools:**\n- fastp — OmicsRoute score 90/100\n\n### 2. Virome assembly\n\nAssemble quality-controlled reads into contigs.\n\n\n**Operation:** `metagenome_assembly`\n\n**Candidate tools:**\n- MEGAHIT — OmicsRoute score 90/100\n\n### 3. Viral sequence detection\n\nDetect candidate viral contigs in the assembly.\n\n\n**Operation:** `viral_sequence_detection`\n\n**Candidate tools:**\n- geNomad — OmicsRoute score 90/100\n- VirSorter2 — OmicsRoute score 87/100\n\n### 4. Viral genome quality assessment\n\nAssess completeness and contamination of predicted viral genomes and retain quality-assessed viral sequences for downstream analyses.\n\n\n**Operation:** `viral_genome_quality`\n\n**Candidate tools:**\n- CheckV — OmicsRoute score 90/100\n\n---\n\nOmicsRoute recommendations should be interpreted together with the dataset-specific suitability checks shown in the application.\n"
+      },
+      "json": {
+        "filename": "virome_illumina_viral_genome_quality_assessment.json",
+        "mime": "application/json",
+        "content": "{\n  \"schema_version\": 1,\n  \"generated_by\": \"OmicsRoute\",\n  \"workflow\": {\n    \"id\": \"virome_illumina_quality_assessment\",\n    \"name\": \"Virome — Illumina viral genome quality assessment\",\n    \"description\": \"Assemble viral-enriched reads, identify viral contigs with geNomad and assess viral-genome completeness/contamination with CheckV. CheckV quality tiers are reported rather than automatically being treated as a hard quality-filtering threshold.\",\n    \"context\": {\n      \"sample_type\": \"Virome\",\n      \"sequencing\": \"Illumina\",\n      \"read_type\": \"Paired-end\",\n      \"goal\": \"Viral genome quality assessment\",\n      \"data_state\": \"raw_reads\"\n    },\n    \"external_inputs\": [\n      \"raw_paired_fastq\"\n    ],\n    \"steps\": [\n      {\n        \"number\": 1,\n        \"name\": \"Read preprocessing\",\n        \"operation\": \"read_preprocessing\",\n        \"description\": \"Perform quality filtering and preprocessing of paired-end virome sequencing reads.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"fastp\",\n            \"name\": \"fastp\",\n            \"description\": \"Quality control, adapter trimming and filtering of short-read FASTQ data.\",\n            \"omicsroute_score\": 90\n          }\n        ]\n      },\n      {\n        \"number\": 2,\n        \"name\": \"Virome assembly\",\n        \"operation\": \"metagenome_assembly\",\n        \"description\": \"Assemble quality-controlled reads into contigs.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"megahit\",\n            \"name\": \"MEGAHIT\",\n            \"description\": \"Fast and memory-efficient de novo assembler designed for large metagenomic sequencing datasets.\",\n            \"omicsroute_score\": 90\n          }\n        ]\n      },\n      {\n        \"number\": 3,\n        \"name\": \"Viral sequence detection\",\n        \"operation\": \"viral_sequence_detection\",\n        \"description\": \"Detect candidate viral contigs in the assembly.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"genomad\",\n            \"name\": \"geNomad\",\n            \"description\": \"Identification and characterization of viruses and plasmids in isolate genomes, metagenomes and metatranscriptomes. geNomad can output predicted virus/plasmid sequences, integrated proviruses, viral taxonomic assignments and marker-based functional annotations.\",\n            \"omicsroute_score\": 90\n          },\n          {\n            \"id\": \"virsorter2\",\n            \"name\": \"VirSorter2\",\n            \"description\": \"Multi-classifier workflow for identifying diverse viral sequences in genomic/metagenomic assemblies. When DRAM-v is the downstream goal, VirSorter2 must be run with --prep-for-dramv so the viral FASTA and affi-contigs metadata expected by DRAM-v are generated together.\",\n            \"omicsroute_score\": 87\n          }\n        ]\n      },\n      {\n        \"number\": 4,\n        \"name\": \"Viral genome quality assessment\",\n        \"operation\": \"viral_genome_quality\",\n        \"description\": \"Assess completeness and contamination of predicted viral genomes and retain quality-assessed viral sequences for downstream analyses.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"checkv\",\n            \"name\": \"CheckV\",\n            \"description\": \"Quality assessment of single-contig viral genomes, including completeness, host-contamination assessment, provirus extraction and closed-genome detection. CheckV reports quality tiers, but its viruses.fna/proviruses.fna outputs should not be mislabeled as automatically filtered to a chosen quality threshold.\",\n            \"omicsroute_score\": 90\n          }\n        ]\n      }\n    ]\n  }\n}"
+      }
+    }
+  }
+}
