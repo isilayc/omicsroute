@@ -1,0 +1,104 @@
+{
+  "case_id": "E03",
+  "accession": "SRR32243021",
+  "date": "2026-12-24",
+  "planner_commit": "81c15a4b0117c7bd0cea288414e6a99f7ce9a8cf",
+  "verdict": "PARTIAL (assisted; SUBSET_SMOKE_TEST; taxonomy not yet attempted)",
+  "fallback_used": false,
+  "planner_response_path": "E03_FROZEN_PLANNER_RESPONSE.json",
+  "subset": {
+    "accession": "SRR32243021",
+    "method": "contiguous FASTQ prefix from matching HTTP range responses; complete records only; pair identifiers verified",
+    "scope": "SUBSET_SMOKE_TEST",
+    "compressed_range_bytes_each": [
+      0,
+      8388607
+    ],
+    "range_sha256": [
+      "7c510ec654e91d4bdfe6917e02eddbc6da2678d351e9f7c3090fa097a9c8b9e2",
+      "424cfeec260a54eaa8d2233961acfb6681d36345319fbf0b890dd33046554772"
+    ],
+    "retained_pairs": 50000,
+    "archive_pairs": 3110420,
+    "fraction": 0.016074999517750016,
+    "uniform_random": false,
+    "complete_archive_md5_verified": false,
+    "selection_order": "first matched complete pairs from supplied file order",
+    "output_sha256": [
+      "b8b651967e686414f395460d755c5431d8c64ea21bf7b9c9733f8290dd0aa20c",
+      "66460e783b6e2b4b0585d0cab5cf44ea1370fe507419ae5c39fb45b9af69acef"
+    ],
+    "limitation": "Archive-order prefix may not be representative. No full-run MD5 validation because full run was intentionally not fetched successfully."
+  },
+  "ENA_file_report_tsv": "run_accession\tfastq_ftp\tfastq_md5\tfastq_bytes\nSRR32243021\tftp.sra.ebi.ac.uk/vol1/fastq/SRR322/021/SRR32243021/SRR32243021_1.fastq.gz;ftp.sra.ebi.ac.uk/vol1/fastq/SRR322/021/SRR32243021/SRR32243021_2.fastq.gz\t0adab71307804e96276ad6c3ad294e30;65740202e8ddce8973c7e1f8e7419918\t185683162;192067511\n",
+  "prefix_extraction_source": "\"\"\"Create a small contiguous paired-read prefix without requiring a complete SRA/ENA download.\"\"\"\nimport urllib.request, pathlib, hashlib, csv, zlib, gzip, io, json,re\np=pathlib.Path(__file__).parent\nr=next(csv.DictReader((p/'ena_file_report.tsv').open(),delimiter='\\t'))\nN=8*1024*1024\nTARGET=50000\ndef get_prefix(i,u,total):\n x=p/f'range_R{i}_000000000000.bin'\n if x.exists() and x.stat().st_size>=N:\n  with x.open('rb') as f:data=f.read(N)\n else:\n  req=urllib.request.Request('https://'+u,headers={'Range':f'bytes=0-{N-1}'})\n  with urllib.request.urlopen(req,timeout=40) as res:\n   assert res.status==206 and res.headers.get('Content-Range')==f'bytes 0-{N-1}/{total}'\n   data=res.read()\n  assert len(data)==N\n return data\ndef decoded_records(data):\n # Decompress only the available prefix; discard any incomplete last FASTQ record.\n obj=zlib.decompressobj(16+zlib.MAX_WBITS)\n raw=obj.decompress(data)\n # ENA files may contain concatenated gzip members; decode all complete and partial members in the range.\n while obj.eof and obj.unused_data:\n  unused=obj.unused_data;obj=zlib.decompressobj(16+zlib.MAX_WBITS);raw+=obj.decompress(unused)\n ls=raw.splitlines(keepends=True)\n for i in range(0,len(ls)-3,4):\n  h,s,sep,q=ls[i:i+4]\n  if not q.endswith(b'\\n'):break\n  assert h.startswith(b'@') and sep.startswith(b'+') and len(s.rstrip())==len(q.rstrip())\n  yield h,s,sep,q\nds=[get_prefix(i,u,int(total)) for i,(u,total) in enumerate(zip(r['fastq_ftp'].split(';'),r['fastq_bytes'].split(';')),1)]\na,b=map(decoded_records,ds)\ndef key(h):return re.sub(rb'/[12]$',b'',h[1:].split()[0])\nn=0\nwith gzip.open(p/'prefix_R1.fastq.gz','wb') as x,gzip.open(p/'prefix_R2.fastq.gz','wb') as y:\n for f,g in zip(a,b):\n  assert key(f[0])==key(g[0]),(f[0],g[0])\n  x.writelines(f);y.writelines(g);n+=1\n  if n==TARGET:break\nassert n>0\nmeta={'accession':'SRR32243021','method':'contiguous FASTQ prefix from matching HTTP range responses; complete records only; pair identifiers verified','scope':'SUBSET_SMOKE_TEST','compressed_range_bytes_each':[0,N-1],'range_sha256':[hashlib.sha256(d).hexdigest() for d in ds],'retained_pairs':n,'archive_pairs':3110420,'fraction':n/3110420,'uniform_random':False,'complete_archive_md5_verified':False,'selection_order':'first matched complete pairs from supplied file order','output_sha256':[hashlib.sha256((p/f'prefix_R{i}.fastq.gz').read_bytes()).hexdigest() for i in (1,2)],'limitation':'Archive-order prefix may not be representative. No full-run MD5 validation because full run was intentionally not fetched successfully.'}\n(p/'prefix_manifest.json').write_text(json.dumps(meta,indent=2)+'\\n');print(json.dumps(meta))\n",
+  "steps": [
+    {
+      "tool": "FastQC 0.12.1",
+      "operation": "raw_read_qc",
+      "verdict": "PASS",
+      "artifact_checks": "Both report zips opened and validated; each contains expected 50000 sequences."
+    },
+    {
+      "tool": "fastp 1.4.0",
+      "operation": "read_preprocessing",
+      "verdict": "PASS",
+      "artifact_checks": {
+        "input_pairs": 50000,
+        "pairs_verified": 48989,
+        "matches_fastp_report": true,
+        "fastqc_zip_valid": true
+      },
+      "summary": {
+        "fastp_version": "1.4.0",
+        "sequencing": "paired end (151 cycles + 151 cycles)",
+        "before_filtering": {
+          "total_reads": 100000,
+          "total_bases": 11594400,
+          "q20_bases": 11134473,
+          "q30_bases": 10628950,
+          "q20_rate": 0.960332,
+          "q30_rate": 0.916731,
+          "read1_mean_length": 115,
+          "read2_mean_length": 116,
+          "gc_content": 0.508642
+        },
+        "after_filtering": {
+          "total_reads": 97978,
+          "total_bases": 11412021,
+          "q20_bases": 11010722,
+          "q30_bases": 10521638,
+          "q20_rate": 0.964835,
+          "q30_rate": 0.921978,
+          "read1_mean_length": 116,
+          "read2_mean_length": 116,
+          "gc_content": 0.508802
+        }
+      }
+    },
+    {
+      "tool": "Kraken2",
+      "operation": "taxonomic_profiling",
+      "verdict": "NOT ATTEMPTED",
+      "artifact_checks": "No verified taxonomy report yet."
+    }
+  ],
+  "manual_interventions": [
+    "Full ENA transfer produced incomplete bytes and failed expected MD5 checks; retry of complete range assembly returned HTTP 503. Selected deterministic archive-order prefix from verified HTTP 206 byte ranges, discarded incomplete trailing record, required matching read identifiers. Not a uniform random subset.",
+    "Used full paired prefix through FastQC and fastp; no alternative analytical tool used."
+  ],
+  "file_sha256": {
+    "prefix_R1.fastq.gz": "b8b651967e686414f395460d755c5431d8c64ea21bf7b9c9733f8290dd0aa20c",
+    "prefix_R2.fastq.gz": "66460e783b6e2b4b0585d0cab5cf44ea1370fe507419ae5c39fb45b9af69acef",
+    "fastqc/prefix_R1_fastqc.zip": "c1facce335d77a0f5fad64fa785a96842166fe1d8a67a1d14c1c9e22c0008d90",
+    "fastqc/prefix_R2_fastqc.zip": "2a5f910353fe14ae8f6f3f37c39de1ee775079cb4d44f3285ec3251964bba9e5",
+    "clean_R1.fastq.gz": "ba41b4066b596abe16fdc14be43681e53da691201b0e9e43aa77cdaaa20a934d",
+    "clean_R2.fastq.gz": "bc8e4f69494e45c8d357af356ddf1dc9b266e01672202a0843778836fa710342",
+    "fastp.json": "c290d177eda5b1abaa87f8b5f6e80001098d34d2aec6997b6d829e4db47faf27"
+  },
+  "logs": {
+    "fastqc": "application/gzip\napplication/gzip\nStarted analysis of prefix_R1.fastq.gz\nApprox 5% complete for prefix_R1.fastq.gz\nApprox 10% complete for prefix_R1.fastq.gz\nStarted analysis of prefix_R2.fastq.gz\nApprox 15% complete for prefix_R1.fastq.gz\nApprox 5% complete for prefix_R2.fastq.gz\nApprox 20% complete for prefix_R1.fastq.gz\nApprox 10% complete for prefix_R2.fastq.gz\nApprox 25% complete for prefix_R1.fastq.gz\nApprox 15% complete for prefix_R2.fastq.gz\nApprox 30% complete for prefix_R1.fastq.gz\nApprox 20% complete for prefix_R2.fastq.gz\nApprox 35% complete for prefix_R1.fastq.gz\nApprox 40% complete for prefix_R1.fastq.gz\nApprox 25% complete for prefix_R2.fastq.gz\nApprox 45% complete for prefix_R1.fastq.gz\nApprox 30% complete for prefix_R2.fastq.gz\nApprox 50% complete for prefix_R1.fastq.gz\nApprox 35% complete for prefix_R2.fastq.gz\nApprox 55% complete for prefix_R1.fastq.gz\nApprox 40% complete for prefix_R2.fastq.gz\nApprox 60% complete for prefix_R1.fastq.gz\nApprox 45% complete for prefix_R2.fastq.gz\nApprox 50% complete for prefix_R2.fastq.gz\nApprox 65% complete for prefix_R1.fastq.gz\nApprox 70% complete for prefix_R1.fastq.gz\nApprox 55% complete for prefix_R2.fastq.gz\nApprox 60% complete for prefix_R2.fastq.gz\nApprox 75% complete for prefix_R1.fastq.gz\nApprox 80% complete for prefix_R1.fastq.gz\nApprox 65% complete for prefix_R2.fastq.gz\nApprox 70% complete for prefix_R2.fastq.gz\nApprox 85% complete for prefix_R1.fastq.gz\nApprox 90% complete for prefix_R1.fastq.gz\nApprox 75% complete for prefix_R2.fastq.gz\nApprox 80% complete for prefix_R2.fastq.gz\nApprox 95% complete for prefix_R1.fastq.gz\nApprox 100% complete for prefix_R1.fastq.gz\nApprox 85% complete for prefix_R2.fastq.gz\nAnalysis complete for prefix_R1.fastq.gz\nApprox 90% complete for prefix_R2.fastq.gz\nApprox 95% complete for prefix_R2.fastq.gz\nApprox 100% complete for prefix_R2.fastq.gz\nAnalysis complete for prefix_R2.fastq.gz\n",
+    "fastp": "Detecting adapter sequence for read1...\nNo adapter detected for read1\n\nDetecting adapter sequence for read2...\nNo adapter detected for read2\n\nRead1 before filtering:\ntotal reads: 50000\ntotal bases: 5792872\nQ20 bases: 5615964(96.9461%)\nQ30 bases: 5409110(93.3753%)\nQ40 bases: 0(0%)\n\nRead2 before filtering:\ntotal reads: 50000\ntotal bases: 5801528\nQ20 bases: 5518509(95.1216%)\nQ30 bases: 5219840(89.9735%)\nQ40 bases: 0(0%)\n\nRead1 after filtering:\ntotal reads: 48989\ntotal bases: 5709377\nQ20 bases: 5554741(97.2915%)\nQ30 bases: 5354349(93.7817%)\nQ40 bases: 0(0%)\n\nRead2 after filtering:\ntotal reads: 48989\ntotal bases: 5702644\nQ20 bases: 5455981(95.6746%)\nQ30 bases: 5167289(90.6122%)\nQ40 bases: 0(0%)\n\nFiltering result:\nreads passed filter: 97978\nreads failed due to low quality: 870\nreads failed due to too many N: 1152\nreads failed due to too short: 0\nreads failed due to adapter dimer: 0\nreads with adapter trimmed: 2054\nbases trimmed due to adapters: 25987\n\nDuplication rate: 7.746%\n\nInsert size peak (evaluated by paired-end reads): 44\n\nJSON report: fastp.json\nHTML report: fastp.html\n\n/workspace/scratch/bccce9fd53c5/pilot_env/wgs_standalone/fastp -i prefix_R1.fastq.gz -I prefix_R2.fastq.gz -o clean_R1.fastq.gz -O clean_R2.fastq.gz -w 4 --detect_adapter_for_pe --json fastp.json --html fastp.html \nfastp v1.4.0, time used: 16 seconds\n"
+  },
+  "limitations": "Partial smoke test, no inference about full dataset, representativeness or biological accuracy."
+}
