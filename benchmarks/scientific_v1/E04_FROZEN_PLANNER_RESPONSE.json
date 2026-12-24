@@ -1,0 +1,815 @@
+{
+  "case": "E04",
+  "planner_commit": "81c15a4b0117c7bd0cea288414e6a99f7ce9a8cf",
+  "query_date": "2026-12-24",
+  "execution_outcome": "NOT_YET_EXECUTED",
+  "selection": "first displayed compatible strategy and tool per operation",
+  "request": {
+    "sample_type": "Metagenome",
+    "data_state": "raw_reads",
+    "sequencing": "Illumina",
+    "read_type": "Paired-end",
+    "goal": "Antibiotic resistance profiling",
+    "workflow_id": "metagenome_illumina_resistome_deeparg",
+    "dataset_profile": {},
+    "compute_profile": {
+      "enabled": false
+    }
+  },
+  "strategies": {
+    "context": {
+      "sample_type": "Metagenome",
+      "data_state": "raw_reads",
+      "sequencing": "Illumina",
+      "read_type": "Paired-end",
+      "goal": "Antibiotic resistance profiling"
+    },
+    "strategies": [
+      {
+        "id": "metagenome_illumina_resistome_deeparg",
+        "name": "Metagenome — DeepARG-SS resistome profiling",
+        "description": "Read-level resistome profiling with the modern DeepARG short-read model after explicit BioFlow QC/preprocessing. This route uses DeepARG's own deep-learning ARG model/database."
+      },
+      {
+        "id": "metagenome_illumina_resistome_rgi",
+        "name": "Metagenome — CARD RGI BWT resistome profiling",
+        "description": "Read-level CARD resistome route. Quality-controlled paired FASTQ reads are aligned to CARD/WildCARD references with RGI BWT and summarized at allele/gene level."
+      },
+      {
+        "id": "metagenome_illumina_resistome_amrplusplus",
+        "name": "Metagenome — AMR++ turnkey resistome pipeline",
+        "description": "End-to-end AMR++ route from raw metagenomic reads through its own QC/trimming, optional host removal, MEGARes alignment and resistome reporting. BioFlow therefore does not prepend a duplicate fastp/Cutadapt preprocessing stage."
+      }
+    ]
+  },
+  "response": {
+    "workflow": {
+      "id": "metagenome_illumina_resistome_deeparg",
+      "name": "Metagenome — DeepARG-SS resistome profiling",
+      "description": "Read-level resistome profiling with the modern DeepARG short-read model after explicit BioFlow QC/preprocessing. This route uses DeepARG's own deep-learning ARG model/database.",
+      "context": {
+        "sample_type": "Metagenome",
+        "sequencing": "Illumina",
+        "read_type": "Paired-end",
+        "goal": "Antibiotic resistance profiling",
+        "data_state": "raw_reads"
+      },
+      "external_inputs": [],
+      "steps": [
+        {
+          "operation": "raw_read_qc",
+          "name": "Raw read quality control",
+          "description": "Assess shotgun metagenomic read quality before resistome profiling.\n",
+          "context": {
+            "sample_type": "Metagenome",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "fastqc"
+          ],
+          "candidate_ids": [
+            "fastqc"
+          ],
+          "tools": [
+            {
+              "name": "FastQC",
+              "description": "Raw sequencing read quality assessment.",
+              "operations": [
+                "raw_read_qc"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Eukaryotic genome",
+                "Metagenome",
+                "Bulk transcriptome",
+                "Virome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "QC report"
+              ],
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "fastqc",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "low",
+                    "memory_demand": "low",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "fastqc",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "low",
+                      "memory_demand": "low",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            }
+          ],
+          "recovery": null
+        },
+        {
+          "operation": "read_preprocessing",
+          "name": "Read preprocessing",
+          "description": "Remove adapters and low-quality sequence before antimicrobial resistance analysis.\n",
+          "context": {
+            "sample_type": "Metagenome",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "fastp",
+            "cutadapt"
+          ],
+          "candidate_ids": [
+            "fastp",
+            "cutadapt"
+          ],
+          "tools": [
+            {
+              "name": "fastp",
+              "description": "Quality control, adapter trimming and filtering of short-read FASTQ data.",
+              "operations": [
+                "raw_read_qc",
+                "read_preprocessing"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Eukaryotic genome",
+                "Metagenome",
+                "Virome",
+                "Bulk transcriptome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "FASTQ",
+                "QC report"
+              ],
+              "maintenance": "active",
+              "community": "very_high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "fastp",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 90,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 10,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 90,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "low",
+                    "memory_demand": "low",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "fastp",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "low",
+                      "memory_demand": "low",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            },
+            {
+              "name": "Cutadapt",
+              "description": "Adapter and primer trimming for sequencing reads, including locus-specific primer removal in amplicon workflows.",
+              "operations": [
+                "read_preprocessing",
+                "primer_trimming"
+              ],
+              "sample_types": [
+                "Bacterial isolate",
+                "Metagenome",
+                "Amplicon",
+                "Bulk transcriptome",
+                "Virome"
+              ],
+              "sequencing": [
+                "Illumina"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end"
+              ],
+              "input": [
+                "FASTQ"
+              ],
+              "output": [
+                "FASTQ"
+              ],
+              "maintenance": "active",
+              "community": "high",
+              "bioconda": true,
+              "container": true,
+              "galaxy": true,
+              "nfcore": true,
+              "id": "cutadapt",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 88,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 15,
+                "reproducibility_max": 15,
+                "community": 8,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 88,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "low",
+                    "memory_demand": "low",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                  ]
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "cutadapt",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "low",
+                      "memory_demand": "low",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum. Actual requirements depend on dataset, parameters and reference resources."
+                    ]
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 2
+              }
+            }
+          ],
+          "recovery": null
+        },
+        {
+          "operation": "resistome_profiling",
+          "name": "DeepARG-SS resistome profiling",
+          "description": "Predict/quantify ARG-like short reads with the DeepARG-SS short-read workflow.",
+          "context": {
+            "sample_type": "Metagenome",
+            "sequencing": "Illumina",
+            "read_type": "Paired-end",
+            "goal": ""
+          },
+          "mode": "sequential",
+          "min_successful_candidates": 1,
+          "aggregate_produces": [],
+          "candidates": [
+            "deeparg"
+          ],
+          "candidate_ids": [
+            "deeparg"
+          ],
+          "tools": [
+            {
+              "name": "DeepARG",
+              "description": "DeepARG deep-learning ARG predictor. For Illumina metagenomes BioFlow uses the modern DeepARG-SS short-read route after QC/preprocessing; DeepARG can also run its own paired-read short_reads_pipeline. Its model/database bundle is distinct from CARD and MEGARes.",
+              "operations": [
+                "resistome_profiling"
+              ],
+              "sample_types": [
+                "Metagenome"
+              ],
+              "sequencing": [
+                "Illumina",
+                "Oxford Nanopore",
+                "PacBio"
+              ],
+              "read_types": [
+                "Paired-end",
+                "Single-end",
+                "Long reads"
+              ],
+              "input": [
+                "FASTA",
+                "Metagenomic reads",
+                "Predicted ORFs"
+              ],
+              "output": [
+                "ARG predictions",
+                "ARG abundance table"
+              ],
+              "official_docs": "https://github.com/gaarangoa/deeparg",
+              "repository": "https://github.com/gaarangoa/deeparg",
+              "maintenance": "active",
+              "community": "high",
+              "bioconda": false,
+              "container": true,
+              "galaxy": true,
+              "nfcore": false,
+              "id": "deeparg",
+              "compatible": true,
+              "compatibility_problems": [],
+              "strategy_fit": null,
+              "score": {
+                "version": "2.0",
+                "total": 81,
+                "eligible": true,
+                "compatibility_gate": true,
+                "operation_gate": true,
+                "strategy_gate": true,
+                "scientific_fit": 50,
+                "scientific_fit_max": 60,
+                "scientific_fit_label": "curated",
+                "scientific_fit_display": "Curated fit",
+                "scientific_fit_priority": 3,
+                "maintenance": 15,
+                "maintenance_max": 15,
+                "reproducibility": 8,
+                "reproducibility_max": 15,
+                "community": 8,
+                "community_max": 10,
+                "compatibility": 1,
+                "workflow_fit": 1,
+                "base_total": 81,
+                "strategy_fit": null,
+                "strategy_fit_label": null,
+                "strategy_adjusted": false
+              },
+              "operational_fit": {
+                "status": "not_evaluated",
+                "score": null,
+                "metadata_found": true,
+                "profile_enabled": false,
+                "reasons": [],
+                "warnings": [],
+                "blockers": [],
+                "details": {
+                  "compute": {
+                    "cpu_demand": "moderate",
+                    "memory_demand": "moderate",
+                    "disk_demand": "moderate",
+                    "dataset_scaling": "high"
+                  },
+                  "notes": [
+                    "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+                  ],
+                  "database": {
+                    "required": true,
+                    "footprint": "variable_high"
+                  },
+                  "large_downloads": true
+                }
+              },
+              "_assessment": {
+                "dependency": {
+                  "status": "runnable",
+                  "missing": []
+                },
+                "constraint": {
+                  "tool_id": "deeparg",
+                  "subject_type": "tool",
+                  "status": "not_defined",
+                  "checks": [],
+                  "counts": {
+                    "pass": 0,
+                    "warning": 0,
+                    "block": 0,
+                    "needs_input": 0,
+                    "unknown_rule": 0
+                  },
+                  "fields": {}
+                },
+                "operational": {
+                  "status": "not_evaluated",
+                  "score": null,
+                  "metadata_found": true,
+                  "profile_enabled": false,
+                  "reasons": [],
+                  "warnings": [],
+                  "blockers": [],
+                  "details": {
+                    "compute": {
+                      "cpu_demand": "moderate",
+                      "memory_demand": "moderate",
+                      "disk_demand": "moderate",
+                      "dataset_scaling": "high"
+                    },
+                    "notes": [
+                      "Provisional qualitative planning estimate, not a measured benchmark or vendor minimum."
+                    ],
+                    "database": {
+                      "required": true,
+                      "footprint": "variable_high"
+                    },
+                    "large_downloads": true
+                  }
+                },
+                "compute_profile_enabled": false,
+                "rank": 1
+              }
+            }
+          ],
+          "recovery": null
+        }
+      ]
+    },
+    "overview": {
+      "steps": 3,
+      "tool_options": 4,
+      "required_inputs": 1
+    },
+    "required_inputs": [
+      {
+        "id": "raw_paired_fastq",
+        "label": "Raw paired-end FASTQ",
+        "is_collection": false
+      }
+    ],
+    "dependency": {
+      "workflow_id": "metagenome_illumina_resistome_deeparg",
+      "workflow_name": "Metagenome — DeepARG-SS resistome profiling",
+      "valid": true,
+      "initial_artifacts": [
+        "raw_paired_fastq"
+      ],
+      "final_artifacts": [
+        "arg_profile",
+        "cleaned_paired_fastq",
+        "qc_report",
+        "raw_paired_fastq"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "name": "Raw read quality control",
+          "operation": "raw_read_qc",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "fastqc"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 1,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 2,
+          "name": "Read preprocessing",
+          "operation": "read_preprocessing",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "fastp",
+            "cutadapt"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 2,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        },
+        {
+          "step_number": 3,
+          "name": "DeepARG-SS resistome profiling",
+          "operation": "resistome_profiling",
+          "mode": "sequential",
+          "status": "ok",
+          "runnable_tools": [
+            "deeparg"
+          ],
+          "blocked_tools": [],
+          "unknown_tools": [],
+          "successful_candidate_count": 1,
+          "required_candidate_count": 1,
+          "aggregate_produces": []
+        }
+      ],
+      "error": null,
+      "initial_artifacts_labeled": [
+        {
+          "id": "raw_paired_fastq",
+          "label": "Raw paired-end FASTQ",
+          "is_collection": false
+        }
+      ],
+      "final_artifacts_labeled": [
+        {
+          "id": "arg_profile",
+          "label": "Antimicrobial resistance profile",
+          "is_collection": false
+        },
+        {
+          "id": "cleaned_paired_fastq",
+          "label": "Preprocessed paired-end FASTQ",
+          "is_collection": false
+        },
+        {
+          "id": "qc_report",
+          "label": "Read quality-control report",
+          "is_collection": false
+        },
+        {
+          "id": "raw_paired_fastq",
+          "label": "Raw paired-end FASTQ",
+          "is_collection": false
+        }
+      ]
+    },
+    "constraint_fields": {
+      "fields": {
+        "arg_database_scope_appropriate": {
+          "type": "boolean",
+          "label": "ARG reference database and reporting scope appropriate?",
+          "description": "Confirm database scope, evidence thresholds and normalization match the intended resistome comparison."
+        }
+      },
+      "sources": {
+        "arg_database_scope_appropriate": [
+          "Workflow strategy"
+        ]
+      },
+      "conflicts": []
+    },
+    "workflow_constraint": {
+      "workflow_id": "metagenome_illumina_resistome_deeparg",
+      "subject_type": "workflow",
+      "status": "needs_input",
+      "checks": [
+        {
+          "id": "arg_database_scope_appropriate",
+          "kind": "equals",
+          "status": "needs_input",
+          "message": "Confirm database scope, evidence thresholds and normalization match the intended resistome comparison.",
+          "missing_fields": [
+            "arg_database_scope_appropriate"
+          ],
+          "observed": null,
+          "expected": null
+        }
+      ],
+      "counts": {
+        "pass": 0,
+        "warning": 0,
+        "block": 0,
+        "needs_input": 1,
+        "unknown_rule": 0
+      },
+      "fields": {
+        "arg_database_scope_appropriate": {
+          "type": "boolean",
+          "label": "ARG reference database and reporting scope appropriate?",
+          "description": "Confirm database scope, evidence thresholds and normalization match the intended resistome comparison."
+        }
+      }
+    },
+    "reference_guidance": {
+      "scope_label": "Taxonomic scope",
+      "scope_options": [],
+      "selected_scope": null,
+      "guidance": null
+    },
+    "exports": {
+      "markdown": {
+        "filename": "metagenome_deeparg_ss_resistome_profiling.md",
+        "mime": "text/markdown",
+        "content": "# Metagenome — DeepARG-SS resistome profiling\n\nGenerated by OmicsRoute.\n\nRead-level resistome profiling with the modern DeepARG short-read model after explicit BioFlow QC/preprocessing. This route uses DeepARG's own deep-learning ARG model/database.\n\n## Dataset context\n\n- **Sample Type:** Metagenome\n- **Sequencing:** Illumina\n- **Read Type:** Paired-end\n- **Goal:** Antibiotic resistance profiling\n- **Data State:** raw_reads\n\n## Workflow steps\n\n### 1. Raw read quality control\n\nAssess shotgun metagenomic read quality before resistome profiling.\n\n\n**Operation:** `raw_read_qc`\n\n**Candidate tools:**\n- FastQC — OmicsRoute score 90/100\n\n### 2. Read preprocessing\n\nRemove adapters and low-quality sequence before antimicrobial resistance analysis.\n\n\n**Operation:** `read_preprocessing`\n\n**Candidate tools:**\n- fastp — OmicsRoute score 90/100\n- Cutadapt — OmicsRoute score 88/100\n\n### 3. DeepARG-SS resistome profiling\n\nPredict/quantify ARG-like short reads with the DeepARG-SS short-read workflow.\n\n**Operation:** `resistome_profiling`\n\n**Candidate tools:**\n- DeepARG — OmicsRoute score 81/100\n\n---\n\nOmicsRoute recommendations should be interpreted together with the dataset-specific suitability checks shown in the application.\n"
+      },
+      "json": {
+        "filename": "metagenome_deeparg_ss_resistome_profiling.json",
+        "mime": "application/json",
+        "content": "{\n  \"schema_version\": 1,\n  \"generated_by\": \"OmicsRoute\",\n  \"workflow\": {\n    \"id\": \"metagenome_illumina_resistome_deeparg\",\n    \"name\": \"Metagenome — DeepARG-SS resistome profiling\",\n    \"description\": \"Read-level resistome profiling with the modern DeepARG short-read model after explicit BioFlow QC/preprocessing. This route uses DeepARG's own deep-learning ARG model/database.\",\n    \"context\": {\n      \"sample_type\": \"Metagenome\",\n      \"sequencing\": \"Illumina\",\n      \"read_type\": \"Paired-end\",\n      \"goal\": \"Antibiotic resistance profiling\",\n      \"data_state\": \"raw_reads\"\n    },\n    \"external_inputs\": [],\n    \"steps\": [\n      {\n        \"number\": 1,\n        \"name\": \"Raw read quality control\",\n        \"operation\": \"raw_read_qc\",\n        \"description\": \"Assess shotgun metagenomic read quality before resistome profiling.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"fastqc\",\n            \"name\": \"FastQC\",\n            \"description\": \"Raw sequencing read quality assessment.\",\n            \"omicsroute_score\": 90\n          }\n        ]\n      },\n      {\n        \"number\": 2,\n        \"name\": \"Read preprocessing\",\n        \"operation\": \"read_preprocessing\",\n        \"description\": \"Remove adapters and low-quality sequence before antimicrobial resistance analysis.\\n\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"fastp\",\n            \"name\": \"fastp\",\n            \"description\": \"Quality control, adapter trimming and filtering of short-read FASTQ data.\",\n            \"omicsroute_score\": 90\n          },\n          {\n            \"id\": \"cutadapt\",\n            \"name\": \"Cutadapt\",\n            \"description\": \"Adapter and primer trimming for sequencing reads, including locus-specific primer removal in amplicon workflows.\",\n            \"omicsroute_score\": 88\n          }\n        ]\n      },\n      {\n        \"number\": 3,\n        \"name\": \"DeepARG-SS resistome profiling\",\n        \"operation\": \"resistome_profiling\",\n        \"description\": \"Predict/quantify ARG-like short reads with the DeepARG-SS short-read workflow.\",\n        \"mode\": \"sequential\",\n        \"candidate_tools\": [\n          {\n            \"id\": \"deeparg\",\n            \"name\": \"DeepARG\",\n            \"description\": \"DeepARG deep-learning ARG predictor. For Illumina metagenomes BioFlow uses the modern DeepARG-SS short-read route after QC/preprocessing; DeepARG can also run its own paired-read short_reads_pipeline. Its model/database bundle is distinct from CARD and MEGARes.\",\n            \"omicsroute_score\": 81\n          }\n        ]\n      }\n    ]\n  }\n}"
+      }
+    }
+  }
+}
