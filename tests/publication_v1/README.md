@@ -130,3 +130,15 @@ development set; freeze a new held-out set if cases influence revisions. Resolve
 licensing with the rights holders, verify author and citation metadata, tag the
 tested release and archive it with a persistent identifier. Neither this protocol
 nor the regression results constitute external evidence of effectiveness.
+
+## Follow-up publication preparation (24 December 2026)
+
+- [Related-work comparison](RELATED_WORK_COMPARISON.md): narrative comparison of eight platform families; not a performance benchmark.
+- [Formative usability walkthrough and corrective action](USABILITY_WALKTHROUGH.md): two live web tasks; local source audit identified two dependency-invalid routes, corrected in the publication branch (285/285 valid dependency paths after correction). Original raw-read route definitions preserved. Updated live deployment not yet verified.
+- [Human usability study protocol](USABILITY_STUDY_PROTOCOL.md) and [Turkish task cards](USABILITY_TASKS_TR.md): balanced 20-slot pilot, scoring rubric and instructions. The [schedule](templates/usability.csv) is blank. No human participants or independent usability outcomes have been collected.
+- [Targeted API regression tests](test_existing_data_routes.py): four tests covering the two downstream fixes and unchanged raw-read routes.
+
+The preceding 22 December matrix figures are historical. The later source-level
+285-strategy audit refers to a changed catalogue, not additional independent
+scientific test cases. Keep the prospective human study and external raw-data
+execution evidence separate from internal software validation.
